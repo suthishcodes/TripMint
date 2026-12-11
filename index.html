@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TripMint | Ticket Kidaikkalaya? Tripmint Irukku!</title>
+<meta name="description" content="Ticket queue-la irundhu happy journey varai. TripMint helps you find train, Tatkal and flight ticket options. Call or WhatsApp 9087996351.">
+<meta name="theme-color" content="#050910">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050910;--g:#4ADE80;--dg:#16A34A;--y:#FACC15;--t:#EAF3EE;--m:#9DB3A6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{color:var(--t);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.g{color:var(--g)}
+nav{position:fixed;top:0;left:0;right:0;z-index:90;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;pointer-events:none}
+nav img{height:42px;width:auto;border-radius:10px;pointer-events:auto}
+nav a.call{pointer-events:auto;background:var(--y);color:#111;font-weight:800;border-radius:99px;padding:10px 18px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--y);color:#111;font-weight:800;border-radius:99px;padding:16px 26px;font-size:clamp(15px,4vw,18px)}
+.btn.o{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px var(--g)}
+.btn.w{background:#25D366;color:#06210f}
+/* stage */
+.stage{position:relative;width:100%;height:100svh;overflow:hidden;background:var(--bg)}
+.bg,.cam{position:absolute;inset:0}
+.bgC{opacity:0;background:linear-gradient(#241a3a,#7a3a4a 55%,#e08a3a 100%)}
+.bgD{opacity:0;background:#1b1410;overflow:hidden}
+.cam{z-index:20;transform-origin:50% 60%}
+.bgA{position:absolute;inset:0;background:linear-gradient(#0b1422,#1a293c 50%,#26364a)}
+.lights i{position:absolute;top:5%;height:5px;width:22%;border-radius:4px;background:#e8f4ff;box-shadow:0 0 40px 10px #8fc4ff88;animation:fl 4s infinite}
+.lights i:nth-child(1){left:6%}.lights i:nth-child(2){left:38%;animation-delay:1.3s}.lights i:nth-child(3){left:70%;animation-delay:2.1s}
+@keyframes fl{0%,92%,100%{opacity:1}94%{opacity:.35}96%{opacity:1}98%{opacity:.5}}
+.floor{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(#1c2838,#0a111c)}
+.counter{position:absolute;left:2%;top:16%;width:30%;height:52%;background:#0c1520;border:2px solid #2a3a50;border-radius:6px 6px 0 0}
+.counter b{position:absolute;top:-6%;left:8%;right:8%;text-align:center;background:#16A34A;color:#fff;font-size:clamp(9px,2.2vw,15px);font-weight:800;letter-spacing:1px;padding:5px;border-radius:4px}
+.counter u{position:absolute;left:12%;right:12%;top:22%;height:36%;background:linear-gradient(#ffd98a,#caa24a);opacity:.85;border-radius:4px}
+.q{position:absolute;fill:currentColor;transform:translate(-50%,-100%)}
+#hero{position:absolute;z-index:60;aspect-ratio:100/260;overflow:visible;transform:translate(-50%,-100%)}
+.cap{position:absolute;left:0;right:0;top:11vh;z-index:40;text-align:center;font-weight:900;font-size:clamp(28px,6.6vw,74px);line-height:1.05;letter-spacing:-1px;padding:0 18px;opacity:0;text-shadow:0 4px 30px #000c}
+.cap small{display:block;font-size:clamp(13px,2.4vw,19px);font-weight:700;color:var(--m);letter-spacing:2px;margin-top:14px;text-shadow:none}
+#c1{opacity:1}
+.phone{position:absolute;z-index:70;left:50%;top:50%;width:min(86vw,370px);height:min(82svh,740px);margin:calc(min(82svh,740px)/-2) 0 0 calc(min(86vw,370px)/-2);border-radius:38px;background:#0a1018;border:6px solid #1f2a38;box-shadow:0 30px 90px #000;overflow:hidden;opacity:0;transform:scale(.1)}
+.ph-top{padding:34px 18px 12px;text-align:center;background:#000}
+.ph-top img{height:44px;border-radius:8px}
+.ph-body{padding:16px 18px}
+.ph-body h4{font-weight:900;font-size:24px;line-height:1.1;margin-bottom:14px}
+.fld{background:#101a26;border:1px solid #223246;border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;color:var(--m)}
+.fld b{display:block;font-size:11px;letter-spacing:1px;color:#6f8a79}
+.fld span{color:#fff;font-weight:700;font-size:16px}
+.pbtn{background:var(--y);color:#111;font-weight:800;text-align:center;border-radius:99px;padding:14px;margin-top:6px}
+.ticket{position:absolute;left:12px;right:12px;bottom:14px;background:#FAF7EE;color:#141C28;border-radius:18px;overflow:hidden;transform:translateY(120%);box-shadow:0 -10px 40px #000a}
+.ticket .th{background:var(--dg);color:#fff;font-weight:800;font-size:12px;padding:10px 14px;display:flex;justify-content:space-between}
+.ticket .tb{padding:12px 14px 14px}
+.fr{display:flex;justify-content:space-between;align-items:center}
+.fr small{display:block;font-size:10px;font-weight:700;color:#6E7882;letter-spacing:1px}
+.fr strong{font-weight:900;font-size:30px;line-height:1}
+.fr .ar{color:var(--dg);font-weight:900;font-size:24px}
+.st{margin-top:10px;padding-top:10px;border-top:2px dashed #cfc9b8;display:flex;align-items:center;justify-content:space-between}
+.wl{position:relative;font-weight:900;font-size:28px;color:#be2828}
+.strike{position:absolute;left:-3px;right:-3px;top:52%;height:5px;background:#be2828;border-radius:3px;transform:scaleX(0);transform-origin:left}
+.stamp{font-weight:900;font-size:20px;color:var(--dg);border:3px solid var(--dg);border-radius:8px;padding:4px 10px;opacity:0;transform:scale(2.2) rotate(-14deg)}
+.train{position:absolute;z-index:5;left:0;bottom:19%;width:100%;transform:translateX(-120%)}
+.platform{position:absolute;left:0;right:0;bottom:0;height:24%;background:linear-gradient(#2a2a36,#15151d);border-top:6px solid #FACC15}
+.winbox{position:absolute;left:12%;right:12%;top:12%;bottom:30%;border-radius:26px;overflow:hidden;box-shadow:0 0 0 100vmax #1b1410,inset 0 0 40px #0006;background:linear-gradient(#1a1030 0%,#7a2e3a 40%,#f59e0b 80%,#facc15)}
+.sunW{position:absolute;left:50%;bottom:0;width:48%;aspect-ratio:1;margin-left:-24%;border-radius:50%;background:radial-gradient(#fff6c8,#facc15 42%,#f97316 70%,transparent 72%);transform:translateY(60%)}
+.hillW{position:absolute;left:0;width:200%;bottom:0;height:42%;background:#0b3d22;clip-path:polygon(0 60%,8% 30%,18% 55%,30% 20%,41% 50%,50% 28%,58% 60%,68% 30%,79% 55%,90% 22%,100% 50%,100% 100%,0 100%)}
+.hillW.b{height:28%;background:#072a17;clip-path:polygon(0 50%,12% 20%,25% 55%,37% 25%,50% 45%,62% 20%,75% 55%,87% 25%,100% 45%,100% 100%,0 100%)}
+.sill{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#2a1d14,#120c08)}
+.final{position:absolute;z-index:80;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;opacity:0;background:radial-gradient(70% 60% at 50% 50%,#000d,#0008 60%,transparent);pointer-events:none}
+.final.on{pointer-events:auto}
+.final img{width:min(60vw,240px);border-radius:14px;margin-bottom:18px}
+.final h2{font-weight:900;font-size:clamp(32px,7vw,72px);line-height:1.05;letter-spacing:-1.5px;margin-bottom:12px}
+.final p{color:#d9e7de;font-size:clamp(16px,3vw,22px);margin-bottom:26px}
+.final .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:95;background:#25D366;color:#06210f;font-weight:800;border-radius:99px;padding:13px 20px;box-shadow:0 10px 30px #000a;font-size:15px}
+footer{text-align:center;color:var(--m);font-size:14px;line-height:1.8;padding:40px 20px 110px}
+footer img{height:54px;border-radius:10px;margin-bottom:10px}
+/* reduced motion alt */
+.alt{display:none;padding:100px 22px 40px;max-width:720px;margin:0 auto}
+.alt h1{font-weight:900;font-size:clamp(38px,9vw,70px);line-height:1.02;margin-bottom:24px}
+.alt ol{padding-left:22px;line-height:1.9;font-size:19px;color:#cfe0d5;margin-bottom:30px}
+.alt .row{display:flex;gap:12px;flex-wrap:wrap}
+body.static .stage{display:none}body.static .alt{display:block}
+</style>
+</head>
+<body>
+<nav><img src="logo.png" alt="TripMint"><a class="call" href="tel:+919087996351">Call Now</a></nav>
+
+<section id="story">
+<div class="stage">
+ <div class="bg bgC"><div class="platform"></div>
+  <svg class="train" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><rect x="0" y="20" width="1000" height="170" rx="22" fill="#e9eef1"/><rect x="0" y="130" width="1000" height="22" fill="#16A34A"/><g fill="#243447"><rect x="40" y="48" width="120" height="62" rx="10"/><rect x="190" y="48" width="120" height="62" rx="10"/><rect x="340" y="48" width="120" height="62" rx="10"/><rect x="540" y="48" width="120" height="62" rx="10"/><rect x="690" y="48" width="120" height="62" rx="10"/><rect x="840" y="48" width="120" height="62" rx="10"/></g><rect x="470" y="34" width="60" height="150" rx="8" fill="#0d1520"/><rect x="474" y="38" width="52" height="142" rx="6" fill="#f5c76a" opacity=".85"/><g fill="#111"><circle cx="150" cy="200" r="16"/><circle cx="250" cy="200" r="16"/><circle cx="750" cy="200" r="16"/><circle cx="850" cy="200" r="16"/></g></svg>
+ </div>
+ <div class="bg bgD"><div class="winbox"><div class="sunW"></div><div class="hillW"></div><div class="hillW b"></div></div><div class="sill"></div></div>
+
+ <div class="cam">
+  <div class="bgA"><div class="lights"><i></i><i></i><i></i></div><div class="floor"></div><div class="counter"><b>TICKET COUNTER</b><u></u></div></div>
+  <div id="queue"></div>
+  <svg id="hero" viewBox="0 0 100 260" aria-label="Traveller">
+   <g id="legs"><rect x="30" y="150" width="18" height="92" rx="7" fill="#2C3E66"/><rect x="52" y="150" width="18" height="92" rx="7" fill="#2C3E66"/><ellipse cx="39" cy="246" rx="14" ry="7" fill="#f2f2f2"/><ellipse cx="61" cy="246" rx="14" ry="7" fill="#f2f2f2"/></g>
+   <rect x="10" y="66" width="14" height="80" rx="7" fill="#E0A526"/><circle cx="17" cy="150" r="8" fill="#C98E63"/>
+   <rect x="24" y="62" width="52" height="96" rx="16" fill="#E0A526"/><rect x="42" y="64" width="16" height="40" rx="8" fill="#fff"/>
+   <rect x="30" y="66" width="6" height="64" rx="3" fill="#1d1d1d"/><rect x="64" y="66" width="6" height="64" rx="3" fill="#1d1d1d"/>
+   <rect x="44" y="50" width="12" height="16" fill="#C98E63"/>
+   <g id="armR"><rect x="76" y="66" width="14" height="80" rx="7" fill="#E0A526"/><circle cx="83" cy="150" r="8" fill="#C98E63"/><g id="phoneHand" opacity="0"><rect x="74" y="146" width="18" height="32" rx="4" fill="#111" stroke="#444" stroke-width="1.5"/><circle cx="79" cy="152" r="2" fill="#555"/></g></g>
+   <ellipse cx="50" cy="36" rx="17" ry="20" fill="#C98E63"/>
+   <path d="M32 34 C32 10 68 10 68 34 C62 22 40 22 32 34Z" fill="#1a1a1a"/>
+   <circle cx="43" cy="38" r="2.2" fill="#222"/><circle cx="57" cy="38" r="2.2" fill="#222"/>
+   <g class="stress"><path d="M39 32 L47 34 M61 32 L53 34" stroke="#222" stroke-width="2" stroke-linecap="round"/><path d="M43 51 Q50 46 57 51" stroke="#5b2a22" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M68 28 q4 6 0 9 q-4 -3 0 -9z" fill="#9fd6ff" class="sw"/><path d="M30 40 q-4 6 0 9 q4 -3 0 -9z" fill="#9fd6ff" class="sw"/></g>
+   <path class="smile" d="M42 46 Q50 56 58 46" stroke="#5b2a22" stroke-width="2.4" fill="none" stroke-linecap="round" opacity="0"/>
+   <g class="hp" opacity="0"><path d="M30 34 C30 6 70 6 70 34" stroke="#1d2530" stroke-width="4" fill="none"/><rect x="25" y="30" width="9" height="16" rx="4" fill="#1d2530"/><rect x="66" y="30" width="9" height="16" rx="4" fill="#1d2530"/></g>
+  </svg>
+ </div>
+
+ <div class="cap" id="c1">Ticket<br><span class="g">Kidaikkalaya?</span><small>SCROLL PANNUNGA ↓</small></div>
+ <div class="cap" id="c2">Ellarum ticket-kaaga<br><span class="g">wait pannuraanga...</span></div>
+ <div class="cap" id="c3">Aana oruthan<br><span class="g">vera vazhi paathaan.</span></div>
+ <div class="cap" id="c4">Phone edu.<br><span class="g">Oru message.</span></div>
+ <div class="cap" id="c7">Train<br><span class="g">vandhuduchu!</span></div>
+ <div class="cap" id="c8">Happy Journey!<small>OORUKU POGALAAM, TENSION ILLAMA</small></div>
+
+ <div class="phone">
+  <div class="ph-top"><img src="logo.png" alt=""></div>
+  <div class="ph-body"><h4>Ticket Kidaikkalaya?<br><span class="g">Tripmint Irukku!</span></h4>
+   <div class="fld"><b>FROM</b><span>Workplace</span></div><div class="fld"><b>TO</b><span>Hometown</span></div><div class="fld"><b>DATE</b><span>Pongal Weekend</span></div>
+   <div class="pbtn">Find Seat Options</div></div>
+  <div class="ticket"><div class="th"><span>TRIPMINT • TRAIN TICKET</span><span>PONGAL SPECIAL</span></div>
+   <div class="tb"><div class="fr"><div><small>FROM</small><strong>WORK</strong></div><span class="ar">→</span><div style="text-align:right"><small>TO</small><strong>HOME</strong></div></div>
+   <div class="st"><div class="wl">WL 47<i class="strike"></i></div><div class="stamp">SORTED</div></div></div></div>
+ </div>
+
+ <div class="final" id="final"><img src="logo.png" alt="TripMint"><h2>Book Your Tickets<br><span class="g">With Tripmint!</span></h2><p>Call / WhatsApp: 9087996351</p>
+  <div class="row"><a class="btn w" href="https://wa.me/919087996351?text=Vanakkam%20TripMint!%20Enakku%20ticket%20venum.%0AFrom%3A%0ATo%3A%0ADate%3A%0APassengers%3A" target="_blank" rel="noopener">WhatsApp Pannunga</a><a class="btn o" href="tel:+919087996351">Call Pannunga</a></div></div>
+</div>
+</section>
+
+<div class="alt"><img src="logo.png" alt="TripMint" style="height:60px;border-radius:10px;margin-bottom:20px"><h1>Ticket <span class="g">Kidaikkalaya?</span><br>Tripmint Irukku!</h1>
+<ol><li>Ellarum ticket queue-la wait pannuraanga.</li><li>Neenga vera vazhi paarunga, phone edunga.</li><li>TripMint-la message pannunga.</li><li>Seat options kandupidichu tharom, ticket sorted.</li><li>Train yeri, window seat, happy journey!</li></ol>
+<div class="row"><a class="btn w" href="https://wa.me/919087996351" target="_blank" rel="noopener">WhatsApp Pannunga</a><a class="btn o" href="tel:+919087996351">Call Pannunga</a></div></div>
+
+<footer><img src="logo.png" alt="TripMint"><br>Train • Tatkal • Flight • Waiting List Help<br>Call / WhatsApp: 9087996351</footer>
+<a class="fab" href="https://wa.me/919087996351?text=Vanakkam%20TripMint!%20Enakku%20ticket%20venum." target="_blank" rel="noopener">WhatsApp</a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce||!window.gsap){document.body.classList.add('static');return;}
+gsap.registerPlugin(ScrollTrigger);
+// ---- build queue (person 1 = hero slot)
+var N=24,cols=['#2b3a50','#33445d','#3b2f3a','#2f3d3a','#46515f','#3a3f55'],qh='';
+var HS={};
+for(var i=1;i<N;i++){
+ var t=i/(N-1),sc=1-0.78*t,h=46*sc,l=72-46*t+Math.sin(i*1.7)*2.5,tp=96-38*t;
+ if(i===1){HS={l:l,t:tp,h:h};continue;}
+ qh+='<svg class="q" viewBox="0 0 60 160" style="left:'+l+'%;top:'+tp+'%;height:'+h+'vh;width:'+(h*.375)+'vh;color:'+cols[i%6]+';z-index:'+(100-i)+'"><use href="#pp"/></svg>';
+}
+var qs=document.getElementById('queue');
+qs.innerHTML='<svg width="0" height="0" style="position:absolute"><symbol id="pp" viewBox="0 0 60 160"><circle cx="30" cy="20" r="14"/><rect x="12" y="38" width="36" height="66" rx="14"/><rect x="14" y="98" width="14" height="60" rx="6"/><rect x="32" y="98" width="14" height="60" rx="6"/><rect x="2" y="42" width="11" height="56" rx="5"/><rect x="47" y="42" width="11" height="56" rx="5"/></symbol></svg>'+qh;
+var hero=document.getElementById('hero');
+gsap.set(hero,{left:HS.l+'%',top:HS.t+'%',height:HS.h+'vh',xPercent:-50,yPercent:-100});
+document.querySelector('.cam').style.transformOrigin=HS.l+'% '+(HS.t-16)+'%';
+gsap.to('.sw',{y:6,opacity:.2,duration:1.1,repeat:-1,stagger:.4,ease:'sine.inOut'});
+gsap.from('#c1',{y:40,opacity:0,duration:1.2,ease:'power3.out'});
+gsap.set('#armR',{svgOrigin:'80 72'});
+// ---- master timeline (0-120)
+var tl=gsap.timeline({scrollTrigger:{trigger:'#story',start:'top top',end:function(){return '+='+innerHeight*10;},scrub:.8,pin:'.stage',anticipatePin:1,invalidateOnRefresh:true},defaults:{ease:'none'}});
+// 1-2: push into the queue
+tl.to('#c1',{opacity:0,y:-30,duration:5},7)
+ .to('.cam',{scale:1.75,duration:13},7)
+ .to(hero,{filter:'drop-shadow(0 0 16px #FACC15)',duration:6},12)
+ .to('#c2',{opacity:1,duration:3},14).to('#c2',{opacity:0,duration:3},22)
+// 3: hero walks out
+ .to('.q',{opacity:.1,duration:10},24)
+ .to('.cam',{scale:1,duration:12},24)
+ .to(hero,{left:'58%',top:'98%',height:'66vh',duration:14},24)
+ .to(hero,{filter:'drop-shadow(0 0 0px #FACC15)',duration:4},34)
+ .to('#c3',{opacity:1,duration:3},30).to('#c3',{opacity:0,duration:3},40)
+ .to('.stress',{opacity:0,duration:2},36).to('.smile',{opacity:1,duration:2},36)
+// 4: phone out
+ .to('#armR',{rotation:-125,duration:8},40).to('#phoneHand',{opacity:1,duration:1},40)
+ .to('#c4',{opacity:1,duration:3},44).to('#c4',{opacity:0,duration:2},50)
+// 5: phone becomes the site
+ .fromTo('.phone',{opacity:0,scale:.1,x:'12vw',y:'-8vh'},{opacity:1,scale:1,x:0,y:0,duration:10},50)
+ .to(hero,{opacity:0,duration:4},56).to('.bgA,#queue',{opacity:0,duration:6},52)
+// 6: book + SORTED
+ .to('.pbtn',{scale:.92,duration:1},60).to('.pbtn',{scale:1,duration:1},61)
+ .to('.ticket',{y:0,yPercent:0,duration:5},61)
+ .to('.strike',{scaleX:1,duration:3},66)
+ .to('.stamp',{opacity:1,scale:1,rotate:-8,duration:2,ease:'back.out(2)'},69)
+// 7: train arrives, hero boards
+ .to('.phone',{opacity:0,scale:.92,duration:5},73)
+ .to('.bgC',{opacity:1,duration:6},73)
+ .fromTo('.train',{xPercent:-120},{xPercent:0,duration:10,ease:'power3.out'},77)
+ .to('#c7',{opacity:1,duration:3},84).to('#c7',{opacity:0,duration:2},90)
+ .set('#armR',{rotation:0},79).set('#phoneHand',{opacity:0},79)
+ .set(hero,{left:'24%',top:'93%',height:'30vh',opacity:0,xPercent:-50},79)
+ .to(hero,{opacity:1,duration:2},79)
+ .to(hero,{left:'50%',duration:8},82)
+ .to(hero,{opacity:0,scale:.7,duration:2},90)
+// 8: window seat, sunrise, happy journey, CTA
+ .to('.bgC',{opacity:0,duration:4},92).to('.bgD',{opacity:1,duration:4},92)
+ .fromTo('.hillW:not(.b)',{xPercent:0},{xPercent:-35,duration:26},92)
+ .fromTo('.hillW.b',{xPercent:0},{xPercent:-48,duration:26},92)
+ .fromTo('.sunW',{yPercent:60},{yPercent:-30,duration:26},92)
+ .set(hero,{left:'72%',top:'104%',height:'84vh',scale:1,opacity:0},96)
+ .set('.hp',{opacity:1},96)
+ .to(hero,{opacity:1,duration:3},96)
+ .to('#c8',{opacity:1,duration:3},99).to('#c8',{opacity:0,duration:3},108)
+ .to('#final',{opacity:1,duration:4,onComplete:function(){document.getElementById('final').classList.add('on');},onReverseComplete:function(){document.getElementById('final').classList.remove('on');}},111)
+ .to({},{duration:8},116);
+})();
+</script>
+</body>
+</html>
