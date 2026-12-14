@@ -539,11 +539,14 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- CHAPTER 3: HOW TRIPMINT WORKS — 3-STEP TIMELINE           -->
+    <!-- CHAPTER 3: HOW TRIPMINT WORKS — 3-STEP JOURNEY FLOW       -->
     <!-- ========================================================= -->
-    <section id="how-it-works" class="py-20 sm:py-28 px-4 sm:px-6 bg-forestCard/40 border-t border-white/5">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-16 reveal-up">
+    <section id="how-it-works" class="py-20 sm:py-28 px-4 sm:px-6 bg-forestCard/40 border-t border-white/5 relative overflow-hidden">
+      <!-- Subtle Ambient Glow -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[260px] bg-mint/10 blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal-up">
           <div class="flex justify-center mb-3">
             <img src="./tripmint-logo.png" alt="TripMint" class="h-9 w-auto tm-logo-img opacity-90" />
           </div>
@@ -552,57 +555,98 @@
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
             From WhatsApp Message to Confirmed Ticket
           </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            No portal queues or complicated forms — just three effortless steps to get your confirmed ticket.
+          </p>
         </div>
 
-        <div class="relative">
-          <div class="hidden sm:block absolute left-8 top-4 bottom-4 w-0.5 bg-white/10">
-            <div id="timelineLine" class="w-full bg-gradient-to-b from-mintBright to-gold h-0"></div>
+        <!-- Designer 3-Column Connected Journey Cards (Zero Overlapping Lines) -->
+        <div class="relative grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Desktop Horizontal Connecting Track (Sits cleanly behind badges, never crosses text) -->
+          <div aria-hidden="true" class="hidden md:block absolute top-[3.25rem] left-[16%] right-[16%] h-[2px] bg-white/10 z-0">
+            <div id="timelineLine" class="h-full bg-gradient-to-r from-mintBright via-emerald-400 to-gold w-0"></div>
           </div>
 
-          <div class="space-y-8 sm:space-y-12">
-            <div class="reveal-up relative flex flex-col sm:flex-row items-start gap-5 sm:gap-8">
-              <div
-                class="w-16 h-16 rounded-2xl bg-mint/20 border border-mintBright/40 flex items-center justify-center font-display font-extrabold text-xl text-mintBright shrink-0 z-10">
-                01
+          <!-- Step 01 -->
+          <div class="reveal-up group relative z-10 glass-card hover:border-mintBright/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-7">
+                <!-- Solid Opaque Badge so track line terminates cleanly behind it -->
+                <div class="w-14 h-14 rounded-2xl bg-[#0B261B] border-2 border-mintBright/50 group-hover:border-mintBright flex items-center justify-center font-display font-extrabold text-lg text-mintBright shadow-[0_0_24px_rgba(16,185,129,0.2)] transition-colors">
+                  01
+                </div>
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-mint/15 text-mintBright border border-mintBright/20">
+                  Step One
+                </span>
               </div>
-              <div class="glass-card rounded-2xl p-6 flex-1 w-full">
-                <h3 class="font-display font-bold text-xl text-white mb-2">Ping Us on WhatsApp</h3>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Message <strong class="text-white">+91 9087996351</strong> with your <strong>From</strong>,
-                  <strong>To</strong>, <strong>Travel Date</strong>, and passenger details in plain text or a quick
-                  voice note.
-                </p>
-              </div>
+
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-mintBright transition-colors">
+                Ping Us on WhatsApp
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Message <strong class="text-white">+91 9087996351</strong> with your <strong>From</strong>,
+                <strong>To</strong>, <strong>Travel Date</strong>, and passenger details in plain text or a quick
+                voice note.
+              </p>
             </div>
 
-            <div class="reveal-up relative flex flex-col sm:flex-row items-start gap-5 sm:gap-8">
-              <div
-                class="w-16 h-16 rounded-2xl bg-mint/20 border border-mintBright/40 flex items-center justify-center font-display font-extrabold text-xl text-mintBright shrink-0 z-10">
-                02
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5 text-mintBright font-medium"><i class="ph ph-whatsapp-logo text-base"></i> Instant Chat Intake</span>
+              <span>~30 secs</span>
+            </div>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="reveal-up group relative z-10 glass-card hover:border-mintBright/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-7">
+                <div class="w-14 h-14 rounded-2xl bg-[#0B261B] border-2 border-mintBright/50 group-hover:border-mintBright flex items-center justify-center font-display font-extrabold text-lg text-mintBright shadow-[0_0_24px_rgba(16,185,129,0.2)] transition-colors">
+                  02
+                </div>
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-mint/15 text-mintBright border border-mintBright/20">
+                  Step Two
+                </span>
               </div>
-              <div class="glass-card rounded-2xl p-6 flex-1 w-full">
-                <h3 class="font-display font-bold text-xl text-white mb-2">Get Confirmed Options &amp; All-Inclusive
-                  Fare</h3>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Our team checks real-time train/Tatkal availability and best flight fares, sharing a clear,
-                  <strong>all-inclusive quote</strong> with zero hidden charges.
-                </p>
-              </div>
+
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-mintBright transition-colors">
+                Get Confirmed Options &amp; All-Inclusive Fare
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Our team checks real-time train/Tatkal availability and best flight fares, sharing a clear,
+                <strong>all-inclusive quote</strong> with zero hidden charges.
+              </p>
             </div>
 
-            <div class="reveal-up relative flex flex-col sm:flex-row items-start gap-5 sm:gap-8">
-              <div
-                class="w-16 h-16 rounded-2xl bg-gold/20 border border-gold/50 flex items-center justify-center font-display font-extrabold text-xl text-gold shrink-0 z-10">
-                03
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5 text-mintBright font-medium"><i class="ph ph-check-circle text-base"></i> Upfront Transparent Quote</span>
+              <span>No Hidden Fees</span>
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="reveal-up group relative z-10 glass-card hover:border-gold/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-7">
+                <div class="w-14 h-14 rounded-2xl bg-[#1A1C0D] border-2 border-gold/60 group-hover:border-gold flex items-center justify-center font-display font-extrabold text-lg text-gold shadow-[0_0_24px_rgba(250,204,21,0.2)] transition-colors">
+                  03
+                </div>
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">
+                  Confirmed
+                </span>
               </div>
-              <div class="glass-card rounded-2xl p-6 flex-1 w-full">
-                <h3 class="font-display font-bold text-xl text-white mb-2">Instant UPI Payment &amp; Ticket Delivery
-                </h3>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Complete your payment easily via UPI and receive your official <strong>confirmed e-ticket PDF</strong>
-                  directly in your WhatsApp chat.
-                </p>
-              </div>
+
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-gold transition-colors">
+                Instant UPI Payment &amp; Ticket Delivery
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Complete your payment easily via UPI and receive your official <strong>confirmed e-ticket PDF</strong>
+                directly in your WhatsApp chat.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5 text-gold font-medium"><i class="ph ph-ticket text-base"></i> Official E-Ticket PDF</span>
+              <span>Ready to Travel</span>
             </div>
           </div>
         </div>
@@ -2011,14 +2055,14 @@
       });
     });
 
-    // Timeline Vertical Line Fill
+    // Horizontal Step Connector Line Fill
     gsap.to('#timelineLine', {
-      height: '100%',
+      width: '100%',
       ease: 'none',
       scrollTrigger: {
         trigger: '#how-it-works',
-        start: 'top 60%',
-        end: 'bottom 70%',
+        start: 'top 72%',
+        end: 'center 52%',
         scrub: true
       }
     });
