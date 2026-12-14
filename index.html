@@ -635,25 +635,25 @@
           </div>
         </div>
 
-        <!-- Dynamic Narrative Caption Overlay -->
-        <div class="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 text-center pointer-events-none my-auto">
+        <!-- Dynamic Narrative Caption Overlay (Positioned cleanly in upper sky zone so train & platform remain unobstructed) -->
+        <div class="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 text-center pointer-events-none mt-4 sm:mt-6">
           <div id="cinemaCaptionBox" class="transition-all duration-300">
             <p id="cinemaLandscapeTag"
-              class="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-mintBright mb-2 drop-shadow">
+              class="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-mintBright mb-1.5 drop-shadow">
               Morning Mist • Starting Point
             </p>
             <h2 id="cinemaHeadline"
-              class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white leading-tight drop-shadow-lg">
+              class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[2.75rem] text-white leading-tight drop-shadow-lg">
               Every Great Journey Begins With Peace of Mind.
             </h2>
-            <p id="cinemaSubline" class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto drop-shadow">
+            <p id="cinemaSubline" class="text-slate-200 text-xs sm:text-base mt-1.5 max-w-xl mx-auto drop-shadow">
               Stand at the platform knowing your seat is already confirmed by TripMint.
             </p>
           </div>
 
           <!-- Scene 05 Finale Logo Morph & CTA Reveal -->
           <div id="cinemaFinaleCard"
-            class="opacity-0 pointer-events-none scale-95 transition-all duration-500 mt-4 flex flex-col items-center">
+            class="opacity-0 pointer-events-none scale-95 transition-all duration-500 mt-2 flex flex-col items-center">
             <div
               class="p-6 sm:p-8 rounded-3xl bg-forest/90 backdrop-blur-xl border border-mintBright/40 mint-glow max-w-md w-full">
               <img src="./tripmint-logo.png" alt="TripMint - Travel Smart. Travel Easy."
@@ -679,7 +679,7 @@
         </div>
 
         <!-- Bottom Landscape Scrubber Timeline -->
-        <div class="relative z-20 max-w-4xl mx-auto w-full px-4 sm:px-6 pb-8 pointer-events-none">
+        <div class="relative z-20 max-w-4xl mx-auto w-full px-4 sm:px-6 pb-8 pointer-events-none mt-auto">
           <div class="glass-card rounded-2xl px-4 py-3">
             <div class="flex items-center justify-between text-[10px] sm:text-xs font-semibold text-slate-300 mb-2">
               <span id="stageLabel1" class="text-gold">01 Start</span>
@@ -1098,18 +1098,26 @@
 
   <!-- Interactive Scripts, GSAP MatchMedia & 60FPS Cinematic Journey Engine -->
   <script>
+    gsap.registerPlugin(ScrollTrigger);
+
     // Dismiss Loading Screen smoothly
-    window.addEventListener('load', () => {
+    function hideLoadingScreen() {
       const bar = document.getElementById('loaderBar');
       const loader = document.getElementById('loadingScreen');
+      if (!loader || loader.dataset.hiding) return;
+      loader.dataset.hiding = '1';
       if (bar) bar.style.width = '100%';
       setTimeout(() => {
-        if (loader) {
-          loader.style.opacity = '0';
-          setTimeout(() => loader.remove(), 650);
-        }
-      }, 450);
-    });
+        loader.style.opacity = '0';
+        setTimeout(() => loader.remove(), 550);
+      }, 300);
+    }
+    if (document.readyState === 'complete') {
+      hideLoadingScreen();
+    } else {
+      window.addEventListener('load', hideLoadingScreen);
+      setTimeout(hideLoadingScreen, 1500);
+    }
 
     // Set current year and initialize booking dates using the user's local timezone.
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -1262,18 +1270,18 @@
       const logoImg = new Image();
       logoImg.src = './tripmint-logo.png';
 
-      // Ambient Birds, Clouds, Raindrops, Stars
+      // Ambient Birds, Clouds, Raindrops
       const birds = Array.from({ length: 7 }, (_, i) => ({
         x: Math.random() * 1400,
-        y: 80 + i * 28,
-        speed: 0.6 + (i % 3) * 0.35,
+        y: 85 + i * 24,
+        speed: 0.55 + (i % 3) * 0.3,
         wingPhase: i * 1.1
       }));
       const clouds = Array.from({ length: 6 }, (_, i) => ({
         x: i * 280,
-        y: 70 + (i % 3) * 45,
+        y: 75 + (i % 3) * 40,
         scale: 0.75 + (i % 3) * 0.3,
-        speed: 0.22 + (i % 2) * 0.15
+        speed: 0.2 + (i % 2) * 0.14
       }));
       const raindrops = Array.from({ length: 65 }, () => ({
         x: Math.random() * 1600,
@@ -1296,15 +1304,8 @@
       function lerp(a, b, t) {
         return a + (b - a) * Math.max(0, Math.min(1, t));
       }
-      function lerpColor(c1, c2, t) {
-        t = Math.max(0, Math.min(1, t));
-        const r = Math.round(c1[0] + (c2[0] - c1[0]) * t);
-        const g = Math.round(c1[1] + (c2[1] - c1[1]) * t);
-        const b = Math.round(c1[2] + (c2[2] - c1[2]) * t);
-        return `rgb(${r},${g},${b})`;
-      }
 
-      // Draw realistic Indian traveler silhouette with backpack & wind effect
+      // Draw realistic Indian traveler with backpack & wind effect
       function drawTraveler(x, y, scale, walkCycle, happyArms = false) {
         ctx.save();
         ctx.translate(x, y);
@@ -1315,12 +1316,12 @@
         const armSwing = Math.cos(walkCycle) * 12;
 
         // Soft Ground Shadow
-        ctx.fillStyle = 'rgba(0,0,0,0.35)';
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
         ctx.beginPath();
         ctx.ellipse(0, 0, 22, 6, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Legs
+        // Legs (Dark Trousers)
         ctx.strokeStyle = '#0F172A';
         ctx.lineWidth = 7;
         ctx.lineCap = 'round';
@@ -1334,22 +1335,22 @@
         ctx.lineTo(6 + legSwing * 0.6, -4);
         ctx.stroke();
 
-        // Travel Backpack
+        // Travel Backpack (Emerald Green)
         ctx.fillStyle = '#16A34A';
         ctx.beginPath();
         ctx.roundRect(-19, -86 + bob, 14, 34, 6);
         ctx.fill();
 
-        // Torso (Modern Kurta / Travel Jacket)
+        // Torso (Light Travel Jacket)
         ctx.fillStyle = '#F8FAFC';
         ctx.beginPath();
         ctx.roundRect(-11, -88 + bob, 22, 44, 8);
         ctx.fill();
 
-        // Wind-blown Scarf / Shawl tail
+        // Wind-blown Scarf tail
         const windWave = Math.sin(ambientTime * 4) * 6;
         ctx.strokeStyle = '#FACC15';
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 3.5;
         ctx.beginPath();
         ctx.moveTo(-6, -84 + bob);
         ctx.quadraticCurveTo(-22, -78 + bob + windWave, -34, -70 + bob - windWave);
@@ -1387,36 +1388,51 @@
         ctx.restore();
       }
 
-      // Draw Perspective Railway Track & Glowing Route Morph
-      function drawRailwayTrack(horizonY, trackShift, glowFactor) {
-        const centerX = W * 0.5;
-        const bottomSpread = Math.min(W * 0.42, 340);
-        const topSpread = 14;
+      // Helper: Exact Perspective Track Geometry at normalized depth t (0 = horizon vanishing point, 1 = bottom edge)
+      function getTrackGeometry(horizonY, t, isStationScene) {
+        const vpX = isStationScene ? W * 0.58 : W * 0.5;
+        const leftTopX = vpX - 10;
+        const rightTopX = vpX + 10;
+        const leftBotX = isStationScene ? W * 0.04 : W * 0.22;
+        const rightBotX = isStationScene ? W * 0.46 : W * 0.78;
 
-        // Track Bed
-        ctx.fillStyle = 'rgba(15, 23, 20, 0.85)';
+        const y = lerp(horizonY, H, t);
+        const leftRailX = lerp(leftTopX, leftBotX, t);
+        const rightRailX = lerp(rightTopX, rightBotX, t);
+        const centerX = (leftRailX + rightRailX) * 0.5;
+        const gauge = rightRailX - leftRailX;
+        return { vpX, y, leftRailX, rightRailX, centerX, gauge };
+      }
+
+      // Draw Realistic Perspective Indian Railway Track & Platform
+      function drawStationAndTrack(horizonY, trackShift, glowFactor, isStationScene) {
+        const topGeo = getTrackGeometry(horizonY, 0, isStationScene);
+        const botGeo = getTrackGeometry(horizonY, 1, isStationScene);
+
+        // Crushed Stone Ballast Bed
+        ctx.fillStyle = '#101815';
         ctx.beginPath();
-        ctx.moveTo(centerX - topSpread * 1.6, horizonY);
-        ctx.lineTo(centerX + topSpread * 1.6, horizonY);
-        ctx.lineTo(centerX + bottomSpread * 1.35, H);
-        ctx.lineTo(centerX - bottomSpread * 1.35, H);
+        ctx.moveTo(topGeo.leftRailX - 10, horizonY);
+        ctx.lineTo(topGeo.rightRailX + 10, horizonY);
+        ctx.lineTo(botGeo.rightRailX + 34, H);
+        ctx.lineTo(botGeo.leftRailX - 34, H);
         ctx.closePath();
         ctx.fill();
 
-        // Sleepers (scrolling toward camera)
-        const numSleepers = 18;
+        // Concrete Sleepers aligned strictly between leftRailX and rightRailX
+        const numSleepers = 24;
         for (let i = 0; i < numSleepers; i++) {
           const rawT = ((i / numSleepers) + (trackShift % 1)) % 1;
-          const t = Math.pow(rawT, 1.8);
-          const y = lerp(horizonY, H, t);
-          const halfW = lerp(topSpread * 1.3, bottomSpread * 1.2, t);
+          const t = Math.pow(rawT, 1.9);
+          const g = getTrackGeometry(horizonY, t, isStationScene);
+          const overhang = g.gauge * 0.22;
           ctx.strokeStyle = glowFactor > 0.2
-            ? `rgba(16, 185, 129, ${0.25 + glowFactor * 0.5})`
-            : 'rgba(148, 163, 184, 0.35)';
-          ctx.lineWidth = lerp(1.5, 7, t);
+            ? `rgba(16, 185, 129, ${0.28 + glowFactor * 0.55})`
+            : 'rgba(148, 163, 184, 0.36)';
+          ctx.lineWidth = lerp(1.5, 8.5, t);
           ctx.beginPath();
-          ctx.moveTo(centerX - halfW, y);
-          ctx.lineTo(centerX + halfW, y);
+          ctx.moveTo(g.leftRailX - overhang, g.y);
+          ctx.lineTo(g.rightRailX + overhang, g.y);
           ctx.stroke();
         }
 
@@ -1424,89 +1440,258 @@
         ctx.save();
         if (glowFactor > 0.05) {
           ctx.shadowColor = '#10B981';
-          ctx.shadowBlur = 24 * glowFactor;
+          ctx.shadowBlur = 26 * glowFactor;
         }
-        ctx.strokeStyle = glowFactor > 0.2 ? '#10B981' : '#CBD5E1';
-        ctx.lineWidth = lerp(3, 6, glowFactor);
+        ctx.strokeStyle = glowFactor > 0.2 ? '#10B981' : '#E2E8F0';
+        ctx.lineWidth = lerp(2.8, 6.5, glowFactor);
 
         // Left Rail
         ctx.beginPath();
-        ctx.moveTo(centerX - topSpread, horizonY);
-        ctx.lineTo(centerX - bottomSpread, H);
+        ctx.moveTo(topGeo.leftRailX, horizonY);
+        ctx.lineTo(botGeo.leftRailX, H);
         ctx.stroke();
 
         // Right Rail
         ctx.beginPath();
-        ctx.moveTo(centerX + topSpread, horizonY);
-        ctx.lineTo(centerX + bottomSpread, H);
+        ctx.moveTo(topGeo.rightRailX, horizonY);
+        ctx.lineTo(botGeo.rightRailX, H);
         ctx.stroke();
         ctx.restore();
+
+        // Station Platform on the Right Side (Scenes 01, 02, 03, 05)
+        if (isStationScene) {
+          const platTopX = topGeo.rightRailX + 12;
+          const platBotX = botGeo.rightRailX + 28;
+
+          // Platform Concrete Deck
+          const platGrad = ctx.createLinearGradient(platTopX, horizonY, W, H);
+          platGrad.addColorStop(0, '#182420');
+          platGrad.addColorStop(1, '#283631');
+          ctx.fillStyle = platGrad;
+          ctx.beginPath();
+          ctx.moveTo(platTopX, horizonY);
+          ctx.lineTo(W, horizonY);
+          ctx.lineTo(W, H);
+          ctx.lineTo(platBotX, H);
+          ctx.closePath();
+          ctx.fill();
+
+          // Platform Vertical Coping Wall (connecting platform deck down to ballast)
+          ctx.fillStyle = '#0B1310';
+          ctx.beginPath();
+          ctx.moveTo(platTopX, horizonY);
+          ctx.lineTo(platBotX, H);
+          ctx.lineTo(platBotX - 18, H);
+          ctx.lineTo(platTopX - 4, horizonY + 2);
+          ctx.closePath();
+          ctx.fill();
+
+          // Yellow Tactile Safety Line parallel to Right Rail
+          ctx.strokeStyle = '#FACC15';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(platTopX + 6, horizonY);
+          ctx.lineTo(platBotX + 24, H);
+          ctx.stroke();
+
+          // Overhead Station Canopy & Pillars
+          ctx.fillStyle = 'rgba(9, 20, 16, 0.92)';
+          ctx.beginPath();
+          ctx.moveTo(topGeo.vpX + 14, horizonY - 64);
+          ctx.lineTo(W, horizonY - 190);
+          ctx.lineTo(W, horizonY - 155);
+          ctx.lineTo(topGeo.vpX + 14, horizonY - 56);
+          ctx.closePath();
+          ctx.fill();
+
+          [0.26, 0.56, 0.88].forEach((pt) => {
+            const px = lerp(topGeo.vpX + 62, W * 0.88, pt);
+            const pyBase = lerp(horizonY + 14, H - 36, pt);
+            const pyTop = lerp(horizonY - 72, horizonY - 165, pt);
+            ctx.strokeStyle = '#1E293B';
+            ctx.lineWidth = lerp(3, 10, pt);
+            ctx.beginPath();
+            ctx.moveTo(px, pyBase);
+            ctx.lineTo(px, pyTop);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+            ctx.beginPath();
+            ctx.arc(px - 10 * pt, pyTop + 8, lerp(2, 5, pt), 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
       }
 
-      // Draw Modern Indian Express Train
-      function drawModernTrain(trainX, horizonY, scale, doorOpenAmount) {
+      // Draw Perspective Express Train Locked Directly Onto the Rails
+      function drawPerspectiveTrainOnTrack(horizonY, arriveT, doorOpenAmount) {
+        const tNose = lerp(0.18, 0.78, arriveT);
+        const tRear = Math.max(0.02, tNose - 0.56);
+
+        const noseGeo = getTrackGeometry(horizonY, tNose, true);
+        const rearGeo = getTrackGeometry(horizonY, tRear, true);
+
+        const noseW = noseGeo.gauge * 1.18;
+        const noseH = noseW * 0.86;
+        const rearW = rearGeo.gauge * 1.18;
+        const rearH = rearW * 0.86;
+
         ctx.save();
-        ctx.translate(trainX, horizonY + 12);
-        ctx.scale(scale, scale);
 
-        // Aerodynamic Train Nose & Coach Body
-        const grad = ctx.createLinearGradient(-160, -110, 160, 10);
-        grad.addColorStop(0, '#F8FAFC');
-        grad.addColorStop(0.65, '#E2E8F0');
-        grad.addColorStop(1, '#94A3B8');
-        ctx.fillStyle = grad;
-
+        // 1. Ground Shadow directly on track ballast between rails
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
         ctx.beginPath();
-        ctx.roundRect(-220, -115, 380, 115, [28, 48, 10, 10]);
+        ctx.moveTo(rearGeo.leftRailX - rearW * 0.1, rearGeo.y + 2);
+        ctx.lineTo(rearGeo.rightRailX + rearW * 0.1, rearGeo.y + 2);
+        ctx.lineTo(noseGeo.rightRailX + noseW * 0.14, noseGeo.y + 8);
+        ctx.lineTo(noseGeo.leftRailX - noseW * 0.14, noseGeo.y + 8);
+        ctx.closePath();
         ctx.fill();
 
-        // Signature Mint & Gold Livery Stripe
-        ctx.fillStyle = '#16A34A';
-        ctx.fillRect(-218, -48, 376, 16);
-        ctx.fillStyle = '#FACC15';
-        ctx.fillRect(-218, -32, 376, 5);
+        // 2. Right Side Wall of Train (Facing the Platform) connecting rearGeo to noseGeo along the exact perspective rails
+        const sideGrad = ctx.createLinearGradient(rearGeo.rightRailX, rearGeo.y - rearH, noseGeo.rightRailX, noseGeo.y);
+        sideGrad.addColorStop(0, '#94A3B8');
+        sideGrad.addColorStop(0.5, '#E2E8F0');
+        sideGrad.addColorStop(1, '#F8FAFC');
+        ctx.fillStyle = sideGrad;
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX + rearW * 0.48, rearGeo.y - rearH);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.48, noseGeo.y - noseH);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.50, noseGeo.y);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.50, rearGeo.y);
+        ctx.closePath();
+        ctx.fill();
 
-        // Front Windshield
+        // Signature Emerald Mint & Gold Livery Stripe along the Perspective Side Wall
+        ctx.fillStyle = '#16A34A';
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX + rearW * 0.49, rearGeo.y - rearH * 0.46);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.49, noseGeo.y - noseH * 0.46);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.495, noseGeo.y - noseH * 0.30);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.495, rearGeo.y - rearH * 0.30);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX + rearW * 0.495, rearGeo.y - rearH * 0.30);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.495, noseGeo.y - noseH * 0.30);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.498, noseGeo.y - noseH * 0.24);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.498, rearGeo.y - rearH * 0.24);
+        ctx.closePath();
+        ctx.fill();
+
+        // Roof Taper connecting rearGeo top to noseGeo top
+        ctx.fillStyle = '#CBD5E1';
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX - rearW * 0.46, rearGeo.y - rearH);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.48, rearGeo.y - rearH);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.48, noseGeo.y - noseH);
+        ctx.lineTo(noseGeo.centerX - noseW * 0.46, noseGeo.y - noseH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Automatic Sliding Door on the Platform-Facing Wall
+        const doorT = lerp(tRear, tNose, 0.72);
+        const doorGeo = getTrackGeometry(horizonY, doorT, true);
+        const doorW_local = doorGeo.gauge * 1.18;
+        const doorH_local = doorW_local * 0.86;
+        const doorCenterX = doorGeo.centerX + doorW_local * 0.49;
+        const doorBaseY = doorGeo.y - doorH_local * 0.06;
+        const doorSpanX = noseW * 0.14;
+        const doorSpanH = doorH_local * 0.74;
+
+        // Open Doorway Cutout
         ctx.fillStyle = '#06140E';
         ctx.beginPath();
-        ctx.roundRect(92, -100, 56, 42, [8, 28, 6, 6]);
+        ctx.moveTo(doorCenterX - doorSpanX * 0.5, doorBaseY - doorSpanH);
+        ctx.lineTo(doorCenterX + doorSpanX * 0.5, doorBaseY - doorSpanH + doorSpanX * 0.35);
+        ctx.lineTo(doorCenterX + doorSpanX * 0.5, doorBaseY + doorSpanX * 0.35);
+        ctx.lineTo(doorCenterX - doorSpanX * 0.5, doorBaseY);
+        ctx.closePath();
         ctx.fill();
 
-        // Glowing LED Headlight
-        ctx.fillStyle = '#FACC15';
-        ctx.shadowColor = '#FACC15';
-        ctx.shadowBlur = 18;
-        ctx.beginPath();
-        ctx.arc(146, -22, 7, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        // Coach Windows
-        for (let wx = -190; wx <= 20; wx += 55) {
-          ctx.fillStyle = '#0F172A';
-          ctx.beginPath();
-          ctx.roundRect(wx, -95, 40, 32, 6);
+        if (doorOpenAmount > 0.05) {
+          ctx.fillStyle = `rgba(254, 243, 199, ${0.5 * doorOpenAmount})`;
           ctx.fill();
         }
 
-        // Sliding Automatic Door
-        const doorX = 45;
-        ctx.fillStyle = '#06140E';
-        ctx.fillRect(doorX, -95, 34, 88);
-        const slideOffset = doorOpenAmount * 15;
+        // Sliding Green Door Leaves
+        const slidePx = doorOpenAmount * (doorSpanX * 0.42);
         ctx.fillStyle = '#10B981';
-        ctx.fillRect(doorX - slideOffset, -95, 16, 88);
-        ctx.fillRect(doorX + 18 + slideOffset, -95, 16, 88);
+        ctx.fillRect(doorCenterX - doorSpanX * 0.5 - slidePx, doorBaseY - doorSpanH * 0.94, doorSpanX * 0.46, doorSpanH * 0.92);
+        ctx.fillRect(doorCenterX + slidePx, doorBaseY - doorSpanH * 0.88, doorSpanX * 0.46, doorSpanH * 0.92);
+
+        // 3. Front Vande Bharat Aerodynamic Face Centered Directly Between Left & Right Rails at noseGeo
+        const cx = noseGeo.centerX;
+        const by = noseGeo.y;
+
+        // Front Under-bumper Skirt resting right above the rails
+        ctx.fillStyle = '#16A34A';
+        ctx.beginPath();
+        ctx.moveTo(cx - noseW * 0.46, by - noseH * 0.14);
+        ctx.lineTo(cx + noseW * 0.46, by - noseH * 0.14);
+        ctx.lineTo(cx + noseW * 0.42, by + 2);
+        ctx.lineTo(cx - noseW * 0.42, by + 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Main Front Face Shell
+        const frontGrad = ctx.createLinearGradient(cx - noseW * 0.5, by - noseH, cx + noseW * 0.5, by);
+        frontGrad.addColorStop(0, '#E2E8F0');
+        frontGrad.addColorStop(0.5, '#FFFFFF');
+        frontGrad.addColorStop(1, '#CBD5E1');
+        ctx.fillStyle = frontGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - noseW * 0.44, by - noseH);
+        ctx.lineTo(cx + noseW * 0.44, by - noseH);
+        ctx.quadraticCurveTo(cx + noseW * 0.54, by - noseH * 0.45, cx + noseW * 0.47, by - noseH * 0.12);
+        ctx.lineTo(cx - noseW * 0.47, by - noseH * 0.12);
+        ctx.quadraticCurveTo(cx - noseW * 0.54, by - noseH * 0.45, cx - noseW * 0.44, by - noseH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Signature Emerald Nose Trim V-Curve
+        ctx.strokeStyle = '#16A34A';
+        ctx.lineWidth = Math.max(3, noseW * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(cx - noseW * 0.40, by - noseH * 0.92);
+        ctx.quadraticCurveTo(cx - noseW * 0.46, by - noseH * 0.35, cx - noseW * 0.25, by - noseH * 0.15);
+        ctx.moveTo(cx + noseW * 0.40, by - noseH * 0.92);
+        ctx.quadraticCurveTo(cx + noseW * 0.46, by - noseH * 0.35, cx + noseW * 0.25, by - noseH * 0.15);
+        ctx.stroke();
+
+        // Panoramic Front Cab Windshield
+        ctx.fillStyle = '#091512';
+        ctx.beginPath();
+        ctx.roundRect(cx - noseW * 0.34, by - noseH * 0.84, noseW * 0.68, noseH * 0.34, noseW * 0.08);
+        ctx.fill();
+
+        // Twin Glowing LED Headlights aligned symmetrically on the front face
+        ctx.fillStyle = '#FEF08A';
+        ctx.shadowColor = '#FACC15';
+        ctx.shadowBlur = 14;
+        const hlR = Math.max(2.5, noseW * 0.032);
+        ctx.beginPath();
+        ctx.arc(cx - noseW * 0.32, by - noseH * 0.24, hlR, 0, Math.PI * 2);
+        ctx.arc(cx + noseW * 0.32, by - noseH * 0.24, hlR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
 
         ctx.restore();
+
+        return {
+          doorTargetX: doorCenterX + 22,
+          doorTargetY: doorBaseY + 10,
+          trainScale: lerp(0.55, 1.05, arriveT)
+        };
       }
 
       // Draw Passing Indian Landscapes for Scene 04 (Western Ghats, Rivers, Bridges, Villages, Cities, Sunset, Rain, Night)
       function drawIndianLandscapes(horizonY, journeyT) {
-        // journeyT goes 0 -> 1 across Scene 04
         const scrollX = journeyT * 3200;
 
-        // Distant Western Ghats & Mountains (Parallax Layer 1)
+        // Distant Western Ghats & Mountains
         ctx.fillStyle = journeyT > 0.72 ? '#091815' : '#0D3324';
         ctx.beginPath();
         ctx.moveTo(0, horizonY);
@@ -1518,7 +1703,7 @@
         ctx.closePath();
         ctx.fill();
 
-        // Waterfall streak in Western Ghats (early-mid journey)
+        // Waterfall streak in Western Ghats
         if (journeyT < 0.45) {
           const wfX = ((900 - scrollX * 0.25) % (W + 200));
           ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
@@ -1529,18 +1714,17 @@
           ctx.stroke();
         }
 
-        // Green Fields & River Band
+        // Green Fields & Ground Band
         ctx.fillStyle = journeyT > 0.72 ? '#05120D' : '#0A291C';
         ctx.fillRect(0, horizonY, W, H - horizonY);
 
-        // Sparkling River & Steel Arch Bridge (mid journey)
+        // Sparkling River & Steel Arch Bridge
         if (journeyT > 0.22 && journeyT < 0.62) {
           ctx.fillStyle = journeyT > 0.5 ? '#1E3A5F' : '#0EA5E9';
           ctx.globalAlpha = 0.45;
           ctx.fillRect(0, horizonY + 12, W, 38);
           ctx.globalAlpha = 1;
 
-          // Bridge Girders passing by
           ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
           ctx.lineWidth = 3;
           for (let bx = -100; bx < W + 120; bx += 110) {
@@ -1553,14 +1737,13 @@
           }
         }
 
-        // Villages & City Skyline Silhouettes (later journey)
+        // Villages & City Skyline Silhouettes
         if (journeyT > 0.52) {
           for (let cx = 0; cx < W + 120; cx += 95) {
             const bx = ((cx - (scrollX * 0.7) % 95));
             const bh = 28 + ((cx * 17) % 58);
             ctx.fillStyle = '#071510';
             ctx.fillRect(bx, horizonY - bh, 52, bh);
-            // Glowing Night City Windows
             if (journeyT > 0.7) {
               ctx.fillStyle = '#FACC15';
               for (let wy = horizonY - bh + 8; wy < horizonY - 8; wy += 12) {
@@ -1571,7 +1754,7 @@
           }
         }
 
-        // Rain Effect (around journeyT 0.58 - 0.78)
+        // Monsoon Rain Effect
         if (journeyT > 0.56 && journeyT < 0.8) {
           ctx.strokeStyle = 'rgba(186, 230, 253, 0.38)';
           ctx.lineWidth = 1.3;
@@ -1593,27 +1776,23 @@
         ctx.clearRect(0, 0, W, H);
 
         const p = scrollProgress; // 0.0 to 1.0
-        const horizonY = H * 0.56;
+        const horizonY = H * 0.54;
 
         // Sky Color Transition: Sunrise -> Day -> Golden Sunset -> Night Lights -> Mint Dawn
         let topSky = [12, 42, 34];
         let botSky = [250, 204, 21];
         if (p < 0.4) {
-          // Morning Sunlight
           topSky = [10, 36, 29];
           botSky = [253, 224, 71];
         } else if (p < 0.65) {
-          // Lush Day -> Sunset
           const t = (p - 0.4) / 0.25;
           topSky = [Math.round(lerp(14, 49, t)), Math.round(lerp(65, 25, t)), Math.round(lerp(75, 55, t))];
           botSky = [Math.round(lerp(56, 249, t)), Math.round(lerp(189, 115, t)), Math.round(lerp(248, 22, t))];
         } else if (p < 0.85) {
-          // Night Lights
           const t = (p - 0.65) / 0.2;
           topSky = [Math.round(lerp(49, 4, t)), Math.round(lerp(25, 12, t)), Math.round(lerp(55, 14, t))];
           botSky = [Math.round(lerp(249, 11, t)), Math.round(lerp(115, 31, t)), Math.round(lerp(22, 22, t))];
         } else {
-          // Destination Mint Glow
           topSky = [6, 20, 14];
           botSky = [16, 185, 129];
         }
@@ -1628,7 +1807,7 @@
         const sunY = p < 0.65 ? lerp(horizonY - 55, horizonY - 10, p / 0.65) : horizonY - 120;
         ctx.fillStyle = p > 0.65 && p < 0.85 ? 'rgba(248, 250, 252, 0.85)' : 'rgba(250, 204, 21, 0.55)';
         ctx.beginPath();
-        ctx.arc(W * 0.72, sunY, 36, 0, Math.PI * 2);
+        ctx.arc(W * 0.78, sunY, 34, 0, Math.PI * 2);
         ctx.fill();
 
         // Moving Clouds
@@ -1665,35 +1844,43 @@
 
         // Scene Routing Logic (Scenes 01 -> 05)
         if (p < 0.18) {
-          // SCENE 01: Traveler standing at starting point, camera slowly moves in
+          // SCENE 01: Traveler standing on the platform overlooking the perspective track
           const t = p / 0.18;
           drawIndianLandscapes(horizonY, 0.02);
-          drawRailwayTrack(horizonY, 0, 0);
-          const camScale = lerp(0.85, 1.15, t);
-          drawTraveler(W * 0.36, horizonY + 125, camScale, 0, false);
+          drawStationAndTrack(horizonY, 0, 0, true);
+          const camScale = lerp(0.92, 1.15, t);
+          drawTraveler(W * 0.72, horizonY + 165, camScale, 0, false);
         } else if (p < 0.34) {
-          // SCENE 02: Traveler walks naturally toward railway platform
+          // SCENE 02: Traveler walks smoothly along the platform toward the yellow boarding line
           const t = (p - 0.18) / 0.16;
           drawIndianLandscapes(horizonY, 0.05);
-          drawRailwayTrack(horizonY, 0, 0.1);
-          const walkX = lerp(W * 0.36, W * 0.46, t);
-          drawTraveler(walkX, horizonY + 120, 1.15, t * 14, false);
+          drawStationAndTrack(horizonY, 0, 0.1, true);
+          const walkX = lerp(W * 0.72, W * 0.58, t);
+          const walkY = lerp(horizonY + 165, horizonY + 145, t);
+          drawTraveler(walkX, walkY, 1.12, t * 14, false);
         } else if (p < 0.50) {
-          // SCENE 03: Modern train arrives, doors open, traveler boards
+          // SCENE 03: Perspective Vande Bharat train glides down the track alongside the platform, doors open, traveler boards
           const t = (p - 0.34) / 0.16;
           drawIndianLandscapes(horizonY, 0.08);
-          drawRailwayTrack(horizonY, 0, 0.15);
-          const trainX = lerp(-240, W * 0.45, Math.min(1, t * 1.4));
-          const doorOpen = t > 0.45 ? Math.min(1, (t - 0.45) * 3) : 0;
-          drawModernTrain(trainX, horizonY + 45, Math.min(1, W / 950), doorOpen);
-          if (t < 0.85) {
-            drawTraveler(W * 0.46, lerp(horizonY + 120, horizonY + 55, Math.max(0, (t - 0.4) / 0.45)), lerp(1.15, 0.72, t), t * 12, false);
+          drawStationAndTrack(horizonY, 0, 0.15, true);
+
+          const arriveT = Math.min(1, t * 1.65);
+          const doorOpen = t > 0.42 ? Math.min(1, (t - 0.42) * 3.2) : 0;
+          const trainInfo = drawPerspectiveTrainOnTrack(horizonY, arriveT, doorOpen);
+
+          // Traveler steps from platform edge directly into the open coach door
+          if (t < 0.88) {
+            const boardT = Math.max(0, (t - 0.42) / 0.46);
+            const tx = lerp(W * 0.58, trainInfo.doorTargetX + 26, boardT);
+            const ty = lerp(horizonY + 145, trainInfo.doorTargetY + 12, boardT);
+            const tScale = lerp(1.12, trainInfo.trainScale * 0.88, boardT);
+            drawTraveler(tx, ty, tScale, boardT * 10, false);
           }
         } else if (p < 0.84) {
           // SCENE 04: Scroll-controlled train moving across Indian landscapes + Interior Window View
           const t = (p - 0.50) / 0.34;
           drawIndianLandscapes(horizonY, t);
-          drawRailwayTrack(horizonY, t * 18, 0.25);
+          drawStationAndTrack(horizonY, t * 18, 0.25, false);
 
           // Cinematic Train Window Frame Overlay
           ctx.save();
@@ -1702,11 +1889,11 @@
           ctx.strokeRect(0, 0, W, H);
           ctx.restore();
         } else {
-          // SCENE 05: Destination reached, happy traveler exits, track morphs into glowing route & official TripMint logo
+          // SCENE 05: Destination station reached, happy traveler exits on platform, track morphs into glowing route & official TripMint logo
           const t = (p - 0.84) / 0.16;
           drawIndianLandscapes(horizonY, 0.98);
-          drawRailwayTrack(horizonY, 0, Math.min(1, t * 1.6));
-          drawTraveler(W * 0.32, horizonY + 120, 1.15, 0, true);
+          drawStationAndTrack(horizonY, 0, Math.min(1, t * 1.6), true);
+          drawTraveler(W * 0.66, horizonY + 155, 1.15, 0, true);
 
           // Glowing Route Morph Arc leading into center
           if (t > 0.25 && logoImg.complete) {
@@ -1717,8 +1904,8 @@
             ctx.lineWidth = 3;
             ctx.setLineDash([8, 8]);
             ctx.beginPath();
-            ctx.moveTo(W * 0.5, horizonY);
-            ctx.quadraticCurveTo(W * 0.5, H * 0.38, W * 0.5, H * 0.32);
+            ctx.moveTo(W * 0.42, horizonY);
+            ctx.quadraticCurveTo(W * 0.46, H * 0.36, W * 0.5, H * 0.28);
             ctx.stroke();
             ctx.restore();
           }
@@ -1807,7 +1994,7 @@
     })();
 
     // GSAP ScrollTrigger & Cross-Device MatchMedia
-    gsap.registerPlugin(ScrollTrigger);
+    
 
     // Universal Fade-Up Reveal
     gsap.utils.toArray('.reveal-up').forEach((elem) => {
