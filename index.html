@@ -1810,6 +1810,20 @@
         pass.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
       });
     });
+    // Disable Previous Travel Dates
+    function setMinimumTravelDate() {
+      const today = new Date();
+      const localToday = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, '0'),
+        String(today.getDate()).padStart(2, '0')
+      ].join('-');
+
+      document.getElementById('widgetDate').min = localToday;
+      document.getElementById('bpDate').min = localToday;
+    }
+
+    setMinimumTravelDate();
   </script>
 </body>
 
