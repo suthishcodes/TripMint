@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TripMint — Confirmed Train, Tatkal &amp; Flight Ticket Booking via WhatsApp</title>
-  <meta name="description" content="Skip booking portal stress and waitlist anxiety. Book confirmed train, Tatkal, and flight tickets effortlessly on WhatsApp with TripMint. Travel Smart. Travel Easy." />
-  <meta property="og:title" content="TripMint — Confirmed Train, Tatkal &amp; Flight Ticket Booking via WhatsApp" />
-  <meta property="og:description" content="Skip booking portal stress and waitlist anxiety. Book confirmed train, Tatkal, and flight tickets effortlessly on WhatsApp with TripMint. Travel Smart. Travel Easy." />
+  <title>TripMint - Confirmed Train, Tatkal &amp; Flight Ticket Booking via WhatsApp</title>
+  <meta name="description"
+    content="Skip booking portal stress and waitlist anxiety. Book confirmed train, Tatkal, and flight tickets effortlessly on WhatsApp with TripMint. Travel Smart. Travel Easy." />
+  <meta property="og:title" content="TripMint - Confirmed Train, Tatkal &amp; Flight Ticket Booking via WhatsApp" />
+  <meta property="og:description"
+    content="Skip booking portal stress and waitlist anxiety. Book confirmed train, Tatkal, and flight tickets effortlessly on WhatsApp with TripMint. Travel Smart. Travel Easy." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tripmint.in" />
   <meta property="og:image" content="./tripmint-logo.png" />
@@ -21,7 +24,9 @@
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -57,63 +62,104 @@
       font-family: 'Inter', sans-serif;
       overflow-x: hidden;
     }
-    h1, h2, h3, h4, .font-display {
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-display {
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
+
     .hero-height {
       min-height: 100dvh;
     }
+
     .glass-card {
       background: rgba(11, 31, 22, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(16, 185, 129, 0.18);
     }
+
     .mint-glow {
       box-shadow: 0 0 40px rgba(16, 185, 129, 0.22);
     }
+
     .gold-glow {
       box-shadow: 0 10px 30px rgba(250, 204, 21, 0.25);
     }
+
     /* Official Logo Premium Animations (Preserves exact proportions, zero distortion/recoloring) */
     .tm-logo-img {
       object-fit: contain;
       will-change: transform, opacity, filter;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
     }
+
     .tm-logo-glow {
       filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.35));
     }
+
     .tm-logo-hover:hover .tm-logo-img {
       transform: scale(1.04) translateY(-1px);
       filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.55));
     }
+
     @keyframes logoFloat {
-      0%, 100% { transform: translate3d(0, 0px, 0); }
-      50% { transform: translate3d(0, -6px, 0); }
+
+      0%,
+      100% {
+        transform: translate3d(0, 0px, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -6px, 0);
+      }
     }
+
     .tm-logo-float {
       animation: logoFloat 4.5s ease-in-out infinite;
     }
+
     @keyframes flightReveal {
-      0% { opacity: 0; transform: translate3d(-24px, 10px, 0) scale(0.94); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      0% {
+        opacity: 0;
+        transform: translate3d(-24px, 10px, 0) scale(0.94);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
+
     .tm-flight-reveal {
       animation: flightReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
+
     /* Ticket perforated edge */
     .ticket-divider {
       background-image: radial-gradient(circle at 0 50%, #06140E 10px, transparent 11px),
-                        radial-gradient(circle at 100% 50%, #06140E 10px, transparent 11px);
+        radial-gradient(circle at 100% 50%, #06140E 10px, transparent 11px);
     }
+
     @keyframes floatSlow {
-      0%, 100% { transform: translate3d(0, 0px, 0); }
-      50% { transform: translate3d(0, -10px, 0); }
+
+      0%,
+      100% {
+        transform: translate3d(0, 0px, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -10px, 0);
+      }
     }
+
     .animate-float {
       animation: floatSlow 5s ease-in-out infinite;
     }
+
     /* Cinematic Journey Canvas Styling */
     .cinema-stage {
       height: 100dvh;
@@ -122,45 +168,55 @@
       overflow: hidden;
       background: #06140E;
     }
+
     /* Custom scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
     }
+
     ::-webkit-scrollbar-track {
       background: #06140E;
     }
+
     ::-webkit-scrollbar-thumb {
       background: #16A34A;
       border-radius: 999px;
     }
   </style>
 </head>
+
 <body class="antialiased selection:bg-mintBright selection:text-forest pb-20 md:pb-0">
 
   <!-- ========================================================= -->
   <!-- PREMIUM LOADING SCREEN WITH OFFICIAL TRIPMINT LOGO        -->
   <!-- ========================================================= -->
-  <div id="loadingScreen" class="fixed inset-0 z-[100] bg-forest flex flex-col items-center justify-center transition-opacity duration-700">
+  <div id="loadingScreen"
+    class="fixed inset-0 z-[100] bg-forest flex flex-col items-center justify-center transition-opacity duration-700">
     <div class="relative flex flex-col items-center">
       <div class="w-48 h-48 rounded-full bg-mint/15 blur-3xl absolute -z-10"></div>
-      <img src="./tripmint-logo.png" alt="TripMint Official Logo" class="h-20 sm:h-24 w-auto tm-logo-img tm-logo-glow tm-flight-reveal" />
+      <img src="./tripmint-logo.png" alt="TripMint Official Logo"
+        class="h-20 sm:h-24 w-auto tm-logo-img tm-logo-glow tm-flight-reveal" />
       <div class="mt-6 w-44 h-1 bg-white/10 rounded-full overflow-hidden">
-        <div id="loaderBar" class="h-full bg-gradient-to-r from-mint via-mintBright to-gold w-0 transition-all duration-500"></div>
+        <div id="loaderBar"
+          class="h-full bg-gradient-to-r from-mint via-mintBright to-gold w-0 transition-all duration-500"></div>
       </div>
     </div>
   </div>
 
   <!-- Top Scroll Progress Bar (Flight/Rail Path) -->
   <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-white/5">
-    <div id="scrollProgress" class="h-full bg-gradient-to-r from-mint via-mintBright to-gold w-0 transition-all duration-75"></div>
+    <div id="scrollProgress"
+      class="h-full bg-gradient-to-r from-mint via-mintBright to-gold w-0 transition-all duration-75"></div>
   </div>
 
   <!-- Sticky Navbar -->
-  <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-forest/85 backdrop-blur-md border-b border-white/10">
+  <header
+    class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-forest/85 backdrop-blur-md border-b border-white/10">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
       <!-- Official TripMint Logo (Magnetic Hover + Crisp Resolution) -->
       <a href="#" class="flex items-center tm-logo-hover magnetic-logo" aria-label="TripMint Home">
-        <img src="./tripmint-logo.png" alt="TripMint — Travel Smart. Travel Easy." class="h-11 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
+        <img src="./tripmint-logo.png" alt="TripMint - Travel Smart. Travel Easy."
+          class="h-11 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
       </a>
 
       <!-- Desktop Nav Links -->
@@ -174,10 +230,16 @@
 
       <!-- Header CTA with Official Logo Emblem -->
       <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
-         target="_blank" rel="noopener noreferrer"
-         class="inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
+        target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
         <span class="bg-forest rounded-full p-1 flex items-center justify-center">
-          <img src="./tripmint-logo.png" alt="" class="h-4 w-auto tm-logo-img" />
+          <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#25D366"
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+            <path fill="#FFFFFF"
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+          </svg>
+
         </span>
         <span>Book Now</span>
       </a>
@@ -185,16 +247,21 @@
   </header>
 
   <!-- Floating Side Quick Navigation Pill (Desktop) -->
-  <aside aria-label="Section Quick Navigation" class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 glass-card px-2.5 py-4 rounded-full">
+  <aside aria-label="Section Quick Navigation"
+    class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 glass-card px-2.5 py-4 rounded-full">
     <a href="#hero" title="Top" class="p-1 rounded-full hover:bg-white/10 transition">
       <img src="./tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
     </a>
     <div class="w-4 h-px bg-white/15"></div>
-    <a href="#why-tripmint" title="Why TripMint" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
-    <a href="#how-it-works" title="How It Works" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
-    <a href="#cinematic-journey" title="Cinematic Journey" class="w-2.5 h-2.5 rounded-full bg-gold/60 hover:bg-gold transition"></a>
+    <a href="#why-tripmint" title="Why TripMint"
+      class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
+    <a href="#how-it-works" title="How It Works"
+      class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
+    <a href="#cinematic-journey" title="Cinematic Journey"
+      class="w-2.5 h-2.5 rounded-full bg-gold/60 hover:bg-gold transition"></a>
     <a href="#routes" title="Routes" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
-    <a href="#faq" title="Boarding Pass & FAQ" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
+    <a href="#faq" title="Boarding Pass & FAQ"
+      class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
   </aside>
 
   <main>
@@ -207,8 +274,8 @@
         <div class="absolute -top-24 right-1/4 w-[520px] h-[520px] rounded-full bg-mint/15 blur-[130px]"></div>
         <div class="absolute bottom-0 left-10 w-[400px] h-[400px] rounded-full bg-gold/10 blur-[120px]"></div>
         <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 1440 800" fill="none">
-          <path d="M-100 650 C 350 580, 750 250, 1540 120" stroke="#10B981" stroke-width="2" stroke-dasharray="10 10"/>
-          <path d="M-100 690 C 380 610, 780 290, 1540 160" stroke="#FACC15" stroke-width="1" stroke-dasharray="4 12"/>
+          <path d="M-100 650 C 350 580, 750 250, 1540 120" stroke="#10B981" stroke-width="2" stroke-dasharray="10 10" />
+          <path d="M-100 690 C 380 610, 780 290, 1540 160" stroke="#FACC15" stroke-width="1" stroke-dasharray="4 12" />
         </svg>
       </div>
 
@@ -217,54 +284,76 @@
         <div class="lg:col-span-7 text-center lg:text-left">
           <!-- Official TripMint Logo Hero Reveal -->
           <div class="flex justify-center lg:justify-start mb-4">
-            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-forestCard/90 border border-mintBright/25 tm-logo-hover tm-logo-float">
-              <img src="./tripmint-logo.png" alt="TripMint Official Brand Logo" class="h-10 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
+            <div
+              class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-forestCard/90 border border-mintBright/25 tm-logo-hover tm-logo-float">
+              <img src="./tripmint-logo.png" alt="TripMint Official Brand Logo"
+                class="h-10 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
             </div>
           </div>
 
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint/15 border border-mintBright/30 text-mintBright text-xs font-semibold tracking-wide uppercase mb-5">
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint/15 border border-mintBright/30 text-mintBright text-xs font-semibold tracking-wide uppercase mb-5">
             <span class="w-2 h-2 rounded-full bg-mintBright animate-ping"></span>
             Human-Assisted Train, Tatkal &amp; Flight Bookings
           </div>
 
-          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] tracking-tight text-white mb-5">
-            Skip the Booking Stress. <span class="text-transparent bg-clip-text bg-gradient-to-r from-mintBright to-gold">Get Your Ticket Confirmed.</span>
+          <h1
+            class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] tracking-tight text-white mb-5">
+            Skip the Booking Stress. <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-mintBright to-gold">Get Your Ticket
+              Confirmed.</span>
           </h1>
 
           <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
-            Struggling with slow portals, Tatkal rush, or confusing flight fares? Just message <strong class="text-white">TripMint</strong> on WhatsApp — we handle the booking, you pack your bags.
+            Struggling with slow portals, Tatkal rush, or confusing flight fares? Just message <strong
+              class="text-white">TripMint</strong> on WhatsApp - we handle the booking, you pack your bags.
           </p>
 
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
-               target="_blank" rel="noopener noreferrer"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-base px-7 py-4 rounded-xl gold-glow transition transform hover:-translate-y-0.5 min-h-[52px]">
-              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-base px-7 py-4 rounded-xl gold-glow transition transform hover:-translate-y-0.5 min-h-[52px]">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#25D366"
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+                <path fill="#FFFFFF"
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+              </svg>
+
               <span>Book via WhatsApp</span>
             </a>
 
             <a href="#how-it-works"
-               class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 hover:border-mintBright/50 bg-white/5 text-white font-medium text-base transition min-h-[52px]">
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 hover:border-mintBright/50 bg-white/5 text-white font-medium text-base transition min-h-[52px]">
               <span>How It Works</span>
-              <svg class="w-4 h-4 text-mintBright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              <svg class="w-4 h-4 text-mintBright" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
             </a>
           </div>
 
           <!-- Quick Trust Micro-pills -->
-          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
-            <span class="flex items-center gap-1.5"><span class="text-mintBright">✓</span> Train &amp; Tatkal Assistance</span>
-            <span class="flex items-center gap-1.5"><span class="text-mintBright">✓</span> Domestic &amp; International Flights</span>
+          <div
+            class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-mintBright">✓</span> Train &amp; Tatkal
+              Assistance</span>
+            <span class="flex items-center gap-1.5"><span class="text-mintBright">✓</span> Domestic &amp; International
+              Flights</span>
             <span class="flex items-center gap-1.5"><span class="text-mintBright">✓</span> All-Inclusive Fares</span>
           </div>
         </div>
 
         <!-- Right Interactive Visual: Confirmed E-Ticket Card -->
         <div class="lg:col-span-5 flex justify-center">
-          <div id="heroTicketCard" class="w-full max-w-sm bg-white text-forest rounded-2xl shadow-2xl overflow-hidden mint-glow animate-float transform transition-transform duration-300">
+          <div id="heroTicketCard"
+            class="w-full max-w-sm bg-white text-forest rounded-2xl shadow-2xl overflow-hidden mint-glow animate-float transform transition-transform duration-300">
             <!-- Ticket Top Banner with Official Logo Badge -->
             <div class="bg-forest px-5 py-3 flex items-center justify-between text-white border-b border-mintBright/30">
               <img src="./tripmint-logo.png" alt="TripMint" class="h-7 w-auto tm-logo-img" />
-              <span class="bg-mint/25 border border-mintBright/40 text-mintBright px-2.5 py-0.5 rounded-full text-[11px] font-semibold">TATKAL / FLIGHT</span>
+              <span
+                class="bg-mint/25 border border-mintBright/40 text-mintBright px-2.5 py-0.5 rounded-full text-[11px] font-semibold">TATKAL
+                / FLIGHT</span>
             </div>
 
             <!-- Route Info -->
@@ -297,7 +386,8 @@
                   <div class="flex items-center gap-2.5">
                     <span class="text-red-500/80 line-through font-display font-bold text-sm">WL 47</span>
                     <span class="text-slate-400">→</span>
-                    <span id="confirmedStamp" class="inline-flex items-center gap-1 bg-mint/15 border-2 border-mint text-mint font-display font-extrabold text-sm px-2.5 py-0.5 rounded-md tracking-wide">
+                    <span id="confirmedStamp"
+                      class="inline-flex items-center gap-1 bg-mint/15 border-2 border-mint text-mint font-display font-extrabold text-sm px-2.5 py-0.5 rounded-md tracking-wide">
                       CONFIRMED ✓
                     </span>
                   </div>
@@ -321,16 +411,26 @@
                 <p class="text-xs font-bold text-forest">Your WhatsApp Chat</p>
               </div>
               <svg class="h-8 w-28 text-forest" viewBox="0 0 120 32" fill="currentColor">
-                <rect x="2" y="2" width="3" height="28"/><rect x="8" y="2" width="1" height="28"/>
-                <rect x="12" y="2" width="4" height="28"/><rect x="19" y="2" width="2" height="28"/>
-                <rect x="24" y="2" width="1" height="28"/><rect x="28" y="2" width="3" height="28"/>
-                <rect x="35" y="2" width="2" height="28"/><rect x="40" y="2" width="4" height="28"/>
-                <rect x="47" y="2" width="1" height="28"/><rect x="52" y="2" width="3" height="28"/>
-                <rect x="58" y="2" width="2" height="28"/><rect x="64" y="2" width="1" height="28"/>
-                <rect x="68" y="2" width="4" height="28"/><rect x="75" y="2" width="2" height="28"/>
-                <rect x="81" y="2" width="3" height="28"/><rect x="88" y="2" width="1" height="28"/>
-                <rect x="92" y="2" width="3" height="28"/><rect x="98" y="2" width="2" height="28"/>
-                <rect x="104" y="2" width="4" height="28"/><rect x="112" y="2" width="2" height="28"/>
+                <rect x="2" y="2" width="3" height="28" />
+                <rect x="8" y="2" width="1" height="28" />
+                <rect x="12" y="2" width="4" height="28" />
+                <rect x="19" y="2" width="2" height="28" />
+                <rect x="24" y="2" width="1" height="28" />
+                <rect x="28" y="2" width="3" height="28" />
+                <rect x="35" y="2" width="2" height="28" />
+                <rect x="40" y="2" width="4" height="28" />
+                <rect x="47" y="2" width="1" height="28" />
+                <rect x="52" y="2" width="3" height="28" />
+                <rect x="58" y="2" width="2" height="28" />
+                <rect x="64" y="2" width="1" height="28" />
+                <rect x="68" y="2" width="4" height="28" />
+                <rect x="75" y="2" width="2" height="28" />
+                <rect x="81" y="2" width="3" height="28" />
+                <rect x="88" y="2" width="1" height="28" />
+                <rect x="92" y="2" width="3" height="28" />
+                <rect x="98" y="2" width="2" height="28" />
+                <rect x="104" y="2" width="4" height="28" />
+                <rect x="112" y="2" width="2" height="28" />
               </svg>
             </div>
           </div>
@@ -349,15 +449,18 @@
             Tired of Portal Crashes &amp; Waitlist Anxiety?
           </h2>
           <p class="text-slate-400 text-base">
-            Booking a ticket shouldn’t feel like an exam. Compare the usual booking headache with the TripMint experience.
+            Booking a ticket shouldn’t feel like an exam. Compare the usual booking headache with the TripMint
+            experience.
           </p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-8 items-stretch">
           <!-- Beat 1: The Struggle -->
-          <div class="reveal-left rounded-2xl p-6 sm:p-8 bg-red-950/20 border border-red-500/20 flex flex-col justify-between">
+          <div
+            class="reveal-left rounded-2xl p-6 sm:p-8 bg-red-950/20 border border-red-500/20 flex flex-col justify-between">
             <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-bold mb-6">
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-bold mb-6">
                 ✕ The Usual Booking Struggle
               </div>
               <div class="space-y-3.5">
@@ -381,10 +484,12 @@
           </div>
 
           <!-- Beat 2: The TripMint WhatsApp Solution -->
-          <div class="reveal-right rounded-2xl p-6 sm:p-8 glass-card mint-glow flex flex-col justify-between relative overflow-hidden">
+          <div
+            class="reveal-right rounded-2xl p-6 sm:p-8 glass-card mint-glow flex flex-col justify-between relative overflow-hidden">
             <div>
               <div class="flex items-center justify-between mb-6">
-                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mintBright/20 text-mintBright text-xs font-bold">
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mintBright/20 text-mintBright text-xs font-bold">
                   ✓ The TripMint WhatsApp Way
                 </div>
                 <img src="./tripmint-logo.png" alt="TripMint" class="h-7 w-auto tm-logo-img" />
@@ -399,9 +504,11 @@
                   </div>
                 </div>
                 <div class="flex justify-start">
-                  <div class="bg-forestCard border border-white/10 text-slate-100 text-sm px-4 py-2.5 rounded-2xl rounded-tl-sm max-w-[88%] shadow">
+                  <div
+                    class="bg-forestCard border border-white/10 text-slate-100 text-sm px-4 py-2.5 rounded-2xl rounded-tl-sm max-w-[88%] shadow">
                     <span class="text-[11px] font-bold text-mintBright block mb-0.5">TripMint Support</span>
-                    On it! Found confirmed seats on Pandian Express. Sharing your all-inclusive fare &amp; ticket details right away! 🚆✨
+                    On it! Found confirmed seats on Pandian Express. Sharing your all-inclusive fare &amp; ticket
+                    details right away! 🚆✨
                     <span class="block text-[10px] text-slate-400 text-right mt-1">10:04 AM</span>
                   </div>
                 </div>
@@ -411,8 +518,7 @@
             <div class="mt-6 flex items-center justify-between">
               <p class="text-xs text-mintBright font-medium">Zero portal hassle. Real human help.</p>
               <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20Can%20you%20help%20me%20check%20ticket%20availability?"
-                 target="_blank" rel="noopener noreferrer"
-                 class="text-xs font-bold text-gold hover:underline">
+                target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-gold hover:underline">
                 Try it on WhatsApp →
               </a>
             </div>
@@ -430,7 +536,8 @@
           <div class="flex justify-center mb-3">
             <img src="./tripmint-logo.png" alt="TripMint" class="h-9 w-auto tm-logo-img opacity-90" />
           </div>
-          <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">Simple 3-Step Process</span>
+          <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">Simple 3-Step
+            Process</span>
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
             From WhatsApp Message to Confirmed Ticket
           </h2>
@@ -443,37 +550,46 @@
 
           <div class="space-y-8 sm:space-y-12">
             <div class="reveal-up relative flex flex-col sm:flex-row items-start gap-5 sm:gap-8">
-              <div class="w-16 h-16 rounded-2xl bg-mint/20 border border-mintBright/40 flex items-center justify-center font-display font-extrabold text-xl text-mintBright shrink-0 z-10">
+              <div
+                class="w-16 h-16 rounded-2xl bg-mint/20 border border-mintBright/40 flex items-center justify-center font-display font-extrabold text-xl text-mintBright shrink-0 z-10">
                 01
               </div>
               <div class="glass-card rounded-2xl p-6 flex-1 w-full">
                 <h3 class="font-display font-bold text-xl text-white mb-2">Ping Us on WhatsApp</h3>
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Message <strong class="text-white">+91 9087996351</strong> with your <strong>From</strong>, <strong>To</strong>, <strong>Travel Date</strong>, and passenger details in plain text or a quick voice note.
+                  Message <strong class="text-white">+91 9087996351</strong> with your <strong>From</strong>,
+                  <strong>To</strong>, <strong>Travel Date</strong>, and passenger details in plain text or a quick
+                  voice note.
                 </p>
               </div>
             </div>
 
             <div class="reveal-up relative flex flex-col sm:flex-row items-start gap-5 sm:gap-8">
-              <div class="w-16 h-16 rounded-2xl bg-mint/20 border border-mintBright/40 flex items-center justify-center font-display font-extrabold text-xl text-mintBright shrink-0 z-10">
+              <div
+                class="w-16 h-16 rounded-2xl bg-mint/20 border border-mintBright/40 flex items-center justify-center font-display font-extrabold text-xl text-mintBright shrink-0 z-10">
                 02
               </div>
               <div class="glass-card rounded-2xl p-6 flex-1 w-full">
-                <h3 class="font-display font-bold text-xl text-white mb-2">Get Confirmed Options &amp; All-Inclusive Fare</h3>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Get Confirmed Options &amp; All-Inclusive
+                  Fare</h3>
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Our team checks real-time train/Tatkal availability and best flight fares, sharing a clear, <strong>all-inclusive quote</strong> with zero hidden charges.
+                  Our team checks real-time train/Tatkal availability and best flight fares, sharing a clear,
+                  <strong>all-inclusive quote</strong> with zero hidden charges.
                 </p>
               </div>
             </div>
 
             <div class="reveal-up relative flex flex-col sm:flex-row items-start gap-5 sm:gap-8">
-              <div class="w-16 h-16 rounded-2xl bg-gold/20 border border-gold/50 flex items-center justify-center font-display font-extrabold text-xl text-gold shrink-0 z-10">
+              <div
+                class="w-16 h-16 rounded-2xl bg-gold/20 border border-gold/50 flex items-center justify-center font-display font-extrabold text-xl text-gold shrink-0 z-10">
                 03
               </div>
               <div class="glass-card rounded-2xl p-6 flex-1 w-full">
-                <h3 class="font-display font-bold text-xl text-white mb-2">Instant UPI Payment &amp; Ticket Delivery</h3>
+                <h3 class="font-display font-bold text-xl text-white mb-2">Instant UPI Payment &amp; Ticket Delivery
+                </h3>
                 <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-                  Complete your payment easily via UPI and receive your official <strong>confirmed e-ticket PDF</strong> directly in your WhatsApp chat.
+                  Complete your payment easily via UPI and receive your official <strong>confirmed e-ticket PDF</strong>
+                  directly in your WhatsApp chat.
                 </p>
               </div>
             </div>
@@ -485,18 +601,24 @@
     <!-- ========================================================= -->
     <!-- CINEMATIC SCROLL STORYTELLING JOURNEY (SCENES 01 – 05)    -->
     <!-- ========================================================= -->
-    <section id="cinematic-journey" aria-label="Cinematic Indian Rail Journey" class="relative bg-forest border-t border-white/10">
+    <section id="cinematic-journey" aria-label="Cinematic Indian Rail Journey"
+      class="relative bg-forest border-t border-white/10">
       <div id="cinemaPin" class="cinema-stage flex flex-col justify-between">
         <!-- High-FPS GPU Accelerated Canvas Scene -->
         <canvas id="cinemaCanvas" class="absolute inset-0 w-full h-full block"></canvas>
 
         <!-- Top Cinematic HUD -->
-        <div class="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-20 sm:pt-24 flex items-center justify-between pointer-events-none">
-          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-forest/75 backdrop-blur-md border border-white/15">
+        <div
+          class="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-20 sm:pt-24 flex items-center justify-between pointer-events-none">
+          <div
+            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-forest/75 backdrop-blur-md border border-white/15">
             <img src="./tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
-            <span id="cinemaSceneBadge" class="text-[11px] font-display font-bold uppercase tracking-widest text-gold">Scene 01 • The Departure</span>
+            <span id="cinemaSceneBadge"
+              class="text-[11px] font-display font-bold uppercase tracking-widest text-gold">Scene 01 • The
+              Departure</span>
           </div>
-          <div class="hidden sm:flex items-center gap-2 text-xs text-slate-300 bg-forest/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+          <div
+            class="hidden sm:flex items-center gap-2 text-xs text-slate-300 bg-forest/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
             <span>Scroll to drive the journey</span>
             <span class="text-mintBright animate-bounce">↓</span>
           </div>
@@ -505,10 +627,12 @@
         <!-- Dynamic Narrative Caption Overlay -->
         <div class="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 text-center pointer-events-none my-auto">
           <div id="cinemaCaptionBox" class="transition-all duration-300">
-            <p id="cinemaLandscapeTag" class="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-mintBright mb-2 drop-shadow">
+            <p id="cinemaLandscapeTag"
+              class="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-mintBright mb-2 drop-shadow">
               Morning Mist • Starting Point
             </p>
-            <h2 id="cinemaHeadline" class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white leading-tight drop-shadow-lg">
+            <h2 id="cinemaHeadline"
+              class="font-display font-extrabold text-2xl sm:text-4xl lg:text-5xl text-white leading-tight drop-shadow-lg">
               Every Great Journey Begins With Peace of Mind.
             </h2>
             <p id="cinemaSubline" class="text-slate-200 text-sm sm:text-base mt-2 max-w-xl mx-auto drop-shadow">
@@ -517,16 +641,25 @@
           </div>
 
           <!-- Scene 05 Finale Logo Morph & CTA Reveal -->
-          <div id="cinemaFinaleCard" class="opacity-0 pointer-events-none scale-95 transition-all duration-500 mt-4 flex flex-col items-center">
-            <div class="p-6 sm:p-8 rounded-3xl bg-forest/90 backdrop-blur-xl border border-mintBright/40 mint-glow max-w-md w-full">
-              <img src="./tripmint-logo.png" alt="TripMint — Travel Smart. Travel Easy." class="h-16 sm:h-20 w-auto mx-auto tm-logo-img tm-logo-glow mb-3" />
+          <div id="cinemaFinaleCard"
+            class="opacity-0 pointer-events-none scale-95 transition-all duration-500 mt-4 flex flex-col items-center">
+            <div
+              class="p-6 sm:p-8 rounded-3xl bg-forest/90 backdrop-blur-xl border border-mintBright/40 mint-glow max-w-md w-full">
+              <img src="./tripmint-logo.png" alt="TripMint - Travel Smart. Travel Easy."
+                class="h-16 sm:h-20 w-auto mx-auto tm-logo-img tm-logo-glow mb-3" />
               <p class="font-display font-bold text-lg sm:text-xl text-mintBright tracking-wide mb-5">
                 Travel Smart. Travel Easy.
               </p>
               <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20my%20journey."
-                 target="_blank" rel="noopener noreferrer"
-                 class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
-                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                target="_blank" rel="noopener noreferrer"
+                class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#25D366"
+                    d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+                  <path fill="#FFFFFF"
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+                </svg>
+
                 <span>Book Your Journey on WhatsApp</span>
               </a>
             </div>
@@ -558,7 +691,8 @@
       <div class="max-w-6xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal-up">
           <div>
-            <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">Express Corridors</span>
+            <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">Express
+              Corridors</span>
             <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
               Popular Train &amp; Flight Routes
             </h2>
@@ -572,9 +706,10 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
           <!-- Route 1 -->
           <button type="button" onclick="selectRoute('Chennai', 'Madurai', 'Train / Tatkal')"
-                  class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp; Tatkal</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp;
+                Tatkal</span>
               <img src="./tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
             </div>
             <div class="mt-4">
@@ -585,9 +720,10 @@
 
           <!-- Route 2 -->
           <button type="button" onclick="selectRoute('Bengaluru', 'Chennai', 'Train / Flight')"
-                  class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp; Flight</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp;
+                Flight</span>
               <img src="./tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
             </div>
             <div class="mt-4">
@@ -598,9 +734,10 @@
 
           <!-- Route 3 -->
           <button type="button" onclick="selectRoute('Coimbatore', 'Chennai', 'Train / Tatkal')"
-                  class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp; Tatkal</span>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp;
+                Tatkal</span>
               <img src="./tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
             </div>
             <div class="mt-4">
@@ -611,7 +748,7 @@
 
           <!-- Route 4 -->
           <button type="button" onclick="selectRoute('Chennai', 'Mumbai / Delhi', 'Flight')"
-                  class="route-card text-left glass-card hover:border-gold p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            class="route-card text-left glass-card hover:border-gold p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-gold/20 text-gold">✈ Domestic Flights</span>
               <img src="./tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
@@ -636,24 +773,25 @@
 
             <div class="grid sm:grid-cols-3 gap-4 w-full lg:flex-1">
               <div>
-                <label for="widgetFrom" class="block text-xs text-slate-400 mb-1.5 font-medium">From City / Station</label>
+                <label for="widgetFrom" class="block text-xs text-slate-400 mb-1.5 font-medium">From City /
+                  Station</label>
                 <input id="widgetFrom" type="text" placeholder="e.g. Chennai" value="Chennai"
-                       class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
               </div>
               <div>
                 <label for="widgetTo" class="block text-xs text-slate-400 mb-1.5 font-medium">To City / Station</label>
                 <input id="widgetTo" type="text" placeholder="e.g. Madurai" value="Madurai"
-                       class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
               </div>
               <div>
                 <label for="widgetDate" class="block text-xs text-slate-400 mb-1.5 font-medium">Travel Date</label>
                 <input id="widgetDate" type="date"
-                       class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
               </div>
             </div>
 
             <button type="button" onclick="sendWidgetWhatsApp()"
-                    class="w-full lg:w-auto bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center gap-2">
+              class="w-full lg:w-auto bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center gap-2">
               <span>Check Availability</span>
               <span>→</span>
             </button>
@@ -668,7 +806,8 @@
     <section class="py-20 sm:py-28 px-4 sm:px-6 bg-forestCard/40 border-t border-white/5">
       <div class="max-w-6xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
-          <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">The TripMint Promise</span>
+          <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">The TripMint
+            Promise</span>
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
             Built for Peace of Mind
           </h2>
@@ -676,34 +815,42 @@
 
         <div class="grid md:grid-cols-2 gap-6">
           <div class="reveal-up glass-card rounded-2xl p-7">
-            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">🤝</div>
+            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">
+              🤝</div>
             <h3 class="font-display font-bold text-xl text-white mb-2">Human Assistance, Not Bots</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Dedicated personal support over WhatsApp—ideal for busy professionals, families, and senior citizens who prefer a friendly human handling their booking.
+              Dedicated personal support over WhatsApp—ideal for busy professionals, families, and senior citizens who
+              prefer a friendly human handling their booking.
             </p>
           </div>
 
           <div class="reveal-up glass-card rounded-2xl p-7">
-            <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center text-2xl mb-5">⚡</div>
+            <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center text-2xl mb-5">⚡
+            </div>
             <h3 class="font-display font-bold text-xl text-white mb-2">Tatkal &amp; Urgent Booking Support</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Specialized assistance for urgent and Tatkal bookings. Simply share passenger details at least <strong class="text-white">1 hour before the Tatkal window opens</strong> for smooth processing.
+              Specialized assistance for urgent and Tatkal bookings. Simply share passenger details at least <strong
+                class="text-white">1 hour before the Tatkal window opens</strong> for smooth processing.
             </p>
           </div>
 
           <div class="reveal-up glass-card rounded-2xl p-7">
-            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">💎</div>
+            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">
+              💎</div>
             <h3 class="font-display font-bold text-xl text-white mb-2">All-Inclusive Transparent Fares</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Service charges are included upfront in your quoted fare—no hidden convenience fees or last-minute surprises when you pay.
+              Service charges are included upfront in your quoted fare—no hidden convenience fees or last-minute
+              surprises when you pay.
             </p>
           </div>
 
           <div class="reveal-up glass-card rounded-2xl p-7">
-            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">🛡️</div>
+            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">
+              🛡️</div>
             <h3 class="font-display font-bold text-xl text-white mb-2">Hassle-Free Cancellations</h3>
             <p class="text-slate-300 text-sm leading-relaxed">
-              Plans changed? Need to cancel? Only the standard airline or IRCTC cancellation fee applies—<strong class="text-white">zero extra cancellation penalty</strong> from TripMint.
+              Plans changed? Need to cancel? Only the standard airline or IRCTC cancellation fee applies—<strong
+                class="text-white">zero extra cancellation penalty</strong> from TripMint.
             </p>
           </div>
         </div>
@@ -716,11 +863,15 @@
     <section id="faq" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-white/5">
       <div class="max-w-5xl mx-auto">
         <!-- Interactive Boarding Pass Card -->
-        <div id="boardingPass" class="bg-white text-forest rounded-3xl shadow-2xl overflow-hidden mb-20 mint-glow transition-transform duration-200">
-          <div class="bg-forest text-white px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-mintBright/30">
+        <div id="boardingPass"
+          class="bg-white text-forest rounded-3xl shadow-2xl overflow-hidden mb-20 mint-glow transition-transform duration-200">
+          <div
+            class="bg-forest text-white px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-mintBright/30">
             <div class="flex items-center gap-3">
               <img src="./tripmint-logo.png" alt="TripMint" class="h-9 w-auto tm-logo-img" />
-              <span class="hidden sm:inline-block text-xs font-display font-bold uppercase tracking-wider text-mintBright border-l border-white/20 pl-3">Instant Boarding Pass</span>
+              <span
+                class="hidden sm:inline-block text-xs font-display font-bold uppercase tracking-wider text-mintBright border-l border-white/20 pl-3">Instant
+                Boarding Pass</span>
             </div>
             <span class="text-xs font-semibold text-gold">Support: 8:00 AM – 10:00 PM IST</span>
           </div>
@@ -737,19 +888,22 @@
 
             <form onsubmit="submitBoardingPass(event)" class="grid sm:grid-cols-3 gap-4 mb-6">
               <div>
-                <label for="bpFrom" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">From</label>
+                <label for="bpFrom"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">From</label>
                 <input id="bpFrom" type="text" required placeholder="Departure City / Station"
-                       class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
+                  class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
               </div>
               <div>
-                <label for="bpTo" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">To</label>
+                <label for="bpTo"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">To</label>
                 <input id="bpTo" type="text" required placeholder="Destination City / Station"
-                       class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
+                  class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
               </div>
               <div>
-                <label for="bpDate" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Travel Date</label>
+                <label for="bpDate"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Travel Date</label>
                 <input id="bpDate" type="date" required
-                       class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
+                  class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
               </div>
 
               <div class="sm:col-span-3 pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -757,7 +911,7 @@
                   Direct WhatsApp Support: <strong class="text-forest">+91 9087996351</strong>
                 </p>
                 <button type="submit"
-                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-mint hover:bg-emerald-700 text-white font-display font-extrabold text-base px-8 py-4 rounded-xl shadow-lg transition min-h-[52px]">
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-mint hover:bg-emerald-700 text-white font-display font-extrabold text-base px-8 py-4 rounded-xl shadow-lg transition min-h-[52px]">
                   <span>Send Details on WhatsApp</span>
                   <span>→</span>
                 </button>
@@ -778,45 +932,50 @@
           <div class="space-y-3" id="faqAccordion">
             <div class="glass-card rounded-xl overflow-hidden">
               <button type="button" onclick="toggleFaq(this)"
-                      class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
                 <span>What are TripMint's operating hours?</span>
                 <span class="text-mintBright text-xl transition-transform">+</span>
               </button>
               <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
-                Our booking desk operates daily from <strong>8:00 AM to 10:00 PM IST (Monday – Sunday)</strong>. Messages received outside working hours are prioritized first thing at 8:00 AM.
+                Our booking desk operates daily from <strong>8:00 AM to 10:00 PM IST (Monday – Sunday)</strong>.
+                Messages received outside working hours are prioritized first thing at 8:00 AM.
               </div>
             </div>
 
             <div class="glass-card rounded-xl overflow-hidden">
               <button type="button" onclick="toggleFaq(this)"
-                      class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
                 <span>How early should I message for Tatkal train tickets?</span>
                 <span class="text-mintBright text-xl transition-transform">+</span>
               </button>
               <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
-                Please share all passenger names, ages, genders, and berth preferences at least <strong>1 hour prior</strong> to the Tatkal booking window (by <strong>9:00 AM</strong> for AC Tatkal and <strong>10:00 AM</strong> for Non-AC Sleeper Tatkal).
+                Please share all passenger names, ages, genders, and berth preferences at least <strong>1 hour
+                  prior</strong> to the Tatkal booking window (by <strong>9:00 AM</strong> for AC Tatkal and
+                <strong>10:00 AM</strong> for Non-AC Sleeper Tatkal).
               </div>
             </div>
 
             <div class="glass-card rounded-xl overflow-hidden">
               <button type="button" onclick="toggleFaq(this)"
-                      class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
                 <span>Are service charges included in the quoted fare?</span>
                 <span class="text-mintBright text-xl transition-transform">+</span>
               </button>
               <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
-                Yes. Every fare quote we share on WhatsApp is <strong>all-inclusive</strong>—our service fee is already included so you pay one clear, transparent total.
+                Yes. Every fare quote we share on WhatsApp is <strong>all-inclusive</strong>—our service fee is already
+                included so you pay one clear, transparent total.
               </div>
             </div>
 
             <div class="glass-card rounded-xl overflow-hidden">
               <button type="button" onclick="toggleFaq(this)"
-                      class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
                 <span>What is your ticket cancellation policy?</span>
                 <span class="text-mintBright text-xl transition-transform">+</span>
               </button>
               <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
-                If you need to cancel a confirmed ticket, <strong>only the official IRCTC or airline cancellation fee</strong> is deducted. TripMint charges zero additional cancellation fees.
+                If you need to cancel a confirmed ticket, <strong>only the official IRCTC or airline cancellation
+                  fee</strong> is deducted. TripMint charges zero additional cancellation fees.
               </div>
             </div>
           </div>
@@ -834,7 +993,8 @@
         <!-- Brand Column with Official Logo -->
         <div>
           <a href="#" class="inline-block mb-3 tm-logo-hover">
-            <img src="./tripmint-logo.png" alt="TripMint — Travel Smart. Travel Easy." class="h-14 w-auto tm-logo-img tm-logo-glow" />
+            <img src="./tripmint-logo.png" alt="TripMint — Travel Smart. Travel Easy."
+              class="h-14 w-auto tm-logo-img tm-logo-glow" />
           </a>
           <p class="text-sm leading-relaxed max-w-xs">
             Human-assisted train, Tatkal, and flight ticket bookings over WhatsApp. Fast, transparent, and stress-free.
@@ -843,20 +1003,24 @@
 
         <!-- Contact Column -->
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contact &amp; Bookings</h4>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contact &amp; Bookings
+          </h4>
           <ul class="space-y-2.5 text-sm">
             <li>
-              <a href="https://wa.me/919087996351" target="_blank" rel="noopener noreferrer" class="hover:text-mintBright transition flex items-center gap-2">
+              <a href="https://wa.me/919087996351" target="_blank" rel="noopener noreferrer"
+                class="hover:text-mintBright transition flex items-center gap-2">
                 <span class="text-mintBright font-bold">WhatsApp:</span> +91 9087996351
               </a>
             </li>
             <li>
-              <a href="mailto:tripmint.bookings@gmail.com" class="hover:text-mintBright transition flex items-center gap-2">
+              <a href="mailto:tripmint.bookings@gmail.com"
+                class="hover:text-mintBright transition flex items-center gap-2">
                 <span class="text-mintBright font-bold">Email:</span> tripmint.bookings@gmail.com
               </a>
             </li>
             <li>
-              <a href="https://instagram.com/tripmint.in" target="_blank" rel="noopener noreferrer" class="hover:text-mintBright transition flex items-center gap-2">
+              <a href="https://instagram.com/tripmint.in" target="_blank" rel="noopener noreferrer"
+                class="hover:text-mintBright transition flex items-center gap-2">
                 <span class="text-mintBright font-bold">Instagram:</span> @tripmint.in
               </a>
             </li>
@@ -868,13 +1032,17 @@
 
         <!-- Legal & Transparency -->
         <div>
-          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Policies &amp; Transparency</h4>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Policies &amp;
+            Transparency</h4>
           <div class="flex flex-wrap gap-4 text-sm mb-4">
-            <button type="button" onclick="openModal('privacy')" class="hover:text-white underline underline-offset-4">Privacy Policy</button>
-            <button type="button" onclick="openModal('terms')" class="hover:text-white underline underline-offset-4">Terms of Service</button>
+            <button type="button" onclick="openModal('privacy')"
+              class="hover:text-white underline underline-offset-4">Privacy Policy</button>
+            <button type="button" onclick="openModal('terms')"
+              class="hover:text-white underline underline-offset-4">Terms of Service</button>
           </div>
           <p class="text-xs text-slate-500 leading-relaxed">
-            Ticket confirmations and Tatkal allocations are subject to real-time IRCTC and airline seat availability. Passenger details shared via WhatsApp are strictly confidential and used solely for ticket issuance.
+            Ticket confirmations and Tatkal allocations are subject to real-time IRCTC and airline seat availability.
+            Passenger details shared via WhatsApp are strictly confidential and used solely for ticket issuance.
           </p>
         </div>
       </div>
@@ -887,10 +1055,11 @@
   </footer>
 
   <!-- Sticky Mobile Bottom WhatsApp CTA Bar (< 768px) with Official Logo -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-2.5 bg-forest/95 backdrop-blur-md border-t border-white/10">
+  <div
+    class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-2.5 bg-forest/95 backdrop-blur-md border-t border-white/10">
     <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
-       target="_blank" rel="noopener noreferrer"
-       class="w-full flex items-center justify-center gap-2.5 bg-gold text-forest font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
+      target="_blank" rel="noopener noreferrer"
+      class="w-full flex items-center justify-center gap-2.5 bg-gold text-forest font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
       <span class="bg-forest rounded-lg px-1.5 py-0.5 flex items-center justify-center">
         <img src="./tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
       </span>
@@ -899,9 +1068,11 @@
   </div>
 
   <!-- Legal Policy Modal -->
-  <div id="legalModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="legalModal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-forestCard border border-white/15 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-slate-300 relative">
-      <button type="button" onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">✕</button>
+      <button type="button" onclick="closeModal()"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">✕</button>
       <h3 id="modalTitle" class="font-display font-bold text-xl text-white mb-3"></h3>
       <p id="modalBody" class="text-sm leading-relaxed"></p>
     </div>
@@ -1623,4 +1794,5 @@
     });
   </script>
 </body>
+
 </html>
