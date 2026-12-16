@@ -1,0 +1,2272 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TripMint - Confirmed Train, Tatkal &amp; Flight Ticket Booking via WhatsApp</title>
+  <meta name="description"
+    content="Skip booking portal stress and waitlist anxiety. Book confirmed train, Tatkal, and flight tickets effortlessly on WhatsApp with TripMint. Travel Smart. Travel Easy." />
+  <meta property="og:title" content="TripMint - Confirmed Train, Tatkal &amp; Flight Ticket Booking via WhatsApp" />
+  <meta property="og:description"
+    content="Skip booking portal stress and waitlist anxiety. Book confirmed train, Tatkal, and flight tickets effortlessly on WhatsApp with TripMint. Travel Smart. Travel Easy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://tripmint.in" />
+  <meta property="og:image" content="./tripmint/tripmint-logo.png" />
+  <link rel="icon" type="image/png" href="./tripmint/tripmint-logo.png" />
+  <link rel="preload" as="image" href="./web-images/creator-studio-nobg.png" type="image/webp" />
+
+  <!-- Google Analytics (GA4) Placeholder -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
+
+  <!-- Meta Pixel Placeholder -->
+  <!-- <script>!function(f,b,e,v,n,t,s){...}(window, document,'script','https://connect.facebook.net/en_US/fbevents.js');</script> -->
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" type="text/css"
+    href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#06140E',
+            forestCard: '#0B1F16',
+            mint: '#16A34A',
+            mintBright: '#10B981',
+            gold: '#FACC15',
+            whatsapp: '#25D366',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          }
+        }
+      }
+    }
+
+  </script>
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    body {
+      background-color: #06140E;
+      color: #FFFFFF;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .hero-height {
+      min-height: 100dvh;
+    }
+
+    .glass-card {
+      background: rgba(11, 31, 22, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(16, 185, 129, 0.18);
+    }
+
+    .mint-glow {
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.22);
+    }
+
+    .gold-glow {
+      box-shadow: 0 10px 30px rgba(250, 204, 21, 0.25);
+    }
+
+    /* Official Logo Premium Animations (Preserves exact proportions, zero distortion/recoloring) */
+    .tm-logo-img {
+      object-fit: contain;
+      will-change: transform, opacity, filter;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+    }
+
+    .tm-logo-glow {
+      filter: drop-shadow(0 0 14px rgba(16, 185, 129, 0.35));
+    }
+
+    .tm-logo-hover:hover .tm-logo-img {
+      transform: scale(1.04) translateY(-1px);
+      filter: drop-shadow(0 0 20px rgba(16, 185, 129, 0.55));
+    }
+
+    @keyframes logoFloat {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0px, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -6px, 0);
+      }
+    }
+
+    .tm-logo-float {
+      animation: logoFloat 4.5s ease-in-out infinite;
+    }
+
+    @keyframes flightReveal {
+      0% {
+        opacity: 0;
+        transform: translate3d(-24px, 10px, 0) scale(0.94);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    .tm-flight-reveal {
+      animation: flightReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Ticket perforated edge */
+    .ticket-divider {
+      background-image: radial-gradient(circle at 0 50%, #06140E 10px, transparent 11px),
+        radial-gradient(circle at 100% 50%, #06140E 10px, transparent 11px);
+    }
+
+    @keyframes floatSlow {
+
+      0%,
+      100% {
+        transform: translate3d(0, 0px, 0);
+      }
+
+      50% {
+        transform: translate3d(0, -10px, 0);
+      }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Cinematic Journey Canvas Styling */
+    .cinema-stage {
+      height: 100dvh;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #06140E;
+    }
+
+    
+    /* ========================================================= */
+    /* 3D ORBITAL HERO STAGE (CENTER SUBJECT + ORBITING TICKETS) */
+    /* ========================================================= */
+    .studio-subject-wrap {
+      position: relative;
+    }
+
+    @keyframes orbitRingSpin {
+      0% { transform: rotateX(68deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateZ(360deg); }
+    }
+    @keyframes orbitRingReverse {
+      0% { transform: rotateX(72deg) rotateY(-12deg) rotateZ(360deg); }
+      100% { transform: rotateX(72deg) rotateY(-12deg) rotateZ(0deg); }
+    }
+
+    .energy-ring-1 {
+      animation: orbitRingSpin 14s linear infinite;
+      border: 2px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.45), inset 0 0 24px rgba(250, 204, 21, 0.25);
+    }
+
+    .energy-ring-2 {
+      animation: orbitRingReverse 19s linear infinite;
+      border: 1.5px dashed rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.25);
+    }
+
+    @keyframes phoneAuraPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.65; }
+      50% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
+    }
+    .phone-aura {
+      animation: phoneAuraPulse 3.2s ease-in-out infinite;
+    }
+
+    .orbit-ticket-card {
+      background: rgba(11, 31, 22, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 24px rgba(16, 185, 129, 0.2);
+      will-change: transform, opacity;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .orbit-ticket-card:hover {
+      border-color: #FACC15;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(250, 204, 21, 0.38);
+      z-index: 40 !important;
+    }
+
+    @keyframes particleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-12px) scale(1.25); opacity: 1; }
+    }
+    .sparkle-dot {
+      animation: particleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #06140E;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #16A34A;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-mintBright selection:text-forest pb-20 md:pb-0">
+
+  <!-- ========================================================= -->
+  <!-- PREMIUM LOADING SCREEN WITH OFFICIAL TRIPMINT LOGO        -->
+  <!-- ========================================================= -->
+  <div id="loadingScreen"
+    class="fixed inset-0 z-[100] bg-forest flex flex-col items-center justify-center transition-opacity duration-700">
+    <div class="relative flex flex-col items-center">
+      <div class="w-48 h-48 rounded-full bg-mint/15 blur-3xl absolute -z-10"></div>
+      <img src="./tripmint/tripmint-logo.png" alt="TripMint Official Logo"
+        class="h-20 sm:h-24 w-auto tm-logo-img tm-logo-glow tm-flight-reveal" />
+      <div class="mt-6 w-44 h-1 bg-white/10 rounded-full overflow-hidden">
+        <div id="loaderBar"
+          class="h-full bg-gradient-to-r from-mint via-mintBright to-gold w-0 transition-all duration-500"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Progress Bar (Flight/Rail Path) -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-white/5">
+    <div id="scrollProgress"
+      class="h-full bg-gradient-to-r from-mint via-mintBright to-gold w-0 transition-all duration-75"></div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header
+    class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-forest/85 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between">
+      <!-- Official TripMint Logo (Magnetic Hover + Crisp Resolution) -->
+      <a href="#" class="flex items-center tm-logo-hover magnetic-logo" aria-label="TripMint Home">
+        <img src="./tripmint/tripmint-logo.png" alt="TripMint - Travel Smart. Travel Easy."
+          class="h-11 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#why-tripmint" class="hover:text-white transition">Why TripMint</a>
+        <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+        <a href="#cinematic-journey" class="hover:text-mintBright transition">The Journey</a>
+        <a href="#routes" class="hover:text-white transition">Popular Routes</a>
+        <a href="#faq" class="hover:text-white transition">Guidelines &amp; FAQ</a>
+      </nav>
+
+      <!-- Header CTA with Official Logo Emblem -->
+      <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
+        target="_blank" rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
+        <span class="rounded-full p-1 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#25D366"
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+            <path fill="none" stroke="#FFFFFF" stroke-width="1.4"
+              d="M12 2.1a9.9 9.9 0 0 0-8.5 15l.3.48-.9 3.3 3.4-.9.47.28A9.9 9.9 0 1 0 12 2.1Z" />
+            <path fill="#FFFFFF"
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+          </svg>
+        </span>
+        <span>Book Now</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Floating Side Quick Navigation Pill (Desktop) -->
+  <aside aria-label="Section Quick Navigation"
+    class="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-3 glass-card px-2.5 py-4 rounded-full">
+    <a href="#hero" title="Top" class="p-1 rounded-full hover:bg-white/10 transition">
+      <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
+    </a>
+    <div class="w-4 h-px bg-white/15"></div>
+    <a href="#why-tripmint" title="Why TripMint"
+      class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
+    <a href="#how-it-works" title="How It Works"
+      class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
+    <a href="#cinematic-journey" title="Cinematic Journey"
+      class="w-2.5 h-2.5 rounded-full bg-gold/60 hover:bg-gold transition"></a>
+    <a href="#routes" title="Routes" class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
+    <a href="#faq" title="Boarding Pass & FAQ"
+      class="w-2.5 h-2.5 rounded-full bg-white/30 hover:bg-mintBright transition"></a>
+  </aside>
+
+  <main>
+    <!-- ========================================================= -->
+    <!-- CHAPTER 1: THE HOOK - BOOKING MADE EFFORTLESS (HERO)      -->
+    <!-- ========================================================= -->
+    <section id="hero" class="relative hero-height pt-24 pb-12 px-4 sm:px-6 flex items-center overflow-hidden">
+      <!-- Atmospheric Background Graphics -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-24 right-1/4 w-[520px] h-[520px] rounded-full bg-mint/15 blur-[130px]"></div>
+        <div class="absolute bottom-0 left-10 w-[400px] h-[400px] rounded-full bg-gold/10 blur-[120px]"></div>
+        <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 1440 800" fill="none">
+          <path d="M-100 650 C 350 580, 750 250, 1540 120" stroke="#10B981" stroke-width="2" stroke-dasharray="10 10" />
+          <path d="M-100 690 C 380 610, 780 290, 1540 160" stroke="#FACC15" stroke-width="1" stroke-dasharray="4 12" />
+        </svg>
+      </div>
+
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Official TripMint Logo Hero Reveal -->
+          <div class="flex justify-center lg:justify-start mb-4">
+            <div
+              class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-forestCard/90 border border-mintBright/25 tm-logo-hover tm-logo-float">
+              <img src="./tripmint/tripmint-logo.png" alt="TripMint Official Brand Logo"
+                class="h-10 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
+            </div>
+          </div>
+
+          <div
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint/15 border border-mintBright/30 text-mintBright text-xs font-semibold tracking-wide uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-mintBright animate-ping"></span>
+            Human-Assisted Train, Tatkal &amp; Flight Bookings
+          </div>
+
+          <h1
+            class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] tracking-tight text-white mb-5">
+            Skip the Booking Stress. <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-mintBright to-gold">Get Your Ticket
+              Confirmed.</span>
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Struggling with slow portals, Tatkal rush, or confusing flight fares? Just message <strong
+              class="text-white">TripMint</strong> on WhatsApp - we handle the booking, you pack your bags.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
+              target="_blank" rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-base px-7 py-4 rounded-xl gold-glow transition transform hover:-translate-y-0.5 min-h-[52px]">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#25D366"
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+                <path fill="none" stroke="#FFFFFF" stroke-width="1.4"
+                  d="M12 2.1a9.9 9.9 0 0 0-8.5 15l.3.48-.9 3.3 3.4-.9.47.28A9.9 9.9 0 1 0 12 2.1Z" />
+                <path fill="#FFFFFF"
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+              </svg>
+              <span>Book via WhatsApp</span>
+            </a>
+
+            <a href="#how-it-works"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 hover:border-mintBright/50 bg-white/5 text-white font-medium text-base transition min-h-[52px]">
+              <span>How It Works</span>
+              <svg class="w-4 h-4 text-mintBright" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+
+          <!-- Quick Trust Micro-pills -->
+          <div
+            class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-mintBright"><i class="ph ph-check"></i></span>
+              Train &amp; Tatkal
+              Assistance</span>
+            <span class="flex items-center gap-1.5"><span class="text-mintBright"><i class="ph ph-check"></i></span>
+              Domestic &amp; International
+              Flights</span>
+            <span class="flex items-center gap-1.5"><span class="text-mintBright"><i class="ph ph-check"></i></span>
+              All-Inclusive Fares</span>
+          </div>
+        </div>
+
+        <!-- Right Interactive Visual: 3D Orbital Confirmed Tickets Around Subject -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
+          <div id="orbitalArena"
+            class="relative w-full max-w-[460px] h-[420px] sm:h-[490px] flex items-center justify-center select-none">
+
+            <!-- 3D Glowing Emerald & Gold Orbital Rings -->
+            <div class="energy-ring-1 absolute w-[290px] sm:w-[410px] h-[290px] sm:h-[410px] rounded-full pointer-events-none z-10"></div>
+            <div class="energy-ring-2 absolute w-[340px] sm:w-[470px] h-[340px] sm:h-[470px] rounded-full pointer-events-none z-10"></div>
+
+            <!-- Ambient Sparkles -->
+            <span class="sparkle-dot absolute top-10 left-[18%] w-2 h-2 rounded-full bg-gold"></span>
+            <span class="sparkle-dot absolute bottom-14 right-[16%] w-2 h-2 rounded-full bg-mintBright" style="animation-delay: 1.1s;"></span>
+            <span class="sparkle-dot absolute top-24 right-[22%] w-1.5 h-1.5 rounded-full bg-white" style="animation-delay: 2.1s;"></span>
+
+            <!-- Central Studio Portrait Holding Phone -->
+            <div id="centerSubject" class="relative z-20 flex items-center justify-center pointer-events-none">
+              <div class="phone-aura absolute top-[55%] left-1/2 w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-tr from-mintBright/55 via-gold/45 to-emerald-300/40 blur-2xl z-10"></div>
+              <div class="studio-subject-wrap w-[245px] sm:w-[310px] h-[370px] sm:h-[460px] flex items-end justify-center">
+                <img src="./web-images/creator-studio-nobg.png" alt="One Message. Ticket Confirmed on WhatsApp."
+                  class="w-full h-full object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)]" />
+              </div>
+            </div>
+
+            <!-- Floating WhatsApp Chat Bubble 01 (Top-Left) -->
+            <div class="orbit-bubble absolute top-4 sm:top-6 left-1 sm:left-2 z-30 bg-white text-forest px-3 py-2 rounded-2xl rounded-bl-sm shadow-2xl border border-slate-200 max-w-[165px]">
+              <p class="text-[11px] font-display font-bold leading-tight">Chennai to Madurai?</p>
+              <p class="text-[10px] text-slate-600 font-medium mt-0.5">• 2 Confirmed Seats</p>
+            </div>
+
+            <!-- Floating WhatsApp Chat Bubble 02 (Middle-Right) -->
+            <div class="orbit-bubble absolute top-[38%] right-0 sm:-right-2 z-30 bg-[#0D2E20] text-white px-3 py-2 rounded-2xl rounded-br-sm shadow-2xl border border-mintBright/50 flex items-center gap-1.5">
+              <span class="text-[11px] font-display font-bold text-mintBright">Tatkal Confirmed!</span>
+              <span class="text-[11px] text-sky-400 font-bold">✓✓</span>
+            </div>
+
+            <!-- Floating WhatsApp Chat Bubble 03 (Bottom-Left) -->
+            <div class="orbit-bubble absolute bottom-6 sm:bottom-8 left-1 sm:left-3 z-30 bg-[#0B1F16]/95 text-white px-3 py-1.5 rounded-2xl shadow-2xl border border-gold/40 flex items-center gap-1.5">
+              <i class="ph ph-file-pdf text-gold text-sm"></i>
+              <span class="text-[10px] sm:text-[11px] font-display font-bold">E-Ticket PDF Sent</span>
+            </div>
+
+            <!-- Orbiting Confirmed Ticket Card 01: 12606 Pallavan SF Exp -->
+            <div id="orbitCard0" onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan SF Exp • Confirmed')"
+              title="Click to inspect verified ticket"
+              class="orbit-ticket-card cursor-pointer absolute w-[195px] sm:w-[235px] rounded-2xl p-3 text-left">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-[11px] sm:text-xs text-white truncate">12606 Pallavan SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[9px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-display font-bold text-white">
+                <span>TPJ 06:55</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>12:15 MS</span>
+              </div>
+              <p class="text-[9px] text-slate-300 mt-0.5 truncate">Tiruchchirapali → Chennai Egmore</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[9px]">
+                <span class="font-mono text-slate-300">PNR: 100934XXXX</span>
+                <span class="text-gold font-bold">D6, 30 Window</span>
+              </div>
+            </div>
+
+            <!-- Orbiting Confirmed Ticket Card 02: 12637 Pandian SF Exp -->
+            <div id="orbitCard1" onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian SF Exp • Confirmed')"
+              title="Click to inspect verified ticket"
+              class="orbit-ticket-card cursor-pointer absolute w-[195px] sm:w-[235px] rounded-2xl p-3 text-left">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-[11px] sm:text-xs text-white truncate">12637 Pandian SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[9px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-display font-bold text-white">
+                <span>MS 21:40</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>05:25 MDU</span>
+              </div>
+              <p class="text-[9px] text-slate-300 mt-0.5 truncate">Chennai Egmore → Madurai Jn</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[9px]">
+                <span class="font-mono text-slate-300">PNR: 414886XXXX</span>
+                <span class="text-gold font-bold">Sleeper • Lower</span>
+              </div>
+            </div>
+
+            <!-- Orbiting Confirmed Ticket Card 03: 12676 Kovai SF Exp -->
+            <div id="orbitCard2" onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai SF Exp • Confirmed')"
+              title="Click to inspect verified ticket"
+              class="orbit-ticket-card cursor-pointer absolute w-[195px] sm:w-[235px] rounded-2xl p-3 text-left">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-[11px] sm:text-xs text-white truncate">12676 Kovai SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[9px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-display font-bold text-white">
+                <span>MAP 18:30</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>22:45 MAS</span>
+              </div>
+              <p class="text-[9px] text-slate-300 mt-0.5 truncate">Morappur → Mgr Chennai Ctl</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[9px]">
+                <span class="font-mono text-slate-300">PNR: 700850XXXX</span>
+                <span class="text-gold font-bold">CC • Window + Aisle</span>
+              </div>
+            </div>
+
+          </div>
+          <p class="text-[11px] text-slate-400 text-center mt-1">
+            Tap any orbiting ticket card to view verified confirmation
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 2: THE STRUGGLE VS. THE TRIPMINT RELIEF           -->
+    <!-- ========================================================= -->
+    <section id="why-tripmint" class="py-20 sm:py-28 px-4 sm:px-6 relative border-t border-white/5">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+          <span class="text-gold font-display font-bold text-xs uppercase tracking-widest">Why Travelers Switch</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2 mb-4">
+            Tired of Portal Crashes &amp; Waitlist Anxiety?
+          </h2>
+          <p class="text-slate-400 text-base">
+            Booking a ticket shouldn't feel like an exam. Compare the usual booking headache with the TripMint
+            experience.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8 items-stretch">
+          <!-- Beat 1: The Struggle -->
+          <div
+            class="reveal-left rounded-2xl p-6 sm:p-8 bg-red-950/20 border border-red-500/20 flex flex-col justify-between">
+            <div>
+              <div
+                class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-500/15 text-red-400 text-xs font-bold mb-6">
+                <i class="ph ph-x"></i> The Usual Booking Struggle
+              </div>
+              <div class="space-y-3.5">
+                <div class="p-3.5 rounded-xl bg-forest/80 border border-red-500/20 flex items-center justify-between">
+                  <span class="text-sm text-slate-300 font-medium">IRCTC Server Timeout at 10:01 AM</span>
+                  <span class="text-xs font-bold text-red-400 bg-red-500/10 px-2 py-0.5 rounded">ERROR</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-forest/80 border border-red-500/20 flex items-center justify-between">
+                  <span class="text-sm text-slate-300 font-medium">Stuck on Waitlist (WL 47)</span>
+                  <span class="text-xs font-bold text-red-400 bg-red-500/10 px-2 py-0.5 rounded">UNCERTAIN</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-forest/80 border border-red-500/20 flex items-center justify-between">
+                  <span class="text-sm text-slate-300 font-medium">Confusing Forms &amp; Payment Drops</span>
+                  <span class="text-xs font-bold text-red-400 bg-red-500/10 px-2 py-0.5 rounded">STRESSFUL</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-400 mt-6">
+              Hours wasted refreshing screens with zero guarantee of a confirmed seat.
+            </p>
+          </div>
+
+          <!-- Beat 2: The TripMint WhatsApp Solution -->
+          <div
+            class="reveal-right rounded-2xl p-6 sm:p-8 glass-card mint-glow flex flex-col justify-between relative overflow-hidden">
+            <div>
+              <div class="flex items-center justify-between mb-6">
+                <div
+                  class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-mintBright/20 text-mintBright text-xs font-bold">
+                  <i class="ph ph-check"></i> The TripMint WhatsApp Way
+                </div>
+                <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-7 w-auto tm-logo-img" />
+              </div>
+
+              <!-- Simulated WhatsApp Conversation -->
+              <div class="space-y-3 bg-[#081912] p-4 rounded-xl border border-mintBright/20">
+                <div class="flex justify-end">
+                  <div class="bg-mint text-white text-sm px-4 py-2.5 rounded-2xl rounded-tr-sm max-w-[85%] shadow">
+                    Hi TripMint, I need 2 confirmed tickets from Chennai to Madurai this Friday.
+                    <span class="block text-[10px] text-white/75 text-right mt-1">10:02 AM ✓✓</span>
+                  </div>
+                </div>
+                <div class="flex justify-start">
+                  <div
+                    class="bg-forestCard border border-white/10 text-slate-100 text-sm px-4 py-2.5 rounded-2xl rounded-tl-sm max-w-[88%] shadow">
+                    <span class="text-[11px] font-bold text-mintBright block mb-0.5">TripMint Support</span>
+                    On it! Found confirmed seats on Pandian Express. Sharing your all-inclusive fare &amp; ticket
+                    details right away! 🚆✨
+                    <span class="block text-[10px] text-slate-400 text-right mt-1">10:04 AM</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex items-center justify-between">
+              <p class="text-xs text-mintBright font-medium">Zero portal hassle. Real human help.</p>
+              <div class="flex items-center justify-center">
+                <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20Can%20you%20help%20me%20check%20ticket%20availability?"
+                  target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-xs font-bold text-gold hover:underline">
+                  Try it on WhatsApp <i class="ph ph-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 3: HOW TRIPMINT WORKS — 3-STEP JOURNEY FLOW       -->
+    <!-- ========================================================= -->
+    <section id="how-it-works" class="py-20 sm:py-28 px-4 sm:px-6 bg-forestCard/40 border-t border-white/5 relative overflow-hidden">
+      <!-- Subtle Ambient Glow -->
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[260px] bg-mint/10 blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto relative z-10">
+        <div class="text-center max-w-2xl mx-auto mb-16 reveal-up">
+          <div class="flex justify-center mb-3">
+            <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-9 w-auto tm-logo-img opacity-90" />
+          </div>
+          <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">Simple 3-Step
+            Process</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+            From WhatsApp Message to Confirmed Ticket
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base mt-3">
+            No portal queues or complicated forms — just three effortless steps to get your confirmed ticket.
+          </p>
+        </div>
+
+        <!-- Designer 3-Column Connected Journey Cards (Zero Overlapping Lines) -->
+        <div class="relative grid md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Desktop Horizontal Connecting Track (Sits cleanly behind badges, never crosses text) -->
+          <div aria-hidden="true" class="hidden md:block absolute top-[3.25rem] left-[16%] right-[16%] h-[2px] bg-white/10 z-0">
+            <div id="timelineLine" class="h-full bg-gradient-to-r from-mintBright via-emerald-400 to-gold w-0"></div>
+          </div>
+
+          <!-- Step 01 -->
+          <div class="reveal-up group relative z-10 glass-card hover:border-mintBright/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-7">
+                <!-- Solid Opaque Badge so track line terminates cleanly behind it -->
+                <div class="w-14 h-14 rounded-2xl bg-[#0B261B] border-2 border-mintBright/50 group-hover:border-mintBright flex items-center justify-center font-display font-extrabold text-lg text-mintBright shadow-[0_0_24px_rgba(16,185,129,0.2)] transition-colors">
+                  01
+                </div>
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-mint/15 text-mintBright border border-mintBright/20">
+                  Step One
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-mintBright transition-colors">
+                Ping Us on WhatsApp
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Message <strong class="text-white">+91 9087996351</strong> with your <strong>From</strong>,
+                <strong>To</strong>, <strong>Travel Date</strong>, and passenger details in plain text or a quick
+                voice note.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5 text-mintBright font-medium"><i class="ph ph-whatsapp-logo text-base"></i> Instant Chat Intake</span>
+              <span>~30 secs</span>
+            </div>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="reveal-up group relative z-10 glass-card hover:border-mintBright/50 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-7">
+                <div class="w-14 h-14 rounded-2xl bg-[#0B261B] border-2 border-mintBright/50 group-hover:border-mintBright flex items-center justify-center font-display font-extrabold text-lg text-mintBright shadow-[0_0_24px_rgba(16,185,129,0.2)] transition-colors">
+                  02
+                </div>
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-mint/15 text-mintBright border border-mintBright/20">
+                  Step Two
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-mintBright transition-colors">
+                Get Confirmed Options &amp; All-Inclusive Fare
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Our team checks real-time train/Tatkal availability and best flight fares, sharing a clear,
+                <strong>all-inclusive quote</strong> with zero hidden charges.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5 text-mintBright font-medium"><i class="ph ph-check-circle text-base"></i> Upfront Transparent Quote</span>
+              <span>No Hidden Fees</span>
+            </div>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="reveal-up group relative z-10 glass-card hover:border-gold/60 rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl">
+            <div>
+              <div class="flex items-center justify-between mb-7">
+                <div class="w-14 h-14 rounded-2xl bg-[#1A1C0D] border-2 border-gold/60 group-hover:border-gold flex items-center justify-center font-display font-extrabold text-lg text-gold shadow-[0_0_24px_rgba(250,204,21,0.2)] transition-colors">
+                  03
+                </div>
+                <span class="text-[11px] font-display font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-gold/15 text-gold border border-gold/30">
+                  Confirmed
+                </span>
+              </div>
+
+              <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-gold transition-colors">
+                Instant UPI Payment &amp; Ticket Delivery
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Complete your payment easily via UPI and receive your official <strong>confirmed e-ticket PDF</strong>
+                directly in your WhatsApp chat.
+              </p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center gap-1.5 text-gold font-medium"><i class="ph ph-ticket text-base"></i> Official E-Ticket PDF</span>
+              <span>Ready to Travel</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CINEMATIC SCROLL STORYTELLING JOURNEY (SCENES 01 – 05)    -->
+    <!-- ========================================================= -->
+    <section id="cinematic-journey" aria-label="Cinematic Indian Rail Journey"
+      class="relative bg-forest border-t border-white/10">
+      <div id="cinemaPin" class="cinema-stage flex flex-col justify-between">
+        <!-- High-FPS GPU Accelerated Canvas Scene -->
+        <canvas id="cinemaCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+        <!-- Top Cinematic HUD -->
+        <div
+          class="relative z-20 max-w-6xl mx-auto w-full px-4 sm:px-6 pt-20 sm:pt-24 flex items-center justify-between pointer-events-none">
+          <div
+            class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-forest/75 backdrop-blur-md border border-white/15">
+            <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
+            <span id="cinemaSceneBadge"
+              class="text-[11px] font-display font-bold uppercase tracking-widest text-gold">Scene 01 • The
+              Departure</span>
+          </div>
+          <div
+            class="hidden sm:flex items-center gap-2 text-xs text-slate-300 bg-forest/70 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/10">
+            <span>Scroll to drive the journey</span>
+            <span class="text-mintBright animate-bounce"><i class="ph ph-arrow-down"></i></span>
+          </div>
+        </div>
+
+        <!-- Dynamic Narrative Caption Overlay (Positioned cleanly in upper sky zone so train & platform remain unobstructed) -->
+        <div class="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 text-center pointer-events-none mt-4 sm:mt-6">
+          <div id="cinemaCaptionBox" class="transition-all duration-300">
+            <p id="cinemaLandscapeTag"
+              class="text-xs sm:text-sm font-display font-bold uppercase tracking-[0.2em] text-mintBright mb-1.5 drop-shadow">
+              Morning Mist • Starting Point
+            </p>
+            <h2 id="cinemaHeadline"
+              class="font-display font-extrabold text-2xl sm:text-4xl lg:text-[2.75rem] text-white leading-tight drop-shadow-lg">
+              Every Great Journey Begins With Peace of Mind.
+            </h2>
+            <p id="cinemaSubline" class="text-slate-200 text-xs sm:text-base mt-1.5 max-w-xl mx-auto drop-shadow">
+              Stand at the platform knowing your seat is already confirmed by TripMint.
+            </p>
+          </div>
+
+          <!-- Scene 05 Finale Logo Morph & CTA Reveal -->
+          <div id="cinemaFinaleCard"
+            class="opacity-0 pointer-events-none scale-95 transition-all duration-500 mt-2 flex flex-col items-center">
+            <div
+              class="p-6 sm:p-8 rounded-3xl bg-forest/90 backdrop-blur-xl border border-mintBright/40 mint-glow max-w-md w-full">
+              <img src="./tripmint/tripmint-logo.png" alt="TripMint - Travel Smart. Travel Easy."
+                class="h-16 sm:h-20 w-auto mx-auto tm-logo-img tm-logo-glow mb-3" />
+              <p class="font-display font-bold text-lg sm:text-xl text-mintBright tracking-wide mb-5">
+                Travel Smart. Travel Easy.
+              </p>
+              <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20my%20journey."
+                target="_blank" rel="noopener noreferrer"
+                class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path fill="#25D366"
+                    d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+                  <path fill="none" stroke="#FFFFFF" stroke-width="1.4"
+                    d="M12 2.1a9.9 9.9 0 0 0-8.5 15l.3.48-.9 3.3 3.4-.9.47.28A9.9 9.9 0 1 0 12 2.1Z" />
+                  <path fill="#FFFFFF"
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+                </svg>
+                <span>Book Your Journey on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Landscape Scrubber Timeline -->
+        <div class="relative z-20 max-w-4xl mx-auto w-full px-4 sm:px-6 pb-8 pointer-events-none mt-auto">
+          <div class="glass-card rounded-2xl px-4 py-3">
+            <div class="flex items-center justify-between text-[10px] sm:text-xs font-semibold text-slate-300 mb-2">
+              <span id="stageLabel1" class="text-gold">01 Start</span>
+              <span id="stageLabel2">02 Platform</span>
+              <span id="stageLabel3">03 Boarding</span>
+              <span id="stageLabel4">04 India Landscapes</span>
+              <span id="stageLabel5">05 Destination</span>
+            </div>
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+              <div id="cinemaProgressBar" class="h-full bg-gradient-to-r from-mint via-mintBright to-gold w-0"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 4: POPULAR ROUTES & QUICK TICKET WIDGET           -->
+    <!-- ========================================================= -->
+    <section id="routes" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal-up">
+          <div>
+            <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">Express
+              Corridors</span>
+            <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+              Popular Train &amp; Flight Routes
+            </h2>
+          </div>
+          <p class="text-slate-400 text-sm max-w-md">
+            Tap any route below to pre-fill your trip details and start an instant WhatsApp inquiry.
+          </p>
+        </div>
+
+        <!-- Route Cards Grid with Official TripMint Logo Stamp -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
+          <!-- Route 1 -->
+          <button type="button" onclick="selectRoute('Chennai', 'Madurai', 'Train / Tatkal')"
+            class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp;
+                Tatkal</span>
+              <img src="./tripmint/tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
+            </div>
+            <div class="mt-4">
+              <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Madurai</h3>
+              <p class="text-xs text-slate-400 mt-1">Overnight Express &amp; Vande Bharat</p>
+            </div>
+          </button>
+
+          <!-- Route 2 -->
+          <button type="button" onclick="selectRoute('Bengaluru', 'Chennai', 'Train / Flight')"
+            class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp;
+                Flight</span>
+              <img src="./tripmint/tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
+            </div>
+            <div class="mt-4">
+              <h3 class="font-display font-bold text-lg text-white">Bengaluru ↔ Chennai</h3>
+              <p class="text-xs text-slate-400 mt-1">Shatabdi, Double Decker &amp; Daily Flights</p>
+            </div>
+          </button>
+
+          <!-- Route 3 -->
+          <button type="button" onclick="selectRoute('Coimbatore', 'Chennai', 'Train / Tatkal')"
+            class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright">🚆 Train &amp;
+                Tatkal</span>
+              <img src="./tripmint/tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
+            </div>
+            <div class="mt-4">
+              <h3 class="font-display font-bold text-lg text-white">Coimbatore ↔ Chennai</h3>
+              <p class="text-xs text-slate-400 mt-1">Cheran, Nilagiri &amp; Intercity Express</p>
+            </div>
+          </button>
+
+          <!-- Route 4 -->
+          <button type="button" onclick="selectRoute('Chennai', 'Mumbai / Delhi', 'Flight')"
+            class="route-card text-left glass-card hover:border-gold p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-gold/20 text-gold"><i
+                  class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
+              <img src="./tripmint/tripmint-logo.png" alt="" class="h-5 w-auto tm-logo-img opacity-80 group-hover:opacity-100" />
+            </div>
+            <div class="mt-4">
+              <h3 class="font-display font-bold text-lg text-white">Metro City Flights</h3>
+              <p class="text-xs text-slate-400 mt-1">Chennai, Bengaluru, Mumbai, Delhi, Kochi</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Interactive Quick Ticket Widget -->
+        <div id="quickWidget" class="glass-card rounded-2xl p-6 sm:p-8 border border-mintBright/30">
+          <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+            <div class="w-full lg:w-auto flex items-center gap-3">
+              <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-9 w-auto tm-logo-img hidden sm:block" />
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-mintBright">Instant WhatsApp Quote</span>
+                <h3 class="font-display font-bold text-xl text-white mt-0.5">Customize Your Route</h3>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-4 w-full lg:flex-1">
+              <div>
+                <label for="widgetFrom" class="block text-xs text-slate-400 mb-1.5 font-medium">From City /
+                  Station</label>
+                <input id="widgetFrom" type="text" placeholder="e.g. Chennai" value="Chennai"
+                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+              </div>
+              <div>
+                <label for="widgetTo" class="block text-xs text-slate-400 mb-1.5 font-medium">To City / Station</label>
+                <input id="widgetTo" type="text" placeholder="e.g. Madurai" value="Madurai"
+                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+              </div>
+              <div>
+                <label for="widgetDate" class="block text-xs text-slate-400 mb-1.5 font-medium">Travel Date</label>
+                <input id="widgetDate" type="date"
+                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+              </div>
+            </div>
+
+            <button type="button" onclick="sendWidgetWhatsApp()"
+              class="w-full lg:w-auto bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center">
+              <div class="flex items-center justify-center gap-2">
+                <span>Check Availability</span>
+                <span class="inline-flex items-center justify-center">
+                  <i class="ph ph-arrow-right text-base leading-none"></i>
+                </span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 5: WHY TRAVELERS TRUST TRIPMINT (BENTO GRID)      -->
+    <!-- ========================================================= -->
+    <section class="py-20 sm:py-28 px-4 sm:px-6 bg-forestCard/40 border-t border-white/5">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal-up">
+          <span class="text-mintBright font-display font-bold text-xs uppercase tracking-widest">The TripMint
+            Promise</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+            Built for Peace of Mind
+          </h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="reveal-up glass-card rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">
+              🤝</div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Human Assistance, Not Bots</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Dedicated personal support over WhatsApp - ideal for busy professionals, families, and senior citizens who
+              prefer a friendly human handling their booking.
+            </p>
+          </div>
+
+          <div class="reveal-up glass-card rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-gold/20 text-gold flex items-center justify-center text-2xl mb-5">⚡
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Tatkal &amp; Urgent Booking Support</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Specialized assistance for urgent and Tatkal bookings. Simply share passenger details at least <strong
+                class="text-white">1 hour before the Tatkal window opens</strong> for smooth processing.
+            </p>
+          </div>
+
+          <div class="reveal-up glass-card rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">
+              💎</div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">All-Inclusive Transparent Fares</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Service charges are included upfront in your quoted fare-no hidden convenience fees or last-minute
+              surprises when you pay.
+            </p>
+          </div>
+
+          <div class="reveal-up glass-card rounded-2xl p-7">
+            <div class="w-12 h-12 rounded-xl bg-mint/20 text-mintBright flex items-center justify-center text-2xl mb-5">
+              🛡️</div>
+            <h3 class="font-display font-bold text-xl text-white mb-2">Hassle-Free Cancellations</h3>
+            <p class="text-slate-300 text-sm leading-relaxed">
+              Plans changed? Need to cancel? Only the standard airline or IRCTC cancellation fee applies-<strong
+                class="text-white">zero extra cancellation penalty</strong> from TripMint.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- CHAPTER 6: INTERACTIVE BOARDING PASS CTA & FAQ            -->
+    <!-- ========================================================= -->
+    <section id="faq" class="py-20 sm:py-28 px-4 sm:px-6 border-t border-white/5">
+      <div class="max-w-5xl mx-auto">
+        <!-- Interactive Boarding Pass Card -->
+        <div id="boardingPass"
+          class="bg-white text-forest rounded-3xl shadow-2xl overflow-hidden mb-20 mint-glow transition-transform duration-200">
+          <div
+            class="bg-forest text-white px-6 sm:px-10 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-mintBright/30">
+            <div class="flex items-center gap-3">
+              <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-9 w-auto tm-logo-img" />
+              <span
+                class="hidden sm:inline-block text-xs font-display font-bold uppercase tracking-wider text-mintBright border-l border-white/20 pl-3">Instant
+                Boarding Pass</span>
+            </div>
+            <span class="text-xs font-semibold text-gold">Support: 8:00 AM - 10:00 PM IST</span>
+          </div>
+
+          <div class="p-6 sm:p-10">
+            <div class="max-w-2xl mb-8">
+              <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-forest mb-2">
+                Ready to Confirm Your Next Trip?
+              </h2>
+              <p class="text-slate-600 text-sm sm:text-base">
+                Fill in your route below and tap send-your details will open directly in our WhatsApp chat.
+              </p>
+            </div>
+
+            <form onsubmit="submitBoardingPass(event)" class="grid sm:grid-cols-3 gap-4 mb-6">
+              <div>
+                <label for="bpFrom"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">From</label>
+                <input id="bpFrom" type="text" required placeholder="Departure City / Station"
+                  class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
+              </div>
+              <div>
+                <label for="bpTo"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">To</label>
+                <input id="bpTo" type="text" required placeholder="Destination City / Station"
+                  class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
+              </div>
+              <div>
+                <label for="bpDate"
+                  class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Travel Date</label>
+                <input id="bpDate" type="date" required
+                  class="w-full bg-slate-100 border border-slate-300 focus:border-mint rounded-xl px-4 py-3.5 text-sm font-semibold text-forest outline-none min-h-[48px]" />
+              </div>
+
+              <div class="sm:col-span-3 pt-2 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-xs text-slate-500">
+                  Direct WhatsApp Support: <strong class="text-forest">+91 9087996351</strong>
+                </p>
+                <button type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-mint hover:bg-emerald-700 text-white font-display font-extrabold text-base px-8 py-4 rounded-xl shadow-lg transition min-h-[52px]">
+                  <span>Send Details on WhatsApp</span>
+                  <span><i class="ph ph-arrow-right flex items-center justify-center"></i></span>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Booking Guidelines & FAQ Accordion -->
+        <div class="max-w-3xl mx-auto">
+          <div class="flex justify-center mb-3">
+            <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-9 w-auto tm-logo-img" />
+          </div>
+          <h3 class="font-display font-extrabold text-2xl text-white text-center mb-8">
+            Booking Guidelines &amp; FAQs
+          </h3>
+
+          <div class="space-y-3" id="faqAccordion">
+            <div class="glass-card rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)"
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                <span>What are TripMint's operating hours?</span>
+                <span class="text-mintBright text-xl transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                Our booking desk operates daily from <strong>8:00 AM to 10:00 PM IST (Monday - Sunday)</strong>.
+                Messages received outside working hours are prioritized first thing at 8:00 AM.
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)"
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                <span>How early should I message for Tatkal train tickets?</span>
+                <span class="text-mintBright text-xl transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                Please share all passenger names, ages, genders, and berth preferences at least <strong>1 hour
+                  prior</strong> to the Tatkal booking window (by <strong>9:00 AM</strong> for AC Tatkal and
+                <strong>10:00 AM</strong> for Non-AC Sleeper Tatkal).
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)"
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                <span>Are service charges included in the quoted fare?</span>
+                <span class="text-mintBright text-xl transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                Yes. Every fare quote we share on WhatsApp is <strong>all-inclusive</strong>-our service fee is already
+                included so you pay one clear, transparent total.
+              </div>
+            </div>
+
+            <div class="glass-card rounded-xl overflow-hidden">
+              <button type="button" onclick="toggleFaq(this)"
+                class="w-full px-6 py-4 text-left flex items-center justify-between font-display font-bold text-white text-base min-h-[56px]">
+                <span>What is your ticket cancellation policy?</span>
+                <span class="text-mintBright text-xl transition-transform">+</span>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+                If you need to cancel a confirmed ticket, <strong>only the official IRCTC or airline cancellation
+                  fee</strong> is deducted. TripMint charges zero additional cancellation fees.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER & LEGAL COMPLIANCE                                 -->
+  <!-- ========================================================= -->
+  <footer class="bg-[#040D09] border-t border-white/10 pt-14 pb-12 px-4 sm:px-6 text-slate-400">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Column with Official Logo -->
+        <div>
+          <a href="#" class="inline-block mb-3 tm-logo-hover">
+            <img src="./tripmint/tripmint-logo.png" alt="TripMint - Travel Smart. Travel Easy."
+              class="h-14 w-auto tm-logo-img tm-logo-glow" />
+          </a>
+          <p class="text-sm leading-relaxed max-w-xs">
+            Human-assisted train, Tatkal, and flight ticket bookings over WhatsApp. Fast, transparent, and stress-free.
+          </p>
+        </div>
+
+        <!-- Contact Column -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contact &amp; Bookings
+          </h4>
+          <ul class="space-y-2.5 text-sm">
+            <li>
+              <a href="https://wa.me/919087996351" target="_blank" rel="noopener noreferrer"
+                class="hover:text-mintBright transition flex items-center gap-2">
+                <span class="text-mintBright font-bold">WhatsApp:</span> +91 9087996351
+              </a>
+            </li>
+            <li>
+              <a href="mailto:tripmint.bookings@gmail.com"
+                class="hover:text-mintBright transition flex items-center gap-2">
+                <span class="text-mintBright font-bold">Email:</span> tripmint.bookings@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="https://instagram.com/tripmint.in" target="_blank" rel="noopener noreferrer"
+                class="hover:text-mintBright transition flex items-center gap-2">
+                <span class="text-mintBright font-bold">Instagram:</span> @tripmint.in
+              </a>
+            </li>
+            <li class="text-xs text-slate-500 pt-1">
+              Support Hours: 8:00 AM - 10:00 PM IST (Mon - Sun)
+            </li>
+          </ul>
+        </div>
+
+        <!-- Legal & Transparency -->
+        <div>
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Policies &amp;
+            Transparency</h4>
+          <div class="flex flex-wrap gap-4 text-sm mb-4">
+            <button type="button" onclick="openModal('privacy')"
+              class="hover:text-white underline underline-offset-4">Privacy Policy</button>
+            <button type="button" onclick="openModal('terms')"
+              class="hover:text-white underline underline-offset-4">Terms of Service</button>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Ticket confirmations and Tatkal allocations are subject to real-time IRCTC and airline seat availability.
+            Passenger details shared via WhatsApp are strictly confidential and used solely for ticket issuance.
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3">
+        <p>© <span id="year"></span> TripMint (tripmint.in). All rights reserved.</p>
+        <p>Travel Smart. Travel Easy.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Bottom WhatsApp CTA Bar (< 768px) with Official Logo -->
+  <div
+    class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-2.5 bg-forest/95 backdrop-blur-md border-t border-white/10">
+    <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
+      target="_blank" rel="noopener noreferrer"
+      class="w-full flex items-center justify-center gap-2.5 bg-gold text-forest font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
+      <span class="bg-forest rounded-lg px-1.5 py-0.5 flex items-center justify-center">
+        <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
+      </span>
+      <span>Book on WhatsApp • +91 9087996351</span>
+    </a>
+  </div>
+
+  <!-- Verified Ticket Proof Modal -->
+  <div id="ticketProofModal" onclick="closeTicketProofModal()"
+    class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-forestCard border border-mintBright/40 rounded-3xl max-w-sm w-full p-4 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+        <span id="ticketProofTitle" class="font-display font-bold text-sm text-white">Verified Confirmation</span>
+        <button type="button" onclick="closeTicketProofModal()" aria-label="Close Ticket Preview"
+          class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">
+          <i class="ph ph-x"></i>
+        </button>
+      </div>
+      <img id="ticketProofImg" src="" alt="Verified Confirmed Ticket" class="w-full h-auto rounded-2xl border border-white/10" />
+    </div>
+  </div>
+
+  <!-- Legal Policy Modal -->
+  <div id="legalModal"
+    class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-forestCard border border-white/15 rounded-2xl max-w-lg w-full p-6 sm:p-8 text-slate-300 relative">
+      <button type="button" onclick="closeModal()"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20"><i
+          class="ph ph-x"></i></button>
+      <h3 id="modalTitle" class="font-display font-bold text-xl text-white mb-3"></h3>
+      <p id="modalBody" class="text-sm leading-relaxed"></p>
+    </div>
+  </div>
+
+  <!-- Interactive Scripts, GSAP MatchMedia & 60FPS Cinematic Journey Engine -->
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Dismiss Loading Screen smoothly
+    function hideLoadingScreen() {
+      const bar = document.getElementById('loaderBar');
+      const loader = document.getElementById('loadingScreen');
+      if (!loader || loader.dataset.hiding) return;
+      loader.dataset.hiding = '1';
+      if (bar) bar.style.width = '100%';
+      setTimeout(() => {
+        loader.style.opacity = '0';
+        setTimeout(() => loader.remove(), 550);
+      }, 300);
+    }
+    if (document.readyState === 'complete') {
+      hideLoadingScreen();
+    } else {
+      window.addEventListener('load', hideLoadingScreen);
+      setTimeout(hideLoadingScreen, 1500);
+    }
+
+    // Set current year and initialize booking dates using the user's local timezone.
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function formatLocalDate(date) {
+      const year = date.getFullYear();
+      const month = String(date.getMonth() + 1).padStart(2, '0');
+      const day = String(date.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function initializeBookingDates() {
+      const today = new Date();
+      const todayString = formatLocalDate(today);
+
+      const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+      const tomorrowString = formatLocalDate(tomorrow);
+
+      ['widgetDate', 'bpDate'].forEach((id) => {
+        const dateInput = document.getElementById(id);
+        if (!dateInput) return;
+
+        // Prevent selecting any date before today.
+        dateInput.min = todayString;
+
+        // Keep the existing default behavior: preselect tomorrow.
+        dateInput.value = tomorrowString;
+
+        // Re-check the minimum date whenever the field is edited.
+        dateInput.addEventListener('change', () => {
+          const currentToday = formatLocalDate(new Date());
+          dateInput.min = currentToday;
+
+          if (dateInput.value && dateInput.value < currentToday) {
+            dateInput.setCustomValidity('Please select today or a future travel date.');
+            dateInput.reportValidity();
+            dateInput.value = '';
+          } else {
+            dateInput.setCustomValidity('');
+          }
+        });
+      });
+    }
+
+    initializeBookingDates();
+
+    // Route Card Selection -> Populates Quick Widget & Scrolls Smoothly
+    function selectRoute(from, to, mode) {
+      document.getElementById('widgetFrom').value = from;
+      document.getElementById('widgetTo').value = to;
+      const widget = document.getElementById('quickWidget');
+      widget.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      widget.classList.add('ring-2', 'ring-gold');
+      setTimeout(() => widget.classList.remove('ring-2', 'ring-gold'), 1200);
+    }
+
+    // Build Pre-filled WhatsApp URL from Quick Widget
+    function sendWidgetWhatsApp() {
+      const from = document.getElementById('widgetFrom').value.trim() || 'Origin';
+      const to = document.getElementById('widgetTo').value.trim() || 'Destination';
+      const dateInput = document.getElementById('widgetDate');
+      const date = dateInput.value;
+      const today = formatLocalDate(new Date());
+
+      dateInput.min = today;
+      if (!date || date < today) {
+        dateInput.setCustomValidity('Please select today or a future travel date.');
+        dateInput.reportValidity();
+        dateInput.focus();
+        return;
+      }
+      dateInput.setCustomValidity('');
+
+      const msg = `Hi TripMint! I need ticket availability & all-inclusive fare details:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${date}`;
+      window.open(`https://wa.me/919087996351?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // Build Pre-filled WhatsApp URL from Boarding Pass Form
+    function submitBoardingPass(e) {
+      e.preventDefault();
+      const from = document.getElementById('bpFrom').value.trim();
+      const to = document.getElementById('bpTo').value.trim();
+      const dateInput = document.getElementById('bpDate');
+      const date = dateInput.value;
+      const today = formatLocalDate(new Date());
+
+      dateInput.min = today;
+      if (!date || date < today) {
+        dateInput.setCustomValidity('Please select today or a future travel date.');
+        dateInput.reportValidity();
+        dateInput.focus();
+        return;
+      }
+      dateInput.setCustomValidity('');
+
+      const msg = `Hi TripMint! I would like to book confirmed tickets:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${date}\nPlease share available options.`;
+      window.open(`https://wa.me/919087996351?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('span:last-child');
+      const isHidden = content.classList.contains('hidden');
+      document.querySelectorAll('.faq-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('#faqAccordion button span:last-child').forEach(ic => ic.textContent = '+');
+      if (isHidden) {
+        content.classList.remove('hidden');
+        icon.textContent = '−';
+      }
+    }
+
+    // Legal Modal Content
+    function openModal(type) {
+      const title = document.getElementById('modalTitle');
+      const body = document.getElementById('modalBody');
+      if (type === 'privacy') {
+        title.textContent = 'Privacy Policy';
+        body.textContent = 'TripMint respects your privacy. Passenger names, ages, and contact details shared via WhatsApp are strictly confidential, never sold or shared with third-party marketers, and used exclusively to process your requested train or flight reservations.';
+      } else {
+        title.textContent = 'Terms of Service';
+        body.textContent = 'All ticket bookings and Tatkal requests are subject to real-time IRCTC and airline seat availability. Quoted fares include TripMint service charges upfront. For cancellations, only standard carrier/IRCTC cancellation penalties apply.';
+      }
+      document.getElementById('legalModal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('legalModal').classList.add('hidden');
+    }
+
+    // Top Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scrollProgress').style.width = `${progress}%`;
+    }, { passive: true });
+
+    // =========================================================
+    // 60FPS CINEMATIC SCROLL STORYTELLING JOURNEY (SCENES 01–05)
+    // =========================================================
+    (function initCinematicJourney() {
+      const canvas = document.getElementById('cinemaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W = 0, H = 0, dpr = 1;
+      let scrollProgress = 0;
+      let ambientTime = 0;
+
+      // Preload Official TripMint Logo for Scene 05 Morph
+      const logoImg = new Image();
+      logoImg.src = './tripmint/tripmint-logo.png';
+
+      // Ambient Birds, Clouds, Raindrops
+      const birds = Array.from({ length: 7 }, (_, i) => ({
+        x: Math.random() * 1400,
+        y: 85 + i * 24,
+        speed: 0.55 + (i % 3) * 0.3,
+        wingPhase: i * 1.1
+      }));
+      const clouds = Array.from({ length: 6 }, (_, i) => ({
+        x: i * 280,
+        y: 75 + (i % 3) * 40,
+        scale: 0.75 + (i % 3) * 0.3,
+        speed: 0.2 + (i % 2) * 0.14
+      }));
+      const raindrops = Array.from({ length: 65 }, () => ({
+        x: Math.random() * 1600,
+        y: Math.random() * 900,
+        len: 12 + Math.random() * 14,
+        speed: 9 + Math.random() * 6
+      }));
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = canvas.clientWidth;
+        H = canvas.clientHeight;
+        canvas.width = W * dpr;
+        canvas.height = H * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      function lerp(a, b, t) {
+        return a + (b - a) * Math.max(0, Math.min(1, t));
+      }
+
+      // Draw realistic Indian traveler with backpack & wind effect
+      function drawTraveler(x, y, scale, walkCycle, happyArms = false) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.scale(scale, scale);
+
+        const bob = Math.sin(walkCycle * 2) * 3;
+        const legSwing = Math.sin(walkCycle) * 14;
+        const armSwing = Math.cos(walkCycle) * 12;
+
+        // Soft Ground Shadow
+        ctx.fillStyle = 'rgba(0,0,0,0.45)';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 22, 6, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Legs (Dark Trousers)
+        ctx.strokeStyle = '#0F172A';
+        ctx.lineWidth = 7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-4, -46 + bob);
+        ctx.lineTo(-6 - legSwing * 0.6, -4);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(4, -46 + bob);
+        ctx.lineTo(6 + legSwing * 0.6, -4);
+        ctx.stroke();
+
+        // Travel Backpack (Emerald Green)
+        ctx.fillStyle = '#16A34A';
+        ctx.beginPath();
+        ctx.roundRect(-19, -86 + bob, 14, 34, 6);
+        ctx.fill();
+
+        // Torso (Light Travel Jacket)
+        ctx.fillStyle = '#F8FAFC';
+        ctx.beginPath();
+        ctx.roundRect(-11, -88 + bob, 22, 44, 8);
+        ctx.fill();
+
+        // Wind-blown Scarf tail
+        const windWave = Math.sin(ambientTime * 4) * 6;
+        ctx.strokeStyle = '#FACC15';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(-6, -84 + bob);
+        ctx.quadraticCurveTo(-22, -78 + bob + windWave, -34, -70 + bob - windWave);
+        ctx.stroke();
+
+        // Arms
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 5.5;
+        if (happyArms) {
+          ctx.beginPath();
+          ctx.moveTo(-10, -82 + bob);
+          ctx.lineTo(-24, -106 + bob);
+          ctx.moveTo(10, -82 + bob);
+          ctx.lineTo(24, -106 + bob);
+          ctx.stroke();
+        } else {
+          ctx.beginPath();
+          ctx.moveTo(0, -82 + bob);
+          ctx.lineTo(armSwing * 0.6, -50 + bob);
+          ctx.stroke();
+        }
+
+        // Head
+        ctx.fillStyle = '#8D5524';
+        ctx.beginPath();
+        ctx.arc(0, -100 + bob, 10.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Hair
+        ctx.fillStyle = '#090D16';
+        ctx.beginPath();
+        ctx.arc(-1, -102 + bob, 10.8, Math.PI * 0.9, Math.PI * 2.15);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Helper: Exact Perspective Track Geometry at normalized depth t (0 = horizon vanishing point, 1 = bottom edge)
+      function getTrackGeometry(horizonY, t, isStationScene) {
+        const vpX = isStationScene ? W * 0.58 : W * 0.5;
+        const leftTopX = vpX - 10;
+        const rightTopX = vpX + 10;
+        const leftBotX = isStationScene ? W * 0.04 : W * 0.22;
+        const rightBotX = isStationScene ? W * 0.46 : W * 0.78;
+
+        const y = lerp(horizonY, H, t);
+        const leftRailX = lerp(leftTopX, leftBotX, t);
+        const rightRailX = lerp(rightTopX, rightBotX, t);
+        const centerX = (leftRailX + rightRailX) * 0.5;
+        const gauge = rightRailX - leftRailX;
+        return { vpX, y, leftRailX, rightRailX, centerX, gauge };
+      }
+
+      // Draw Realistic Perspective Indian Railway Track & Platform
+      function drawStationAndTrack(horizonY, trackShift, glowFactor, isStationScene) {
+        const topGeo = getTrackGeometry(horizonY, 0, isStationScene);
+        const botGeo = getTrackGeometry(horizonY, 1, isStationScene);
+
+        // Crushed Stone Ballast Bed
+        ctx.fillStyle = '#101815';
+        ctx.beginPath();
+        ctx.moveTo(topGeo.leftRailX - 10, horizonY);
+        ctx.lineTo(topGeo.rightRailX + 10, horizonY);
+        ctx.lineTo(botGeo.rightRailX + 34, H);
+        ctx.lineTo(botGeo.leftRailX - 34, H);
+        ctx.closePath();
+        ctx.fill();
+
+        // Concrete Sleepers aligned strictly between leftRailX and rightRailX
+        const numSleepers = 24;
+        for (let i = 0; i < numSleepers; i++) {
+          const rawT = ((i / numSleepers) + (trackShift % 1)) % 1;
+          const t = Math.pow(rawT, 1.9);
+          const g = getTrackGeometry(horizonY, t, isStationScene);
+          const overhang = g.gauge * 0.22;
+          ctx.strokeStyle = glowFactor > 0.2
+            ? `rgba(16, 185, 129, ${0.28 + glowFactor * 0.55})`
+            : 'rgba(148, 163, 184, 0.36)';
+          ctx.lineWidth = lerp(1.5, 8.5, t);
+          ctx.beginPath();
+          ctx.moveTo(g.leftRailX - overhang, g.y);
+          ctx.lineTo(g.rightRailX + overhang, g.y);
+          ctx.stroke();
+        }
+
+        // Steel / Glowing Emerald Rails
+        ctx.save();
+        if (glowFactor > 0.05) {
+          ctx.shadowColor = '#10B981';
+          ctx.shadowBlur = 26 * glowFactor;
+        }
+        ctx.strokeStyle = glowFactor > 0.2 ? '#10B981' : '#E2E8F0';
+        ctx.lineWidth = lerp(2.8, 6.5, glowFactor);
+
+        // Left Rail
+        ctx.beginPath();
+        ctx.moveTo(topGeo.leftRailX, horizonY);
+        ctx.lineTo(botGeo.leftRailX, H);
+        ctx.stroke();
+
+        // Right Rail
+        ctx.beginPath();
+        ctx.moveTo(topGeo.rightRailX, horizonY);
+        ctx.lineTo(botGeo.rightRailX, H);
+        ctx.stroke();
+        ctx.restore();
+
+        // Station Platform on the Right Side (Scenes 01, 02, 03, 05)
+        if (isStationScene) {
+          const platTopX = topGeo.rightRailX + 12;
+          const platBotX = botGeo.rightRailX + 28;
+
+          // Platform Concrete Deck
+          const platGrad = ctx.createLinearGradient(platTopX, horizonY, W, H);
+          platGrad.addColorStop(0, '#182420');
+          platGrad.addColorStop(1, '#283631');
+          ctx.fillStyle = platGrad;
+          ctx.beginPath();
+          ctx.moveTo(platTopX, horizonY);
+          ctx.lineTo(W, horizonY);
+          ctx.lineTo(W, H);
+          ctx.lineTo(platBotX, H);
+          ctx.closePath();
+          ctx.fill();
+
+          // Platform Vertical Coping Wall (connecting platform deck down to ballast)
+          ctx.fillStyle = '#0B1310';
+          ctx.beginPath();
+          ctx.moveTo(platTopX, horizonY);
+          ctx.lineTo(platBotX, H);
+          ctx.lineTo(platBotX - 18, H);
+          ctx.lineTo(platTopX - 4, horizonY + 2);
+          ctx.closePath();
+          ctx.fill();
+
+          // Yellow Tactile Safety Line parallel to Right Rail
+          ctx.strokeStyle = '#FACC15';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(platTopX + 6, horizonY);
+          ctx.lineTo(platBotX + 24, H);
+          ctx.stroke();
+
+          // Overhead Station Canopy & Pillars
+          ctx.fillStyle = 'rgba(9, 20, 16, 0.92)';
+          ctx.beginPath();
+          ctx.moveTo(topGeo.vpX + 14, horizonY - 64);
+          ctx.lineTo(W, horizonY - 190);
+          ctx.lineTo(W, horizonY - 155);
+          ctx.lineTo(topGeo.vpX + 14, horizonY - 56);
+          ctx.closePath();
+          ctx.fill();
+
+          [0.26, 0.56, 0.88].forEach((pt) => {
+            const px = lerp(topGeo.vpX + 62, W * 0.88, pt);
+            const pyBase = lerp(horizonY + 14, H - 36, pt);
+            const pyTop = lerp(horizonY - 72, horizonY - 165, pt);
+            ctx.strokeStyle = '#1E293B';
+            ctx.lineWidth = lerp(3, 10, pt);
+            ctx.beginPath();
+            ctx.moveTo(px, pyBase);
+            ctx.lineTo(px, pyTop);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(254, 240, 138, 0.85)';
+            ctx.beginPath();
+            ctx.arc(px - 10 * pt, pyTop + 8, lerp(2, 5, pt), 0, Math.PI * 2);
+            ctx.fill();
+          });
+        }
+      }
+
+      // Draw Perspective Express Train Locked Directly Onto the Rails
+      function drawPerspectiveTrainOnTrack(horizonY, arriveT, doorOpenAmount) {
+        const tNose = lerp(0.18, 0.78, arriveT);
+        const tRear = Math.max(0.02, tNose - 0.56);
+
+        const noseGeo = getTrackGeometry(horizonY, tNose, true);
+        const rearGeo = getTrackGeometry(horizonY, tRear, true);
+
+        const noseW = noseGeo.gauge * 1.18;
+        const noseH = noseW * 0.86;
+        const rearW = rearGeo.gauge * 1.18;
+        const rearH = rearW * 0.86;
+
+        ctx.save();
+
+        // 1. Ground Shadow directly on track ballast between rails
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.leftRailX - rearW * 0.1, rearGeo.y + 2);
+        ctx.lineTo(rearGeo.rightRailX + rearW * 0.1, rearGeo.y + 2);
+        ctx.lineTo(noseGeo.rightRailX + noseW * 0.14, noseGeo.y + 8);
+        ctx.lineTo(noseGeo.leftRailX - noseW * 0.14, noseGeo.y + 8);
+        ctx.closePath();
+        ctx.fill();
+
+        // 2. Right Side Wall of Train (Facing the Platform) connecting rearGeo to noseGeo along the exact perspective rails
+        const sideGrad = ctx.createLinearGradient(rearGeo.rightRailX, rearGeo.y - rearH, noseGeo.rightRailX, noseGeo.y);
+        sideGrad.addColorStop(0, '#94A3B8');
+        sideGrad.addColorStop(0.5, '#E2E8F0');
+        sideGrad.addColorStop(1, '#F8FAFC');
+        ctx.fillStyle = sideGrad;
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX + rearW * 0.48, rearGeo.y - rearH);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.48, noseGeo.y - noseH);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.50, noseGeo.y);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.50, rearGeo.y);
+        ctx.closePath();
+        ctx.fill();
+
+        // Signature Emerald Mint & Gold Livery Stripe along the Perspective Side Wall
+        ctx.fillStyle = '#16A34A';
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX + rearW * 0.49, rearGeo.y - rearH * 0.46);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.49, noseGeo.y - noseH * 0.46);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.495, noseGeo.y - noseH * 0.30);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.495, rearGeo.y - rearH * 0.30);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#FACC15';
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX + rearW * 0.495, rearGeo.y - rearH * 0.30);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.495, noseGeo.y - noseH * 0.30);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.498, noseGeo.y - noseH * 0.24);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.498, rearGeo.y - rearH * 0.24);
+        ctx.closePath();
+        ctx.fill();
+
+        // Roof Taper connecting rearGeo top to noseGeo top
+        ctx.fillStyle = '#CBD5E1';
+        ctx.beginPath();
+        ctx.moveTo(rearGeo.centerX - rearW * 0.46, rearGeo.y - rearH);
+        ctx.lineTo(rearGeo.centerX + rearW * 0.48, rearGeo.y - rearH);
+        ctx.lineTo(noseGeo.centerX + noseW * 0.48, noseGeo.y - noseH);
+        ctx.lineTo(noseGeo.centerX - noseW * 0.46, noseGeo.y - noseH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Automatic Sliding Door on the Platform-Facing Wall
+        const doorT = lerp(tRear, tNose, 0.72);
+        const doorGeo = getTrackGeometry(horizonY, doorT, true);
+        const doorW_local = doorGeo.gauge * 1.18;
+        const doorH_local = doorW_local * 0.86;
+        const doorCenterX = doorGeo.centerX + doorW_local * 0.49;
+        const doorBaseY = doorGeo.y - doorH_local * 0.06;
+        const doorSpanX = noseW * 0.14;
+        const doorSpanH = doorH_local * 0.74;
+
+        // Open Doorway Cutout
+        ctx.fillStyle = '#06140E';
+        ctx.beginPath();
+        ctx.moveTo(doorCenterX - doorSpanX * 0.5, doorBaseY - doorSpanH);
+        ctx.lineTo(doorCenterX + doorSpanX * 0.5, doorBaseY - doorSpanH + doorSpanX * 0.35);
+        ctx.lineTo(doorCenterX + doorSpanX * 0.5, doorBaseY + doorSpanX * 0.35);
+        ctx.lineTo(doorCenterX - doorSpanX * 0.5, doorBaseY);
+        ctx.closePath();
+        ctx.fill();
+
+        if (doorOpenAmount > 0.05) {
+          ctx.fillStyle = `rgba(254, 243, 199, ${0.5 * doorOpenAmount})`;
+          ctx.fill();
+        }
+
+        // Sliding Green Door Leaves
+        const slidePx = doorOpenAmount * (doorSpanX * 0.42);
+        ctx.fillStyle = '#10B981';
+        ctx.fillRect(doorCenterX - doorSpanX * 0.5 - slidePx, doorBaseY - doorSpanH * 0.94, doorSpanX * 0.46, doorSpanH * 0.92);
+        ctx.fillRect(doorCenterX + slidePx, doorBaseY - doorSpanH * 0.88, doorSpanX * 0.46, doorSpanH * 0.92);
+
+        // 3. Front Vande Bharat Aerodynamic Face Centered Directly Between Left & Right Rails at noseGeo
+        const cx = noseGeo.centerX;
+        const by = noseGeo.y;
+
+        // Front Under-bumper Skirt resting right above the rails
+        ctx.fillStyle = '#16A34A';
+        ctx.beginPath();
+        ctx.moveTo(cx - noseW * 0.46, by - noseH * 0.14);
+        ctx.lineTo(cx + noseW * 0.46, by - noseH * 0.14);
+        ctx.lineTo(cx + noseW * 0.42, by + 2);
+        ctx.lineTo(cx - noseW * 0.42, by + 2);
+        ctx.closePath();
+        ctx.fill();
+
+        // Main Front Face Shell
+        const frontGrad = ctx.createLinearGradient(cx - noseW * 0.5, by - noseH, cx + noseW * 0.5, by);
+        frontGrad.addColorStop(0, '#E2E8F0');
+        frontGrad.addColorStop(0.5, '#FFFFFF');
+        frontGrad.addColorStop(1, '#CBD5E1');
+        ctx.fillStyle = frontGrad;
+        ctx.beginPath();
+        ctx.moveTo(cx - noseW * 0.44, by - noseH);
+        ctx.lineTo(cx + noseW * 0.44, by - noseH);
+        ctx.quadraticCurveTo(cx + noseW * 0.54, by - noseH * 0.45, cx + noseW * 0.47, by - noseH * 0.12);
+        ctx.lineTo(cx - noseW * 0.47, by - noseH * 0.12);
+        ctx.quadraticCurveTo(cx - noseW * 0.54, by - noseH * 0.45, cx - noseW * 0.44, by - noseH);
+        ctx.closePath();
+        ctx.fill();
+
+        // Signature Emerald Nose Trim V-Curve
+        ctx.strokeStyle = '#16A34A';
+        ctx.lineWidth = Math.max(3, noseW * 0.055);
+        ctx.beginPath();
+        ctx.moveTo(cx - noseW * 0.40, by - noseH * 0.92);
+        ctx.quadraticCurveTo(cx - noseW * 0.46, by - noseH * 0.35, cx - noseW * 0.25, by - noseH * 0.15);
+        ctx.moveTo(cx + noseW * 0.40, by - noseH * 0.92);
+        ctx.quadraticCurveTo(cx + noseW * 0.46, by - noseH * 0.35, cx + noseW * 0.25, by - noseH * 0.15);
+        ctx.stroke();
+
+        // Panoramic Front Cab Windshield
+        ctx.fillStyle = '#091512';
+        ctx.beginPath();
+        ctx.roundRect(cx - noseW * 0.34, by - noseH * 0.84, noseW * 0.68, noseH * 0.34, noseW * 0.08);
+        ctx.fill();
+
+        // Twin Glowing LED Headlights aligned symmetrically on the front face
+        ctx.fillStyle = '#FEF08A';
+        ctx.shadowColor = '#FACC15';
+        ctx.shadowBlur = 14;
+        const hlR = Math.max(2.5, noseW * 0.032);
+        ctx.beginPath();
+        ctx.arc(cx - noseW * 0.32, by - noseH * 0.24, hlR, 0, Math.PI * 2);
+        ctx.arc(cx + noseW * 0.32, by - noseH * 0.24, hlR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.restore();
+
+        return {
+          doorTargetX: doorCenterX + 22,
+          doorTargetY: doorBaseY + 10,
+          trainScale: lerp(0.55, 1.05, arriveT)
+        };
+      }
+
+      // Draw Passing Indian Landscapes for Scene 04 (Western Ghats, Rivers, Bridges, Villages, Cities, Sunset, Rain, Night)
+      function drawIndianLandscapes(horizonY, journeyT) {
+        const scrollX = journeyT * 3200;
+
+        // Distant Western Ghats & Mountains
+        ctx.fillStyle = journeyT > 0.72 ? '#091815' : '#0D3324';
+        ctx.beginPath();
+        ctx.moveTo(0, horizonY);
+        for (let x = 0; x <= W + 80; x += 80) {
+          const peak = Math.sin((x + scrollX * 0.25) * 0.004) * 75 + Math.cos((x + scrollX * 0.25) * 0.009) * 35;
+          ctx.lineTo(x, horizonY - 55 - Math.abs(peak));
+        }
+        ctx.lineTo(W, horizonY);
+        ctx.closePath();
+        ctx.fill();
+
+        // Waterfall streak in Western Ghats
+        if (journeyT < 0.45) {
+          const wfX = ((900 - scrollX * 0.25) % (W + 200));
+          ctx.strokeStyle = 'rgba(224, 242, 254, 0.55)';
+          ctx.lineWidth = 5;
+          ctx.beginPath();
+          ctx.moveTo(wfX, horizonY - 95);
+          ctx.lineTo(wfX + 6, horizonY);
+          ctx.stroke();
+        }
+
+        // Green Fields & Ground Band
+        ctx.fillStyle = journeyT > 0.72 ? '#05120D' : '#0A291C';
+        ctx.fillRect(0, horizonY, W, H - horizonY);
+
+        // Sparkling River & Steel Arch Bridge
+        if (journeyT > 0.22 && journeyT < 0.62) {
+          ctx.fillStyle = journeyT > 0.5 ? '#1E3A5F' : '#0EA5E9';
+          ctx.globalAlpha = 0.45;
+          ctx.fillRect(0, horizonY + 12, W, 38);
+          ctx.globalAlpha = 1;
+
+          ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)';
+          ctx.lineWidth = 3;
+          for (let bx = -100; bx < W + 120; bx += 110) {
+            const rx = ((bx - (scrollX * 1.4) % 110));
+            ctx.beginPath();
+            ctx.moveTo(rx, horizonY + 15);
+            ctx.lineTo(rx + 55, horizonY - 45);
+            ctx.lineTo(rx + 110, horizonY + 15);
+            ctx.stroke();
+          }
+        }
+
+        // Villages & City Skyline Silhouettes
+        if (journeyT > 0.52) {
+          for (let cx = 0; cx < W + 120; cx += 95) {
+            const bx = ((cx - (scrollX * 0.7) % 95));
+            const bh = 28 + ((cx * 17) % 58);
+            ctx.fillStyle = '#071510';
+            ctx.fillRect(bx, horizonY - bh, 52, bh);
+            if (journeyT > 0.7) {
+              ctx.fillStyle = '#FACC15';
+              for (let wy = horizonY - bh + 8; wy < horizonY - 8; wy += 12) {
+                ctx.fillRect(bx + 10, wy, 6, 5);
+                ctx.fillRect(bx + 28, wy, 6, 5);
+              }
+            }
+          }
+        }
+
+        // Monsoon Rain Effect
+        if (journeyT > 0.56 && journeyT < 0.8) {
+          ctx.strokeStyle = 'rgba(186, 230, 253, 0.38)';
+          ctx.lineWidth = 1.3;
+          raindrops.forEach(r => {
+            r.x -= 2.5;
+            r.y += r.speed;
+            if (r.y > H) { r.y = -20; r.x = Math.random() * W; }
+            if (r.x < 0) r.x = W;
+            ctx.beginPath();
+            ctx.moveTo(r.x, r.y);
+            ctx.lineTo(r.x - 4, r.y + r.len);
+            ctx.stroke();
+          });
+        }
+      }
+
+      function renderFrame() {
+        ambientTime += 0.016;
+        ctx.clearRect(0, 0, W, H);
+
+        const p = scrollProgress; // 0.0 to 1.0
+        const horizonY = H * 0.54;
+
+        // Sky Color Transition: Sunrise -> Day -> Golden Sunset -> Night Lights -> Mint Dawn
+        let topSky = [12, 42, 34];
+        let botSky = [250, 204, 21];
+        if (p < 0.4) {
+          topSky = [10, 36, 29];
+          botSky = [253, 224, 71];
+        } else if (p < 0.65) {
+          const t = (p - 0.4) / 0.25;
+          topSky = [Math.round(lerp(14, 49, t)), Math.round(lerp(65, 25, t)), Math.round(lerp(75, 55, t))];
+          botSky = [Math.round(lerp(56, 249, t)), Math.round(lerp(189, 115, t)), Math.round(lerp(248, 22, t))];
+        } else if (p < 0.85) {
+          const t = (p - 0.65) / 0.2;
+          topSky = [Math.round(lerp(49, 4, t)), Math.round(lerp(25, 12, t)), Math.round(lerp(55, 14, t))];
+          botSky = [Math.round(lerp(249, 11, t)), Math.round(lerp(115, 31, t)), Math.round(lerp(22, 22, t))];
+        } else {
+          topSky = [6, 20, 14];
+          botSky = [16, 185, 129];
+        }
+
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+        skyGrad.addColorStop(0, `rgb(${topSky[0]},${topSky[1]},${topSky[2]})`);
+        skyGrad.addColorStop(1, `rgba(${botSky[0]},${botSky[1]},${botSky[2]}, 0.42)`);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, horizonY);
+
+        // Sun / Moon Orb
+        const sunY = p < 0.65 ? lerp(horizonY - 55, horizonY - 10, p / 0.65) : horizonY - 120;
+        ctx.fillStyle = p > 0.65 && p < 0.85 ? 'rgba(248, 250, 252, 0.85)' : 'rgba(250, 204, 21, 0.55)';
+        ctx.beginPath();
+        ctx.arc(W * 0.78, sunY, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Moving Clouds
+        clouds.forEach(c => {
+          c.x += c.speed;
+          if (c.x > W + 160) c.x = -160;
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+          ctx.beginPath();
+          ctx.arc(c.x, c.y, 32 * c.scale, 0, Math.PI * 2);
+          ctx.arc(c.x + 28 * c.scale, c.y - 6 * c.scale, 26 * c.scale, 0, Math.PI * 2);
+          ctx.arc(c.x + 52 * c.scale, c.y + 2 * c.scale, 22 * c.scale, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Flying Birds
+        birds.forEach(b => {
+          b.x += b.speed;
+          if (b.x > W + 40) b.x = -40;
+          const flap = Math.sin(ambientTime * 6 + b.wingPhase) * 5;
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(b.x - 8, b.y + flap);
+          ctx.quadraticCurveTo(b.x - 3, b.y - 4, b.x, b.y);
+          ctx.quadraticCurveTo(b.x + 3, b.y - 4, b.x + 8, b.y + flap);
+          ctx.stroke();
+        });
+
+        // Soft Morning Fog Layer
+        if (p < 0.25) {
+          ctx.fillStyle = `rgba(209, 250, 229, ${0.12 * (1 - p / 0.25)})`;
+          ctx.fillRect(0, horizonY - 35, W, 70);
+        }
+
+        // Scene Routing Logic (Scenes 01 -> 05)
+        if (p < 0.18) {
+          // SCENE 01: Traveler standing on the platform overlooking the perspective track
+          const t = p / 0.18;
+          drawIndianLandscapes(horizonY, 0.02);
+          drawStationAndTrack(horizonY, 0, 0, true);
+          const camScale = lerp(0.92, 1.15, t);
+          drawTraveler(W * 0.72, horizonY + 165, camScale, 0, false);
+        } else if (p < 0.34) {
+          // SCENE 02: Traveler walks smoothly along the platform toward the yellow boarding line
+          const t = (p - 0.18) / 0.16;
+          drawIndianLandscapes(horizonY, 0.05);
+          drawStationAndTrack(horizonY, 0, 0.1, true);
+          const walkX = lerp(W * 0.72, W * 0.58, t);
+          const walkY = lerp(horizonY + 165, horizonY + 145, t);
+          drawTraveler(walkX, walkY, 1.12, t * 14, false);
+        } else if (p < 0.50) {
+          // SCENE 03: Perspective Vande Bharat train glides down the track alongside the platform, doors open, traveler boards
+          const t = (p - 0.34) / 0.16;
+          drawIndianLandscapes(horizonY, 0.08);
+          drawStationAndTrack(horizonY, 0, 0.15, true);
+
+          const arriveT = Math.min(1, t * 1.65);
+          const doorOpen = t > 0.42 ? Math.min(1, (t - 0.42) * 3.2) : 0;
+          const trainInfo = drawPerspectiveTrainOnTrack(horizonY, arriveT, doorOpen);
+
+          // Traveler steps from platform edge directly into the open coach door
+          if (t < 0.88) {
+            const boardT = Math.max(0, (t - 0.42) / 0.46);
+            const tx = lerp(W * 0.58, trainInfo.doorTargetX + 26, boardT);
+            const ty = lerp(horizonY + 145, trainInfo.doorTargetY + 12, boardT);
+            const tScale = lerp(1.12, trainInfo.trainScale * 0.88, boardT);
+            drawTraveler(tx, ty, tScale, boardT * 10, false);
+          }
+        } else if (p < 0.84) {
+          // SCENE 04: Scroll-controlled train moving across Indian landscapes + Interior Window View
+          const t = (p - 0.50) / 0.34;
+          drawIndianLandscapes(horizonY, t);
+          drawStationAndTrack(horizonY, t * 18, 0.25, false);
+
+          // Cinematic Train Window Frame Overlay
+          ctx.save();
+          ctx.strokeStyle = 'rgba(11, 31, 22, 0.92)';
+          ctx.lineWidth = Math.max(24, W * 0.04);
+          ctx.strokeRect(0, 0, W, H);
+          ctx.restore();
+        } else {
+          // SCENE 05: Destination station reached, happy traveler exits on platform, track morphs into glowing route & official TripMint logo
+          const t = (p - 0.84) / 0.16;
+          drawIndianLandscapes(horizonY, 0.98);
+          drawStationAndTrack(horizonY, 0, Math.min(1, t * 1.6), true);
+          drawTraveler(W * 0.66, horizonY + 155, 1.15, 0, true);
+
+          // Glowing Route Morph Arc leading into center
+          if (t > 0.25 && logoImg.complete) {
+            const morphAlpha = Math.min(1, (t - 0.25) / 0.5);
+            ctx.save();
+            ctx.globalAlpha = morphAlpha;
+            ctx.strokeStyle = '#10B981';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([8, 8]);
+            ctx.beginPath();
+            ctx.moveTo(W * 0.42, horizonY);
+            ctx.quadraticCurveTo(W * 0.46, H * 0.36, W * 0.5, H * 0.28);
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(renderFrame);
+      }
+      requestAnimationFrame(renderFrame);
+
+      // ScrollTrigger to update Scene Progress & Narrative Captions
+      ScrollTrigger.create({
+        trigger: '#cinematic-journey',
+        start: 'top top',
+        end: '+=380%',
+        pin: true,
+        scrub: 0.6,
+        onUpdate: (self) => {
+          scrollProgress = self.progress;
+          const p = scrollProgress;
+          document.getElementById('cinemaProgressBar').style.width = `${p * 100}%`;
+
+          const badge = document.getElementById('cinemaSceneBadge');
+          const tag = document.getElementById('cinemaLandscapeTag');
+          const head = document.getElementById('cinemaHeadline');
+          const sub = document.getElementById('cinemaSubline');
+          const captionBox = document.getElementById('cinemaCaptionBox');
+          const finale = document.getElementById('cinemaFinaleCard');
+
+          // Update Stage Pills
+          const stages = ['stageLabel1', 'stageLabel2', 'stageLabel3', 'stageLabel4', 'stageLabel5'];
+          const activeIdx = p < 0.18 ? 0 : p < 0.34 ? 1 : p < 0.50 ? 2 : p < 0.84 ? 3 : 4;
+          stages.forEach((id, idx) => {
+            const el = document.getElementById(id);
+            if (el) el.className = idx === activeIdx ? 'text-gold font-bold' : '';
+          });
+
+          if (p < 0.18) {
+            badge.textContent = 'Scene 01 • The Departure';
+            tag.textContent = 'Morning Sunlight • Soft Mist';
+            head.textContent = 'Every Great Journey Begins With Peace of Mind.';
+            sub.textContent = 'Stand at the platform knowing your seat is already confirmed by TripMint.';
+          } else if (p < 0.34) {
+            badge.textContent = 'Scene 02 • Toward the Platform';
+            tag.textContent = 'Zero Last-Minute Rush';
+            head.textContent = 'Walk Stress-Free Toward Your Coach.';
+            sub.textContent = 'No frantic waitlist checks—just step forward with your confirmed e-ticket ready.';
+          } else if (p < 0.50) {
+            badge.textContent = 'Scene 03 • Express Boarding';
+            tag.textContent = 'Doors Open • Confirmed Seat';
+            head.textContent = 'Your Train Arrives Right on Cue.';
+            sub.textContent = 'Step aboard comfortably while we handle every booking detail behind the scenes.';
+          } else if (p < 0.84) {
+            badge.textContent = 'Scene 04 • Scenic India';
+            if (p < 0.60) {
+              tag.textContent = 'Western Ghats • Green Fields • Waterfalls';
+              head.textContent = 'Glide Past Lush Ghats & Cascading Falls.';
+            } else if (p < 0.72) {
+              tag.textContent = 'Rivers • Bridges • Golden Sunset';
+              head.textContent = 'Cross Scenic Rivers Under a Golden Sky.';
+            } else {
+              tag.textContent = 'Monsoon Rain • Villages • City Night Lights';
+              head.textContent = 'Through Rain & Starlit Cities, Smoothly.';
+            }
+            sub.textContent = 'Every mile feels effortless when your reservation is locked in.';
+          } else {
+            badge.textContent = 'Scene 05 • Destination Reached';
+            tag.textContent = 'Arrived Happy • TripMint';
+            head.textContent = 'Arrive Refreshed & Ready.';
+            sub.textContent = '';
+          }
+
+          // Toggle Finale Official Logo Morph Card in Scene 05
+          if (p >= 0.86) {
+            captionBox.style.opacity = '0';
+            finale.style.opacity = '1';
+            finale.style.pointerEvents = 'auto';
+            finale.style.transform = 'scale(1)';
+          } else {
+            captionBox.style.opacity = '1';
+            finale.style.opacity = '0';
+            finale.style.pointerEvents = 'none';
+            finale.style.transform = 'scale(0.95)';
+          }
+        }
+      });
+    })();
+
+    // GSAP ScrollTrigger & Cross-Device MatchMedia
+    
+
+    // Universal Fade-Up Reveal
+    gsap.utils.toArray('.reveal-up').forEach((elem) => {
+      gsap.from(elem, {
+        y: 32,
+        opacity: 0,
+        duration: 0.75,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: elem,
+          start: 'top 86%',
+          once: true
+        }
+      });
+    });
+
+    // Horizontal Step Connector Line Fill
+    gsap.to('#timelineLine', {
+      width: '100%',
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#how-it-works',
+        start: 'top 72%',
+        end: 'center 52%',
+        scrub: true
+      }
+    });
+
+    // Desktop-only 3D Tilt, Magnetic Logo Hover & Side Reveals (>= 768px)
+    let mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
+      gsap.from('.reveal-left', {
+        x: -40, opacity: 0, duration: 0.8,
+        scrollTrigger: { trigger: '#why-tripmint', start: 'top 80%', once: true }
+      });
+      gsap.from('.reveal-right', {
+        x: 40, opacity: 0, duration: 0.8,
+        scrollTrigger: { trigger: '#why-tripmint', start: 'top 80%', once: true }
+      });
+
+      // Magnetic Hover on Navbar Logo
+      document.querySelectorAll('.magnetic-logo').forEach((el) => {
+        el.addEventListener('mousemove', (e) => {
+          const rect = el.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
+          el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+        });
+        el.addEventListener('mouseleave', () => {
+          el.style.transform = 'translate3d(0, 0, 0)';
+        });
+      });
+
+      // Subtle Cursor Tilt on Boarding Pass
+      const pass = document.getElementById('boardingPass');
+      pass.addEventListener('mousemove', (e) => {
+        const rect = pass.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        pass.style.transform = `perspective(1000px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg)`;
+      });
+      pass.addEventListener('mouseleave', () => {
+        pass.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+      });
+    });
+
+    // =========================================================
+    // 3D ORBITAL CONFIRMED TICKETS ANIMATION AROUND HERO SUBJECT
+    // =========================================================
+    (function initHeroOrbitalTickets() {
+      const cards = [
+        document.getElementById('orbitCard0'),
+        document.getElementById('orbitCard1'),
+        document.getElementById('orbitCard2')
+      ].filter(Boolean);
+
+      if (!cards.length) return;
+
+      let orbitAngle = 0.35;
+      let isHovered = false;
+
+      cards.forEach((card) => {
+        card.addEventListener('mouseenter', () => { isHovered = true; });
+        card.addEventListener('mouseleave', () => { isHovered = false; });
+      });
+
+      function tickOrbit() {
+        if (!isHovered) {
+          orbitAngle += 0.0062;
+        }
+
+        const isMobile = window.innerWidth < 640;
+        const rx = isMobile ? 105 : 165;
+        const ry = isMobile ? 85 : 115;
+
+        cards.forEach((card, index) => {
+          const theta = orbitAngle + (index * (Math.PI * 2)) / 3;
+          const x = Math.cos(theta) * rx;
+          const y = Math.sin(theta) * ry;
+          const depth = Math.sin(theta);
+
+          const scale = 0.85 + (depth + 1) * 0.085;
+          const tilt = Math.cos(theta) * -4.5;
+          const zIdx = depth > 0.12 ? 32 : 14;
+          const opacity = 0.8 + (depth + 1) * 0.1;
+
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+          card.style.zIndex = zIdx;
+          card.style.opacity = opacity.toFixed(2);
+        });
+
+        requestAnimationFrame(tickOrbit);
+      }
+
+      gsap.fromTo('.orbit-bubble',
+        { scale: 0.65, opacity: 0, y: 12 },
+        { scale: 1, opacity: 1, y: 0, duration: 0.65, stagger: 0.2, delay: 0.4, ease: 'back.out(1.6)' }
+      );
+      requestAnimationFrame(tickOrbit);
+    })();
+
+    function openTicketProofModal(src, title) {
+      document.getElementById('ticketProofImg').src = src;
+      document.getElementById('ticketProofTitle').textContent = title;
+      document.getElementById('ticketProofModal').classList.remove('hidden');
+    }
+    function closeTicketProofModal() {
+      document.getElementById('ticketProofModal').classList.add('hidden');
+    }
+  </script>
+</body>
+
+</html>
