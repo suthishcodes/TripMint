@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://tripmint.in" />
   <meta property="og:image" content="./tripmint/tripmint-logo.png" />
   <link rel="icon" type="image/png" href="./tripmint/tripmint-logo.png" />
-  <link rel="preload" as="image" href="./web-images/creator-studio-nobg.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./web-images/creator-studio.webp" type="image/webp" />
 
   <!-- Google Analytics (GA4) Placeholder -->
   <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
@@ -53,6 +53,7 @@
         }
       }
     }
+
   </script>
 
   <!-- GSAP & ScrollTrigger -->
@@ -175,107 +176,64 @@
 
     
     /* ========================================================= */
-    /* EXACT REFERENCE BUTTONS & 3D ORBITAL HERO SHOWCASE         */
+    /* 3D ORBITAL HERO STAGE (CENTER SUBJECT + ORBITING TICKETS) */
     /* ========================================================= */
-    .btn-champagne-gold {
-      background: linear-gradient(100deg, #CFAE62 0%, #E9CB80 30%, #FBE7A4 52%, #E2C276 76%, #C9A65A 100%);
-      color: #3A2B10;
-      border: 2px solid #F6E3A6;
-      box-shadow: 0 0 26px rgba(240, 206, 120, 0.45), inset 0 1px 0 rgba(255, 250, 225, 0.8);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .btn-champagne-gold:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 40px rgba(250, 220, 140, 0.7), inset 0 1px 0 #fff;
+    .studio-subject-wrap {
+      position: relative;
+      mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 60%, transparent 98%);
+      -webkit-mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 60%, transparent 98%);
     }
 
-    .btn-dark-glass {
-      background: rgba(9, 24, 17, 0.72);
-      color: #FFFFFF;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
-    }
-    .btn-dark-glass:hover {
-      border-color: rgba(250, 204, 21, 0.65);
-      background: rgba(14, 36, 26, 0.88);
-      transform: translateY(-2px);
-    }
-
-    .hero-pill-gold-outline {
-      background: rgba(249, 220, 140, 0.08);
-      border: 1px solid rgba(249, 220, 140, 0.45);
-      box-shadow: 0 0 24px rgba(249, 220, 140, 0.12);
-    }
-
-    /* Subtle architectural grid on right side behind man */
-    .hero-right-grid {
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-      background-size: 64px 64px;
-      mask-image: radial-gradient(ellipse 75% 75% at 55% 50%, #000 35%, transparent 85%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 55% 50%, #000 35%, transparent 85%);
-    }
-
-    /* Swirling Emerald & Gold Light Rings Around Man */
     @keyframes orbitRingSpin {
-      0% { transform: rotateX(70deg) rotateZ(0deg); }
-      100% { transform: rotateX(70deg) rotateZ(360deg); }
+      0% { transform: rotateX(68deg) rotateZ(0deg); }
+      100% { transform: rotateX(68deg) rotateZ(360deg); }
     }
     @keyframes orbitRingReverse {
-      0% { transform: rotateX(74deg) rotateY(-10deg) rotateZ(360deg); }
-      100% { transform: rotateX(74deg) rotateY(-10deg) rotateZ(0deg); }
+      0% { transform: rotateX(72deg) rotateY(-12deg) rotateZ(360deg); }
+      100% { transform: rotateX(72deg) rotateY(-12deg) rotateZ(0deg); }
     }
 
-    .swirl-ring-emerald {
-      animation: orbitRingSpin 13s linear infinite;
-      border: 2.5px solid rgba(16, 185, 129, 0.65);
-      box-shadow: 0 0 40px rgba(16, 185, 129, 0.55), inset 0 0 28px rgba(16, 185, 129, 0.35);
+    .energy-ring-1 {
+      animation: orbitRingSpin 14s linear infinite;
+      border: 2px solid rgba(16, 185, 129, 0.55);
+      box-shadow: 0 0 36px rgba(16, 185, 129, 0.45), inset 0 0 24px rgba(250, 204, 21, 0.25);
     }
 
-    .swirl-ring-gold {
-      animation: orbitRingReverse 18s linear infinite;
-      border: 1.5px solid rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 32px rgba(250, 204, 21, 0.3);
+    .energy-ring-2 {
+      animation: orbitRingReverse 19s linear infinite;
+      border: 1.5px dashed rgba(250, 204, 21, 0.55);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.25);
     }
 
-    @keyframes phoneLightPulse {
-      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.72; }
-      50% { transform: translate(-50%, -50%) scale(1.22); opacity: 1; }
+    @keyframes phoneAuraPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.65; }
+      50% { transform: translate(-50%, -50%) scale(1.18); opacity: 1; }
     }
-    .phone-light-burst {
-      animation: phoneLightPulse 3s ease-in-out infinite;
+    .phone-aura {
+      animation: phoneAuraPulse 3.2s ease-in-out infinite;
     }
 
-    /* Reference-Matched Frosted Metallic-Emerald Ticket Cards */
-    .ref-orbit-ticket {
-      background: linear-gradient(145deg, rgba(226, 236, 232, 0.88) 0%, rgba(198, 216, 209, 0.84) 100%);
-      color: #0B1913;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), 0 0 24px rgba(16, 185, 129, 0.25);
+    .orbit-ticket-card {
+      background: rgba(11, 31, 22, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 24px rgba(16, 185, 129, 0.2);
       will-change: transform, opacity;
-      transition: box-shadow 0.28s ease, border-color 0.28s ease;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .ref-orbit-ticket:hover {
+    .orbit-ticket-card:hover {
       border-color: #FACC15;
-      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.75), 0 0 32px rgba(250, 204, 21, 0.45);
-      z-index: 45 !important;
-    }
-    .ref-ticket-header {
-      background: linear-gradient(90deg, rgba(71, 95, 86, 0.82), rgba(95, 120, 110, 0.78));
-      color: #FFFFFF;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(250, 204, 21, 0.38);
+      z-index: 40 !important;
     }
 
-    @keyframes floatIconSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-8px); }
+    @keyframes particleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); opacity: 0.45; }
+      50% { transform: translateY(-12px) scale(1.25); opacity: 1; }
     }
-    .travel-float-icon {
-      animation: floatIconSlow 4.2s ease-in-out infinite;
+    .sparkle-dot {
+      animation: particleFloat 3.6s ease-in-out infinite;
     }
 
     /* Custom scrollbar */
@@ -291,30 +249,6 @@
       background: #16A34A;
       border-radius: 999px;
     }
-
-    /* Reference hero stage: 1040x1050 artboard scaled to fit */
-    #orbitalArena{position:relative;width:100%;max-width:580px;aspect-ratio:1040/1050;container-type:inline-size}
-    #heroStage{position:absolute;left:0;top:0;width:1040px;height:1050px;transform-origin:0 0;transform:scale(var(--s,.35))}
-    #heroStage>*{position:absolute}
-    #heroStage .swirls{left:0;top:0;width:1040px;height:1050px;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round}
-    .swirls path{stroke-dasharray:420 180;animation:flow 6s linear infinite}
-    @keyframes flow{to{stroke-dashoffset:-1200}}
-    #centerSubject{left:180px;top:20px;width:640px;height:1030px;z-index:20;pointer-events:none}
-    #heroStage .ref-orbit-ticket{z-index:30;border-radius:18px;text-align:left;animation:bob 5s ease-in-out infinite}
-    #orbitCard0{left:42px;top:345px;width:325px;rotate:9deg}
-    #orbitCard1{left:668px;top:180px;width:295px;rotate:7deg;animation-delay:-1.6s!important}
-    #orbitCard2{left:650px;top:635px;width:340px;rotate:-13deg;animation-delay:-3.2s!important}
-    .tk-h{padding:10px 18px;font:700 23px 'Plus Jakarta Sans',sans-serif}
-    .tk-b{padding:10px 18px 14px}
-    .tk-r{display:flex;justify-content:space-between;font:800 25px 'Plus Jakarta Sans',sans-serif}
-    .tk-s{font-size:16px;color:#334155;border-bottom:1px solid #94a3b866;padding-bottom:8px;margin-bottom:8px}
-    .tk-f{display:flex;justify-content:space-between;align-items:flex-end;font-size:15px;font-weight:600;line-height:1.35}
-    .tk-ok{background:#2f9e55;color:#fff;border-radius:7px;padding:3px 10px;white-space:nowrap}
-    #heroStage .orbit-bubble{z-index:32;background:#f4faf7;color:#0B1913;border-radius:18px;padding:14px 18px;font:700 22px/1.3 'Plus Jakarta Sans',sans-serif;box-shadow:0 14px 34px #0008;white-space:nowrap}
-    .orbit-bubble::after{content:'';position:absolute;bottom:-12px;right:22px;border:14px solid transparent;border-top-color:#f4faf7;border-bottom:0}
-    #heroStage .travel-float-icon{z-index:12;font-size:60px;color:#8fc7ab99}
-    @keyframes bob{50%{translate:0 -10px}}
-    @media (prefers-reduced-motion:reduce){#heroStage *{animation:none!important}}
   </style>
 </head>
 
@@ -361,13 +295,21 @@
         <a href="#faq" class="hover:text-white transition">Guidelines &amp; FAQ</a>
       </nav>
 
-      <!-- Exact Reference Header CTA: Book Now + WhatsApp Outline Icon + Phone Number -->
+      <!-- Header CTA with Official Logo Emblem -->
       <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
         target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2 btn-champagne-gold font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl min-h-[44px]">
+        class="inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
+        <span class="rounded-full p-1 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path fill="#25D366"
+              d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+            <path fill="none" stroke="#FFFFFF" stroke-width="1.4"
+              d="M12 2.1a9.9 9.9 0 0 0-8.5 15l.3.48-.9 3.3 3.4-.9.47.28A9.9 9.9 0 1 0 12 2.1Z" />
+            <path fill="#FFFFFF"
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+          </svg>
+        </span>
         <span>Book Now</span>
-        <i class="ph ph-whatsapp-logo text-base"></i>
-        <span class="hidden sm:inline">+91 9087996351</span>
       </a>
     </div>
   </header>
@@ -392,101 +334,199 @@
 
   <main>
     <!-- ========================================================= -->
-    <!-- CHAPTER 1: EXACT REFERENCE HERO + 3D ORBITAL TICKET STAGE -->
+    <!-- CHAPTER 1: THE HOOK - BOOKING MADE EFFORTLESS (HERO)      -->
     <!-- ========================================================= -->
-    <section id="hero" class="relative hero-height pt-24 pb-10 px-4 sm:px-6 flex items-center overflow-hidden">
-      <!-- Atmospheric Emerald Lighting & Subtle Architectural Grid -->
+    <section id="hero" class="relative hero-height pt-24 pb-12 px-4 sm:px-6 flex items-center overflow-hidden">
+      <!-- Atmospheric Background Graphics -->
       <div class="absolute inset-0 pointer-events-none overflow-hidden">
-        <div class="absolute top-1/3 right-[15%] w-[560px] h-[560px] rounded-full bg-mint/15 blur-[140px]"></div>
+        <div class="absolute -top-24 right-1/4 w-[520px] h-[520px] rounded-full bg-mint/15 blur-[130px]"></div>
         <div class="absolute bottom-0 left-10 w-[400px] h-[400px] rounded-full bg-gold/10 blur-[120px]"></div>
-        <div class="hero-right-grid absolute top-0 right-0 w-full lg:w-[60%] h-full"></div>
+        <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 1440 800" fill="none">
+          <path d="M-100 650 C 350 580, 750 250, 1540 120" stroke="#10B981" stroke-width="2" stroke-dasharray="10 10" />
+          <path d="M-100 690 C 380 610, 780 290, 1540 160" stroke="#FACC15" stroke-width="1" stroke-dasharray="4 12" />
+        </svg>
       </div>
 
-      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-8 lg:gap-6 items-center relative z-10">
-        <!-- Left Copy & Exact Reference Buttons -->
-        <div class="lg:col-span-6 text-center lg:text-left">
+      <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Official TripMint Logo Hero Reveal -->
+          <div class="flex justify-center lg:justify-start mb-4">
+            <div
+              class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-forestCard/90 border border-mintBright/25 tm-logo-hover tm-logo-float">
+              <img src="./tripmint/tripmint-logo.png" alt="TripMint Official Brand Logo"
+                class="h-10 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
+            </div>
+          </div>
+
           <div
-            class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full hero-pill-gold-outline text-[#F9DC8C] text-[11px] sm:text-xs font-display font-semibold tracking-wider uppercase mb-6">
-            <i class="ph ph-check text-mintBright text-sm"></i>
-            <span>HUMAN-ASSISTED TRAIN, TATKAL &amp; FLIGHT BOOKINGS</span>
+            class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint/15 border border-mintBright/30 text-mintBright text-xs font-semibold tracking-wide uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-mintBright animate-ping"></span>
+            Human-Assisted Train, Tatkal &amp; Flight Bookings
           </div>
 
           <h1
-            class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-tight text-white mb-5">
-            Skip the Booking Stress.<br />
-            <span class="text-[#16A34A]">Get Your Ticket Confirmed.</span>
+            class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.12] tracking-tight text-white mb-5">
+            Skip the Booking Stress. <span
+              class="text-transparent bg-clip-text bg-gradient-to-r from-mintBright to-gold">Get Your Ticket
+              Confirmed.</span>
           </h1>
 
-          <p class="text-slate-300 text-base sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed mb-8">
-            Struggling with slow portals, Tatkal rush, or waitlists? Just message <strong
-              class="text-white">TripMint on WhatsApp</strong> — we handle the reservation while you pack your bags.
+          <p class="text-slate-300 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Struggling with slow portals, Tatkal rush, or confusing flight fares? Just message <strong
+              class="text-white">TripMint</strong> on WhatsApp - we handle the booking, you pack your bags.
           </p>
 
-          <!-- Exact Reference Dual Button Row -->
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
               target="_blank" rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 btn-champagne-gold font-display font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-xl min-h-[52px]">
-              <span class="w-6 h-6 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm">
-                <i class="ph ph-whatsapp-logo text-sm"></i>
-              </span>
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-base px-7 py-4 rounded-xl gold-glow transition transform hover:-translate-y-0.5 min-h-[52px]">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path fill="#25D366"
+                  d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
+                <path fill="none" stroke="#FFFFFF" stroke-width="1.4"
+                  d="M12 2.1a9.9 9.9 0 0 0-8.5 15l.3.48-.9 3.3 3.4-.9.47.28A9.9 9.9 0 1 0 12 2.1Z" />
+                <path fill="#FFFFFF"
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
+              </svg>
               <span>Book via WhatsApp</span>
             </a>
 
             <a href="#how-it-works"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl btn-dark-glass font-display font-semibold text-sm sm:text-base min-h-[52px]">
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl border border-white/15 hover:border-mintBright/50 bg-white/5 text-white font-medium text-base transition min-h-[52px]">
               <span>How It Works</span>
+              <svg class="w-4 h-4 text-mintBright" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
             </a>
           </div>
 
-          <!-- 3 Checkmarks Strip -->
+          <!-- Quick Trust Micro-pills -->
           <div
-            class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-4 gap-y-2 text-xs sm:text-[13px] text-slate-300">
-            <span class="flex items-center gap-1.5"><i class="ph ph-check text-mintBright font-bold"></i> Tatkal &amp; Train Assistance</span>
-            <span class="text-slate-500">•</span>
-            <span class="flex items-center gap-1.5"><i class="ph ph-check text-mintBright font-bold"></i> Domestic &amp; International Flights</span>
-            <span class="text-slate-500">•</span>
-            <span class="flex items-center gap-1.5"><i class="ph ph-check text-mintBright font-bold"></i> All-Inclusive Fares</span>
+            class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+            <span class="flex items-center gap-1.5"><span class="text-mintBright"><i class="ph ph-check"></i></span>
+              Train &amp; Tatkal
+              Assistance</span>
+            <span class="flex items-center gap-1.5"><span class="text-mintBright"><i class="ph ph-check"></i></span>
+              Domestic &amp; International
+              Flights</span>
+            <span class="flex items-center gap-1.5"><span class="text-mintBright"><i class="ph ph-check"></i></span>
+              All-Inclusive Fares</span>
           </div>
         </div>
 
-        <!-- Right Stage: Clean Cutout Man (No Black Background) + Swirling Emerald/Gold Rings + Continuously Orbiting Confirmed Tickets -->
-        <div class="lg:col-span-6 flex flex-col items-center justify-center">
+        <!-- Right Interactive Visual: 3D Orbital Confirmed Tickets Around Subject -->
+        <div class="lg:col-span-5 flex flex-col items-center justify-center">
           <div id="orbitalArena"
-            class="relative w-full max-w-[540px] h-[450px] sm:h-[530px] flex items-center justify-center select-none">
+            class="relative w-full max-w-[460px] h-[420px] sm:h-[490px] flex items-center justify-center select-none">
 
-<div id="heroStage">
-<svg class="swirls" viewBox="0 0 1040 1050" style="z-index:10" aria-hidden="true"><path d="M70 650C60 520 200 420 330 400" stroke="#5ee6a0" stroke-width="22" opacity=".13"/><path d="M70 650C60 520 200 420 330 400" stroke="#5ee6a0" stroke-width="7" opacity=".55"/><path d="M70 650C60 520 200 420 330 400" stroke="#eafff3" stroke-width="1.5"/><path d="M90 470C160 330 330 300 420 330" stroke="#7df0b6" stroke-width="22" opacity=".13"/><path d="M90 470C160 330 330 300 420 330" stroke="#7df0b6" stroke-width="7" opacity=".55"/><path d="M90 470C160 330 330 300 420 330" stroke="#eafff3" stroke-width="1.5"/><path d="M960 640C990 520 820 540 690 570" stroke="#5ee6a0" stroke-width="22" opacity=".13"/><path d="M960 640C990 520 820 540 690 570" stroke="#5ee6a0" stroke-width="7" opacity=".55"/><path d="M960 640C990 520 820 540 690 570" stroke="#eafff3" stroke-width="1.5"/><path d="M640 560C850 500 1040 320 950 240" stroke="#e8c977" stroke-width="22" opacity=".13"/><path d="M640 560C850 500 1040 320 950 240" stroke="#e8c977" stroke-width="7" opacity=".55"/><path d="M640 560C850 500 1040 320 950 240" stroke="#eafff3" stroke-width="1.5"/><path d="M30 740C0 640 130 560 280 560" stroke="#e8c977" stroke-width="22" opacity=".13"/><path d="M30 740C0 640 130 560 280 560" stroke="#e8c977" stroke-width="7" opacity=".55"/><path d="M30 740C0 640 130 560 280 560" stroke="#eafff3" stroke-width="1.5"/></svg>
-<div class="travel-float-icon" style="left:228px;top:135px;animation-delay:0s"><i class="ph ph-train"></i></div>
-<div class="travel-float-icon" style="left:868px;top:100px;animation-delay:1s"><i class="ph ph-airplane-tilt"></i></div>
-<div class="travel-float-icon" style="left:22px;top:560px;animation-delay:1.8s"><i class="ph ph-train"></i></div>
-<div class="travel-float-icon" style="left:955px;top:490px;animation-delay:0.6s"><i class="ph ph-timer"></i></div>
-<div class="travel-float-icon" style="left:820px;top:865px;animation-delay:2.3s"><i class="ph ph-airplane-tilt"></i></div>
-            <!-- Central Transparent Cutout Man Holding Phone (Zero Black Box) -->
-            <div id="centerSubject" >
-              <!-- Warm Golden-Emerald Light Burst Emanating from Phone Screen -->
-              <div class="phone-light-burst absolute absolute top-[50%] left-1/2 w-56 h-56 rounded-full bg-gradient-to-tr from-[#FACC15]/65 via-[#10B981]/50 to-amber-200/45 blur-2xl -z-10"></div>
-              <div class="w-full h-full flex items-end justify-center">
-                <img src="./web-images/creator-studio-nobg.webp" alt="One Message. Ticket Confirmed on WhatsApp."
-                  class="w-full h-full object-contain object-bottom drop-shadow-[0_18px_32px_rgba(0,0,0,0.65)]" />
+            <!-- 3D Glowing Emerald & Gold Orbital Rings -->
+            <div class="energy-ring-1 absolute w-[290px] sm:w-[410px] h-[290px] sm:h-[410px] rounded-full pointer-events-none z-10"></div>
+            <div class="energy-ring-2 absolute w-[340px] sm:w-[470px] h-[340px] sm:h-[470px] rounded-full pointer-events-none z-10"></div>
+
+            <!-- Ambient Sparkles -->
+            <span class="sparkle-dot absolute top-10 left-[18%] w-2 h-2 rounded-full bg-gold"></span>
+            <span class="sparkle-dot absolute bottom-14 right-[16%] w-2 h-2 rounded-full bg-mintBright" style="animation-delay: 1.1s;"></span>
+            <span class="sparkle-dot absolute top-24 right-[22%] w-1.5 h-1.5 rounded-full bg-white" style="animation-delay: 2.1s;"></span>
+
+            <!-- Central Studio Portrait Holding Phone -->
+            <div id="centerSubject" class="relative z-20 flex items-center justify-center pointer-events-none">
+              <div class="phone-aura absolute top-[55%] left-1/2 w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-tr from-mintBright/55 via-gold/45 to-emerald-300/40 blur-2xl z-10"></div>
+              <div class="studio-subject-wrap w-[245px] sm:w-[310px] h-[370px] sm:h-[460px] flex items-end justify-center">
+                <img src="./web-images/creator-studio.webp" alt="One Message. Ticket Confirmed on WhatsApp."
+                  class="w-full h-full object-cover object-top" />
               </div>
             </div>
 
-<svg class="swirls" viewBox="0 0 1040 1050" style="z-index:25" aria-hidden="true"><path d="M70 650C-40 850 260 940 560 880C800 835 990 720 960 640" stroke="#5ee6a0" stroke-width="22" opacity=".13"/><path d="M70 650C-40 850 260 940 560 880C800 835 990 720 960 640" stroke="#5ee6a0" stroke-width="7" opacity=".55"/><path d="M70 650C-40 850 260 940 560 880C800 835 990 720 960 640" stroke="#eafff3" stroke-width="1.5"/><path d="M30 740C60 930 430 930 700 830" stroke="#e8c977" stroke-width="22" opacity=".13"/><path d="M30 740C60 930 430 930 700 830" stroke="#e8c977" stroke-width="7" opacity=".55"/><path d="M30 740C60 930 430 930 700 830" stroke="#eafff3" stroke-width="1.5"/><path d="M250 640C380 650 640 610 900 440" stroke="#7df0b6" stroke-width="22" opacity=".13"/><path d="M250 640C380 650 640 610 900 440" stroke="#7df0b6" stroke-width="7" opacity=".55"/><path d="M250 640C380 650 640 610 900 440" stroke="#eafff3" stroke-width="1.5"/></svg>
-<div class="orbit-bubble" style="left:127px;top:230px;rotate:-5deg">Chennai to Madurai?<br>• 2 Seats</div>
-<div class="orbit-bubble" style="left:706px;top:458px">Tatkal Confirmed! <span style="color:#16A34A">✓✓</span></div>
-<div class="orbit-bubble" style="left:112px;top:755px;rotate:4deg">E-Ticket PDF Sent <i class="ph ph-file-pdf"></i></div>
-<div id="orbitCard0" onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan Sf Exp • Confirmed')" title="Click to view verified ticket" class="ref-orbit-ticket cursor-pointer overflow-hidden">
-<div class="ref-ticket-header tk-h">12606 Pallavan Sf Exp</div><div class="tk-b"><div class="tk-r"><span>TPJ 06:55</span><span>→</span><span>12:15 MS</span></div>
-<div class="tk-s">Tiruchchirapali to Chennai Egmore</div><div class="tk-f"><div>PNR: 100934XXXX<br>D6, 30 Window Side</div><span class="tk-ok">✓ Confirmed</span></div></div></div>
-<div id="orbitCard1" onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian Sf Exp • Confirmed')" title="Click to view verified ticket" class="ref-orbit-ticket cursor-pointer overflow-hidden">
-<div class="ref-ticket-header tk-h">12637 Pandian Sf Exp</div><div class="tk-b"><div class="tk-r"><span>MS 21:40</span><span>→</span><span>05:25 MDU</span></div>
-<div class="tk-s">Chennai Egmore to Madurai Jn</div><div class="tk-f"><div>PNR: 414886XXXX<br>Lower Berth</div><span class="tk-ok">✓ Confirmed</span></div></div></div>
-<div id="orbitCard2" onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai Sf Exp • Confirmed')" title="Click to view verified ticket" class="ref-orbit-ticket cursor-pointer overflow-hidden">
-<div class="ref-ticket-header tk-h">12676 Kovai Sf Exp</div><div class="tk-b"><div class="tk-r"><span>MAP 18:30</span><span>→</span><span>22:45 MAS</span></div>
-<div class="tk-s">Morappur to Mgr Chennai Ctl</div><div class="tk-f"><div>PNR: 700850XXXX<br>Passenger 1: Window<br>Passenger 2: Aisle</div><span class="tk-ok">✓ Confirmed</span></div></div></div>
-</div>
+            <!-- Floating WhatsApp Chat Bubble 01 (Top-Left) -->
+            <div class="orbit-bubble absolute top-4 sm:top-6 left-1 sm:left-2 z-30 bg-white text-forest px-3 py-2 rounded-2xl rounded-bl-sm shadow-2xl border border-slate-200 max-w-[165px]">
+              <p class="text-[11px] font-display font-bold leading-tight">Chennai to Madurai?</p>
+              <p class="text-[10px] text-slate-600 font-medium mt-0.5">• 2 Confirmed Seats</p>
+            </div>
+
+            <!-- Floating WhatsApp Chat Bubble 02 (Middle-Right) -->
+            <div class="orbit-bubble absolute top-[38%] right-0 sm:-right-2 z-30 bg-[#0D2E20] text-white px-3 py-2 rounded-2xl rounded-br-sm shadow-2xl border border-mintBright/50 flex items-center gap-1.5">
+              <span class="text-[11px] font-display font-bold text-mintBright">Tatkal Confirmed!</span>
+              <span class="text-[11px] text-sky-400 font-bold">✓✓</span>
+            </div>
+
+            <!-- Floating WhatsApp Chat Bubble 03 (Bottom-Left) -->
+            <div class="orbit-bubble absolute bottom-6 sm:bottom-8 left-1 sm:left-3 z-30 bg-[#0B1F16]/95 text-white px-3 py-1.5 rounded-2xl shadow-2xl border border-gold/40 flex items-center gap-1.5">
+              <i class="ph ph-file-pdf text-gold text-sm"></i>
+              <span class="text-[10px] sm:text-[11px] font-display font-bold">E-Ticket PDF Sent</span>
+            </div>
+
+            <!-- Orbiting Confirmed Ticket Card 01: 12606 Pallavan SF Exp -->
+            <div id="orbitCard0" onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan SF Exp • Confirmed')"
+              title="Click to inspect verified ticket"
+              class="orbit-ticket-card cursor-pointer absolute w-[195px] sm:w-[235px] rounded-2xl p-3 text-left">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-[11px] sm:text-xs text-white truncate">12606 Pallavan SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[9px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-display font-bold text-white">
+                <span>TPJ 06:55</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>12:15 MS</span>
+              </div>
+              <p class="text-[9px] text-slate-300 mt-0.5 truncate">Tiruchchirapali → Chennai Egmore</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[9px]">
+                <span class="font-mono text-slate-300">PNR: 100934XXXX</span>
+                <span class="text-gold font-bold">D6, 30 Window</span>
+              </div>
+            </div>
+
+            <!-- Orbiting Confirmed Ticket Card 02: 12637 Pandian SF Exp -->
+            <div id="orbitCard1" onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian SF Exp • Confirmed')"
+              title="Click to inspect verified ticket"
+              class="orbit-ticket-card cursor-pointer absolute w-[195px] sm:w-[235px] rounded-2xl p-3 text-left">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-[11px] sm:text-xs text-white truncate">12637 Pandian SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[9px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-display font-bold text-white">
+                <span>MS 21:40</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>05:25 MDU</span>
+              </div>
+              <p class="text-[9px] text-slate-300 mt-0.5 truncate">Chennai Egmore → Madurai Jn</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[9px]">
+                <span class="font-mono text-slate-300">PNR: 414886XXXX</span>
+                <span class="text-gold font-bold">Sleeper • Lower</span>
+              </div>
+            </div>
+
+            <!-- Orbiting Confirmed Ticket Card 03: 12676 Kovai SF Exp -->
+            <div id="orbitCard2" onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai SF Exp • Confirmed')"
+              title="Click to inspect verified ticket"
+              class="orbit-ticket-card cursor-pointer absolute w-[195px] sm:w-[235px] rounded-2xl p-3 text-left">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-[11px] sm:text-xs text-white truncate">12676 Kovai SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[9px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-[11px] font-display font-bold text-white">
+                <span>MAP 18:30</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>22:45 MAS</span>
+              </div>
+              <p class="text-[9px] text-slate-300 mt-0.5 truncate">Morappur → Mgr Chennai Ctl</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[9px]">
+                <span class="font-mono text-slate-300">PNR: 700850XXXX</span>
+                <span class="text-gold font-bold">CC • Window + Aisle</span>
+              </div>
+            </div>
+
           </div>
+          <p class="text-[11px] text-slate-400 text-center mt-1">
+            Tap any orbiting ticket card to view verified confirmation
+          </p>
         </div>
       </div>
     </section>
@@ -752,7 +792,7 @@
               </p>
               <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20my%20journey."
                 target="_blank" rel="noopener noreferrer"
-                class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 btn-champagne-gold font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
+                class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path fill="#25D366"
                     d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
@@ -893,7 +933,7 @@
             </div>
 
             <button type="button" onclick="sendWidgetWhatsApp()"
-              class="w-full lg:w-auto btn-champagne-gold font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center">
+              class="w-full lg:w-auto bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center">
               <div class="flex items-center justify-center gap-2">
                 <span>Check Availability</span>
                 <span class="inline-flex items-center justify-center">
@@ -1165,7 +1205,7 @@
     class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-2.5 bg-forest/95 backdrop-blur-md border-t border-white/10">
     <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
       target="_blank" rel="noopener noreferrer"
-      class="w-full flex items-center justify-center gap-2.5 btn-champagne-gold font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
+      class="w-full flex items-center justify-center gap-2.5 bg-gold text-forest font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
       <span class="bg-forest rounded-lg px-1.5 py-0.5 flex items-center justify-center">
         <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
       </span>
@@ -2169,15 +2209,55 @@
     // 3D ORBITAL CONFIRMED TICKETS ANIMATION AROUND HERO SUBJECT
     // =========================================================
     (function initHeroOrbitalTickets() {
-      const arena = document.getElementById('orbitalArena');
-      const fit = () => document.getElementById('heroStage').style.setProperty('--s', arena.clientWidth / 1040);
-      new ResizeObserver(fit).observe(arena);
-      fit();
+      const cards = [
+        document.getElementById('orbitCard0'),
+        document.getElementById('orbitCard1'),
+        document.getElementById('orbitCard2')
+      ].filter(Boolean);
+
+      if (!cards.length) return;
+
+      let orbitAngle = 0.35;
+      let isHovered = false;
+
+      cards.forEach((card) => {
+        card.addEventListener('mouseenter', () => { isHovered = true; });
+        card.addEventListener('mouseleave', () => { isHovered = false; });
+      });
+
+      function tickOrbit() {
+        if (!isHovered) {
+          orbitAngle += 0.0062;
+        }
+
+        const isMobile = window.innerWidth < 640;
+        const rx = isMobile ? 105 : 165;
+        const ry = isMobile ? 85 : 115;
+
+        cards.forEach((card, index) => {
+          const theta = orbitAngle + (index * (Math.PI * 2)) / 3;
+          const x = Math.cos(theta) * rx;
+          const y = Math.sin(theta) * ry;
+          const depth = Math.sin(theta);
+
+          const scale = 0.85 + (depth + 1) * 0.085;
+          const tilt = Math.cos(theta) * -4.5;
+          const zIdx = depth > 0.12 ? 32 : 14;
+          const opacity = 0.8 + (depth + 1) * 0.1;
+
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+          card.style.zIndex = zIdx;
+          card.style.opacity = opacity.toFixed(2);
+        });
+
+        requestAnimationFrame(tickOrbit);
+      }
 
       gsap.fromTo('.orbit-bubble',
         { scale: 0.65, opacity: 0, y: 12 },
-        { scale: 1, opacity: 1, y: 0, duration: 0.65, stagger: 0.2, delay: 0.35, ease: 'back.out(1.6)' }
+        { scale: 1, opacity: 1, y: 0, duration: 0.65, stagger: 0.2, delay: 0.4, ease: 'back.out(1.6)' }
       );
+      requestAnimationFrame(tickOrbit);
     })();
 
     function openTicketProofModal(src, title) {
