@@ -54,69 +54,6 @@
       }
     }
 
-    // =========================================================
-    // 3D ORBITAL CONFIRMED TICKETS ANIMATION AROUND HERO SUBJECT
-    // =========================================================
-    (function initHeroOrbitalTickets() {
-      const cards = [
-        document.getElementById('orbitCard0'),
-        document.getElementById('orbitCard1'),
-        document.getElementById('orbitCard2')
-      ].filter(Boolean);
-
-      if (!cards.length) return;
-
-      let orbitAngle = 0.35;
-      let isHovered = false;
-
-      cards.forEach((card) => {
-        card.addEventListener('mouseenter', () => { isHovered = true; });
-        card.addEventListener('mouseleave', () => { isHovered = false; });
-      });
-
-      function tickOrbit() {
-        if (!isHovered) {
-          orbitAngle += 0.0062;
-        }
-
-        const isMobile = window.innerWidth < 640;
-        const rx = isMobile ? 105 : 165;
-        const ry = isMobile ? 85 : 115;
-
-        cards.forEach((card, index) => {
-          const theta = orbitAngle + (index * (Math.PI * 2)) / 3;
-          const x = Math.cos(theta) * rx;
-          const y = Math.sin(theta) * ry;
-          const depth = Math.sin(theta);
-
-          const scale = 0.85 + (depth + 1) * 0.085;
-          const tilt = Math.cos(theta) * -4.5;
-          const zIdx = depth > 0.12 ? 32 : 14;
-          const opacity = 0.8 + (depth + 1) * 0.1;
-
-          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
-          card.style.zIndex = zIdx;
-          card.style.opacity = opacity.toFixed(2);
-        });
-
-        requestAnimationFrame(tickOrbit);
-      }
-
-      gsap.fromTo('.orbit-bubble',
-        { scale: 0.65, opacity: 0, y: 12 },
-        { scale: 1, opacity: 1, y: 0, duration: 0.65, stagger: 0.2, delay: 0.4, ease: 'back.out(1.6)' }
-      );
-      requestAnimationFrame(tickOrbit);
-    })();
-
-    function openTicketProofModal(src, title) {
-      document.getElementById('ticketProofImg').src = src;
-      document.getElementById('ticketProofTitle').textContent = title;
-      document.getElementById('ticketProofModal').classList.remove('hidden');
-    }
-    function closeTicketProofModal() {
-      document.getElementById('ticketProofModal').classList.add('hidden');
-    }
   </script>
 
   <!-- GSAP & ScrollTrigger -->
@@ -2267,6 +2204,70 @@
         pass.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
       });
     });
+
+    // =========================================================
+    // 3D ORBITAL CONFIRMED TICKETS ANIMATION AROUND HERO SUBJECT
+    // =========================================================
+    (function initHeroOrbitalTickets() {
+      const cards = [
+        document.getElementById('orbitCard0'),
+        document.getElementById('orbitCard1'),
+        document.getElementById('orbitCard2')
+      ].filter(Boolean);
+
+      if (!cards.length) return;
+
+      let orbitAngle = 0.35;
+      let isHovered = false;
+
+      cards.forEach((card) => {
+        card.addEventListener('mouseenter', () => { isHovered = true; });
+        card.addEventListener('mouseleave', () => { isHovered = false; });
+      });
+
+      function tickOrbit() {
+        if (!isHovered) {
+          orbitAngle += 0.0062;
+        }
+
+        const isMobile = window.innerWidth < 640;
+        const rx = isMobile ? 105 : 165;
+        const ry = isMobile ? 85 : 115;
+
+        cards.forEach((card, index) => {
+          const theta = orbitAngle + (index * (Math.PI * 2)) / 3;
+          const x = Math.cos(theta) * rx;
+          const y = Math.sin(theta) * ry;
+          const depth = Math.sin(theta);
+
+          const scale = 0.85 + (depth + 1) * 0.085;
+          const tilt = Math.cos(theta) * -4.5;
+          const zIdx = depth > 0.12 ? 32 : 14;
+          const opacity = 0.8 + (depth + 1) * 0.1;
+
+          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+          card.style.zIndex = zIdx;
+          card.style.opacity = opacity.toFixed(2);
+        });
+
+        requestAnimationFrame(tickOrbit);
+      }
+
+      gsap.fromTo('.orbit-bubble',
+        { scale: 0.65, opacity: 0, y: 12 },
+        { scale: 1, opacity: 1, y: 0, duration: 0.65, stagger: 0.2, delay: 0.4, ease: 'back.out(1.6)' }
+      );
+      requestAnimationFrame(tickOrbit);
+    })();
+
+    function openTicketProofModal(src, title) {
+      document.getElementById('ticketProofImg').src = src;
+      document.getElementById('ticketProofTitle').textContent = title;
+      document.getElementById('ticketProofModal').classList.remove('hidden');
+    }
+    function closeTicketProofModal() {
+      document.getElementById('ticketProofModal').classList.add('hidden');
+    }
   </script>
 </body>
 
