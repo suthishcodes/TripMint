@@ -178,16 +178,15 @@
     /* EXACT REFERENCE BUTTONS & 3D ORBITAL HERO SHOWCASE         */
     /* ========================================================= */
     .btn-champagne-gold {
-      background: linear-gradient(135deg, #F9DC8C 0%, #FCE194 52%, #FCE295 100%);
-      color: #06140E;
-      border: 1px solid rgba(255, 246, 214, 0.85);
-      box-shadow: 0 8px 28px rgba(249, 220, 140, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+      background: linear-gradient(100deg, #CFAE62 0%, #E9CB80 30%, #FBE7A4 52%, #E2C276 76%, #C9A65A 100%);
+      color: #3A2B10;
+      border: 2px solid #F6E3A6;
+      box-shadow: 0 0 26px rgba(240, 206, 120, 0.45), inset 0 1px 0 rgba(255, 250, 225, 0.8);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .btn-champagne-gold:hover {
-      filter: brightness(1.04);
-      transform: translateY(-2px) scale(1.02);
-      box-shadow: 0 12px 34px rgba(252, 226, 149, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 0 40px rgba(250, 220, 140, 0.7), inset 0 1px 0 #fff;
     }
 
     .btn-dark-glass {
@@ -292,6 +291,30 @@
       background: #16A34A;
       border-radius: 999px;
     }
+
+    /* Reference hero stage: 1040x1050 artboard scaled to fit */
+    #orbitalArena{position:relative;width:100%;max-width:580px;aspect-ratio:1040/1050;container-type:inline-size}
+    #heroStage{position:absolute;left:0;top:0;width:1040px;height:1050px;transform-origin:0 0;transform:scale(var(--s,.35))}
+    #heroStage>*{position:absolute}
+    #heroStage .swirls{left:0;top:0;width:1040px;height:1050px;overflow:visible;pointer-events:none;fill:none;stroke-linecap:round}
+    .swirls path{stroke-dasharray:420 180;animation:flow 6s linear infinite}
+    @keyframes flow{to{stroke-dashoffset:-1200}}
+    #centerSubject{left:180px;top:20px;width:640px;height:1030px;z-index:20;pointer-events:none}
+    #heroStage .ref-orbit-ticket{z-index:30;border-radius:18px;text-align:left;animation:bob 5s ease-in-out infinite}
+    #orbitCard0{left:42px;top:345px;width:325px;rotate:9deg}
+    #orbitCard1{left:668px;top:180px;width:295px;rotate:7deg;animation-delay:-1.6s!important}
+    #orbitCard2{left:650px;top:635px;width:340px;rotate:-13deg;animation-delay:-3.2s!important}
+    .tk-h{padding:10px 18px;font:700 23px 'Plus Jakarta Sans',sans-serif}
+    .tk-b{padding:10px 18px 14px}
+    .tk-r{display:flex;justify-content:space-between;font:800 25px 'Plus Jakarta Sans',sans-serif}
+    .tk-s{font-size:16px;color:#334155;border-bottom:1px solid #94a3b866;padding-bottom:8px;margin-bottom:8px}
+    .tk-f{display:flex;justify-content:space-between;align-items:flex-end;font-size:15px;font-weight:600;line-height:1.35}
+    .tk-ok{background:#2f9e55;color:#fff;border-radius:7px;padding:3px 10px;white-space:nowrap}
+    #heroStage .orbit-bubble{z-index:32;background:#f4faf7;color:#0B1913;border-radius:18px;padding:14px 18px;font:700 22px/1.3 'Plus Jakarta Sans',sans-serif;box-shadow:0 14px 34px #0008;white-space:nowrap}
+    .orbit-bubble::after{content:'';position:absolute;bottom:-12px;right:22px;border:14px solid transparent;border-top-color:#f4faf7;border-bottom:0}
+    #heroStage .travel-float-icon{z-index:12;font-size:60px;color:#8fc7ab99}
+    @keyframes bob{50%{translate:0 -10px}}
+    @media (prefers-reduced-motion:reduce){#heroStage *{animation:none!important}}
   </style>
 </head>
 
@@ -343,8 +366,8 @@
         target="_blank" rel="noopener noreferrer"
         class="inline-flex items-center gap-2 btn-champagne-gold font-display font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl min-h-[44px]">
         <span>Book Now</span>
-        <i class="ph ph-whatsapp-logo text-base sm:text-lg text-[#06140E]"></i>
-        <span class="hidden sm:inline font-extrabold tracking-tight">+91 9087996351</span>
+        <i class="ph ph-whatsapp-logo text-base"></i>
+        <span class="hidden sm:inline">+91 9087996351</span>
       </a>
     </div>
   </header>
@@ -432,133 +455,37 @@
           <div id="orbitalArena"
             class="relative w-full max-w-[540px] h-[450px] sm:h-[530px] flex items-center justify-center select-none">
 
-            <!-- 3D Swirling Emerald & Gold Energy Trails Around Subject -->
-            <div class="swirl-ring-emerald absolute w-[310px] sm:w-[460px] h-[310px] sm:h-[460px] rounded-full pointer-events-none z-10"></div>
-            <div class="swirl-ring-gold absolute w-[360px] sm:w-[520px] h-[360px] sm:h-[520px] rounded-full pointer-events-none z-10"></div>
-
-            <!-- Floating Outline Travel Icons (Train, Airplane, Clock) Matching Reference -->
-            <div class="travel-float-icon absolute top-8 left-[14%] sm:left-[18%] z-10 text-emerald-300/60 text-2xl sm:text-3xl pointer-events-none">
-              <i class="ph ph-train"></i>
-            </div>
-            <div class="travel-float-icon absolute top-6 right-[14%] sm:right-[16%] z-10 text-emerald-300/60 text-2xl sm:text-3xl pointer-events-none" style="animation-delay: 1s;">
-              <i class="ph ph-airplane-tilt"></i>
-            </div>
-            <div class="travel-float-icon absolute top-[54%] left-[4%] sm:left-[8%] z-10 text-emerald-300/55 text-2xl pointer-events-none" style="animation-delay: 1.8s;">
-              <i class="ph ph-train-simple"></i>
-            </div>
-            <div class="travel-float-icon absolute top-[50%] right-[3%] sm:right-[6%] z-10 text-emerald-300/55 text-2xl pointer-events-none" style="animation-delay: 0.6s;">
-              <i class="ph ph-clock"></i>
-            </div>
-            <div class="travel-float-icon absolute bottom-6 right-[16%] z-10 text-emerald-300/60 text-2xl pointer-events-none" style="animation-delay: 2.3s;">
-              <i class="ph ph-airplane-in-flight"></i>
-            </div>
-
+<div id="heroStage">
+<svg class="swirls" viewBox="0 0 1040 1050" style="z-index:10" aria-hidden="true"><path d="M70 650C60 520 200 420 330 400" stroke="#5ee6a0" stroke-width="22" opacity=".13"/><path d="M70 650C60 520 200 420 330 400" stroke="#5ee6a0" stroke-width="7" opacity=".55"/><path d="M70 650C60 520 200 420 330 400" stroke="#eafff3" stroke-width="1.5"/><path d="M90 470C160 330 330 300 420 330" stroke="#7df0b6" stroke-width="22" opacity=".13"/><path d="M90 470C160 330 330 300 420 330" stroke="#7df0b6" stroke-width="7" opacity=".55"/><path d="M90 470C160 330 330 300 420 330" stroke="#eafff3" stroke-width="1.5"/><path d="M960 640C990 520 820 540 690 570" stroke="#5ee6a0" stroke-width="22" opacity=".13"/><path d="M960 640C990 520 820 540 690 570" stroke="#5ee6a0" stroke-width="7" opacity=".55"/><path d="M960 640C990 520 820 540 690 570" stroke="#eafff3" stroke-width="1.5"/><path d="M640 560C850 500 1040 320 950 240" stroke="#e8c977" stroke-width="22" opacity=".13"/><path d="M640 560C850 500 1040 320 950 240" stroke="#e8c977" stroke-width="7" opacity=".55"/><path d="M640 560C850 500 1040 320 950 240" stroke="#eafff3" stroke-width="1.5"/><path d="M30 740C0 640 130 560 280 560" stroke="#e8c977" stroke-width="22" opacity=".13"/><path d="M30 740C0 640 130 560 280 560" stroke="#e8c977" stroke-width="7" opacity=".55"/><path d="M30 740C0 640 130 560 280 560" stroke="#eafff3" stroke-width="1.5"/></svg>
+<div class="travel-float-icon" style="left:228px;top:135px;animation-delay:0s"><i class="ph ph-train"></i></div>
+<div class="travel-float-icon" style="left:868px;top:100px;animation-delay:1s"><i class="ph ph-airplane-tilt"></i></div>
+<div class="travel-float-icon" style="left:22px;top:560px;animation-delay:1.8s"><i class="ph ph-train"></i></div>
+<div class="travel-float-icon" style="left:955px;top:490px;animation-delay:0.6s"><i class="ph ph-timer"></i></div>
+<div class="travel-float-icon" style="left:820px;top:865px;animation-delay:2.3s"><i class="ph ph-airplane-tilt"></i></div>
             <!-- Central Transparent Cutout Man Holding Phone (Zero Black Box) -->
-            <div id="centerSubject" class="relative z-20 flex items-center justify-center pointer-events-none">
+            <div id="centerSubject" >
               <!-- Warm Golden-Emerald Light Burst Emanating from Phone Screen -->
-              <div class="phone-light-burst absolute top-[55%] left-1/2 w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-gradient-to-tr from-[#FACC15]/65 via-[#10B981]/50 to-amber-200/45 blur-2xl z-30"></div>
-              <div class="w-[265px] sm:w-[335px] h-[400px] sm:h-[500px] flex items-end justify-center">
+              <div class="phone-light-burst absolute absolute top-[50%] left-1/2 w-56 h-56 rounded-full bg-gradient-to-tr from-[#FACC15]/65 via-[#10B981]/50 to-amber-200/45 blur-2xl -z-10"></div>
+              <div class="w-full h-full flex items-end justify-center">
                 <img src="./web-images/creator-studio-nobg.webp" alt="One Message. Ticket Confirmed on WhatsApp."
                   class="w-full h-full object-contain object-bottom drop-shadow-[0_18px_32px_rgba(0,0,0,0.65)]" />
               </div>
             </div>
 
-            <!-- Frosted White WhatsApp Chat Bubble 01 (Top-Left) -->
-            <div class="orbit-bubble absolute top-10 sm:top-14 left-1 sm:left-4 z-30 bg-white/95 backdrop-blur-md text-[#0B1913] px-3.5 py-2.5 rounded-2xl rounded-bl-sm shadow-2xl border border-white max-w-[175px]">
-              <p class="text-[11px] sm:text-xs font-display font-bold leading-tight">Chennai to Madurai?</p>
-              <p class="text-[10px] sm:text-[11px] text-slate-600 font-semibold mt-0.5">• 2 Seats</p>
-            </div>
-
-            <!-- Frosted White WhatsApp Chat Bubble 02 (Middle-Right) -->
-            <div class="orbit-bubble absolute top-[43%] right-0 sm:right-2 z-30 bg-[#E6F8EE]/95 backdrop-blur-md text-[#0B1913] px-3.5 py-2 rounded-2xl rounded-br-sm shadow-2xl border border-mintBright/50 flex items-center gap-1.5">
-              <span class="text-[11px] sm:text-xs font-display font-bold text-[#0F5132]">Tatkal Confirmed!</span>
-              <span class="text-xs text-[#16A34A] font-extrabold">✓✓</span>
-            </div>
-
-            <!-- Frosted White WhatsApp Chat Bubble 03 (Bottom-Left) -->
-            <div class="orbit-bubble absolute bottom-10 sm:bottom-12 left-2 sm:left-6 z-30 bg-white/95 backdrop-blur-md text-[#0B1913] px-3.5 py-2 rounded-2xl shadow-2xl border border-white flex items-center gap-2">
-              <span class="text-[11px] sm:text-xs font-display font-bold">E-Ticket PDF Sent</span>
-              <i class="ph ph-file-pdf text-mint text-base"></i>
-            </div>
-
-            <!-- Orbiting Confirmed Ticket Card 01: 12606 Pallavan Sf Exp -->
-            <div id="orbitCard0" onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan SF Exp • Confirmed')"
-              title="Click to view verified ticket"
-              class="ref-orbit-ticket cursor-pointer absolute w-[205px] sm:w-[248px] rounded-2xl overflow-hidden text-left">
-              <div class="ref-ticket-header px-3 py-1.5 flex items-center justify-between">
-                <span class="font-display font-bold text-[11px] sm:text-xs tracking-tight truncate">12606 Pallavan Sf Exp</span>
-              </div>
-              <div class="p-3">
-                <div class="flex items-center justify-between text-xs sm:text-[13px] font-display font-extrabold text-[#0B1913]">
-                  <span>TPJ 06:55</span>
-                  <span class="text-slate-500 text-xs">→</span>
-                  <span>12:15 MS</span>
-                </div>
-                <p class="text-[9px] sm:text-[10px] text-slate-700 font-medium mt-0.5 truncate">Tiruchchirapali to Chennai Egmore</p>
-                <div class="mt-2 pt-1.5 border-t border-slate-400/35 flex items-end justify-between gap-1">
-                  <div class="text-[9px] leading-tight">
-                    <span class="font-mono font-bold text-[#0B1913] block">PNR: 100934XXXX</span>
-                    <span class="text-slate-700 font-semibold">D6, 30 Window Side</span>
-                  </div>
-                  <span class="inline-flex items-center gap-0.5 text-[9px] font-display font-bold bg-[#16A34A] text-white px-2 py-0.5 rounded-md shadow-sm shrink-0">
-                    ✓ Confirmed
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Orbiting Confirmed Ticket Card 02: 12637 Pandian Sf Exp -->
-            <div id="orbitCard1" onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian SF Exp • Confirmed')"
-              title="Click to view verified ticket"
-              class="ref-orbit-ticket cursor-pointer absolute w-[205px] sm:w-[248px] rounded-2xl overflow-hidden text-left">
-              <div class="ref-ticket-header px-3 py-1.5 flex items-center justify-between">
-                <span class="font-display font-bold text-[11px] sm:text-xs tracking-tight truncate">12637 Pandian Sf Exp</span>
-              </div>
-              <div class="p-3">
-                <div class="flex items-center justify-between text-xs sm:text-[13px] font-display font-extrabold text-[#0B1913]">
-                  <span>MS 21:40</span>
-                  <span class="text-slate-500 text-xs">→</span>
-                  <span>05:25 MDU</span>
-                </div>
-                <p class="text-[9px] sm:text-[10px] text-slate-700 font-medium mt-0.5 truncate">Chennai Egmore to Madurai Jn</p>
-                <div class="mt-2 pt-1.5 border-t border-slate-400/35 flex items-end justify-between gap-1">
-                  <div class="text-[9px] leading-tight">
-                    <span class="font-mono font-bold text-[#0B1913] block">PNR: 414886XXXX</span>
-                    <span class="text-slate-700 font-semibold">Lower Berth</span>
-                  </div>
-                  <span class="inline-flex items-center gap-0.5 text-[9px] font-display font-bold bg-[#16A34A] text-white px-2 py-0.5 rounded-md shadow-sm shrink-0">
-                    ✓ Confirmed
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Orbiting Confirmed Ticket Card 03: 12676 Kovai Sf Exp -->
-            <div id="orbitCard2" onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai SF Exp • Confirmed')"
-              title="Click to view verified ticket"
-              class="ref-orbit-ticket cursor-pointer absolute w-[205px] sm:w-[248px] rounded-2xl overflow-hidden text-left">
-              <div class="ref-ticket-header px-3 py-1.5 flex items-center justify-between">
-                <span class="font-display font-bold text-[11px] sm:text-xs tracking-tight truncate">12676 Kovai Sf Exp</span>
-              </div>
-              <div class="p-3">
-                <div class="flex items-center justify-between text-xs sm:text-[13px] font-display font-extrabold text-[#0B1913]">
-                  <span>MAP 18:30</span>
-                  <span class="text-slate-500 text-xs">→</span>
-                  <span>22:45 MAS</span>
-                </div>
-                <p class="text-[9px] sm:text-[10px] text-slate-700 font-medium mt-0.5 truncate">Morappur to Mgr Chennai Ctl</p>
-                <div class="mt-2 pt-1.5 border-t border-slate-400/35 flex items-end justify-between gap-1">
-                  <div class="text-[9px] leading-tight">
-                    <span class="font-mono font-bold text-[#0B1913] block">PNR: 700850XXXX</span>
-                    <span class="text-slate-700 font-semibold">P1: Window • P2: Aisle</span>
-                  </div>
-                  <span class="inline-flex items-center gap-0.5 text-[9px] font-display font-bold bg-[#16A34A] text-white px-2 py-0.5 rounded-md shadow-sm shrink-0">
-                    ✓ Confirmed
-                  </span>
-                </div>
-              </div>
-            </div>
-
+<svg class="swirls" viewBox="0 0 1040 1050" style="z-index:25" aria-hidden="true"><path d="M70 650C-40 850 260 940 560 880C800 835 990 720 960 640" stroke="#5ee6a0" stroke-width="22" opacity=".13"/><path d="M70 650C-40 850 260 940 560 880C800 835 990 720 960 640" stroke="#5ee6a0" stroke-width="7" opacity=".55"/><path d="M70 650C-40 850 260 940 560 880C800 835 990 720 960 640" stroke="#eafff3" stroke-width="1.5"/><path d="M30 740C60 930 430 930 700 830" stroke="#e8c977" stroke-width="22" opacity=".13"/><path d="M30 740C60 930 430 930 700 830" stroke="#e8c977" stroke-width="7" opacity=".55"/><path d="M30 740C60 930 430 930 700 830" stroke="#eafff3" stroke-width="1.5"/><path d="M250 640C380 650 640 610 900 440" stroke="#7df0b6" stroke-width="22" opacity=".13"/><path d="M250 640C380 650 640 610 900 440" stroke="#7df0b6" stroke-width="7" opacity=".55"/><path d="M250 640C380 650 640 610 900 440" stroke="#eafff3" stroke-width="1.5"/></svg>
+<div class="orbit-bubble" style="left:127px;top:230px;rotate:-5deg">Chennai to Madurai?<br>• 2 Seats</div>
+<div class="orbit-bubble" style="left:706px;top:458px">Tatkal Confirmed! <span style="color:#16A34A">✓✓</span></div>
+<div class="orbit-bubble" style="left:112px;top:755px;rotate:4deg">E-Ticket PDF Sent <i class="ph ph-file-pdf"></i></div>
+<div id="orbitCard0" onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan Sf Exp • Confirmed')" title="Click to view verified ticket" class="ref-orbit-ticket cursor-pointer overflow-hidden">
+<div class="ref-ticket-header tk-h">12606 Pallavan Sf Exp</div><div class="tk-b"><div class="tk-r"><span>TPJ 06:55</span><span>→</span><span>12:15 MS</span></div>
+<div class="tk-s">Tiruchchirapali to Chennai Egmore</div><div class="tk-f"><div>PNR: 100934XXXX<br>D6, 30 Window Side</div><span class="tk-ok">✓ Confirmed</span></div></div></div>
+<div id="orbitCard1" onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian Sf Exp • Confirmed')" title="Click to view verified ticket" class="ref-orbit-ticket cursor-pointer overflow-hidden">
+<div class="ref-ticket-header tk-h">12637 Pandian Sf Exp</div><div class="tk-b"><div class="tk-r"><span>MS 21:40</span><span>→</span><span>05:25 MDU</span></div>
+<div class="tk-s">Chennai Egmore to Madurai Jn</div><div class="tk-f"><div>PNR: 414886XXXX<br>Lower Berth</div><span class="tk-ok">✓ Confirmed</span></div></div></div>
+<div id="orbitCard2" onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai Sf Exp • Confirmed')" title="Click to view verified ticket" class="ref-orbit-ticket cursor-pointer overflow-hidden">
+<div class="ref-ticket-header tk-h">12676 Kovai Sf Exp</div><div class="tk-b"><div class="tk-r"><span>MAP 18:30</span><span>→</span><span>22:45 MAS</span></div>
+<div class="tk-s">Morappur to Mgr Chennai Ctl</div><div class="tk-f"><div>PNR: 700850XXXX<br>Passenger 1: Window<br>Passenger 2: Aisle</div><span class="tk-ok">✓ Confirmed</span></div></div></div>
+</div>
           </div>
         </div>
       </div>
@@ -2242,55 +2169,15 @@
     // 3D ORBITAL CONFIRMED TICKETS ANIMATION AROUND HERO SUBJECT
     // =========================================================
     (function initHeroOrbitalTickets() {
-      const cards = [
-        document.getElementById('orbitCard0'),
-        document.getElementById('orbitCard1'),
-        document.getElementById('orbitCard2')
-      ].filter(Boolean);
-
-      if (!cards.length) return;
-
-      let orbitAngle = 0.45;
-      let isHovered = false;
-
-      cards.forEach((card) => {
-        card.addEventListener('mouseenter', () => { isHovered = true; });
-        card.addEventListener('mouseleave', () => { isHovered = false; });
-      });
-
-      function tickOrbit() {
-        if (!isHovered) {
-          orbitAngle += 0.0065;
-        }
-
-        const isMobile = window.innerWidth < 640;
-        const rx = isMobile ? 110 : 185;
-        const ry = isMobile ? 92 : 128;
-
-        cards.forEach((card, index) => {
-          const theta = orbitAngle + (index * (Math.PI * 2)) / 3;
-          const x = Math.cos(theta) * rx;
-          const y = Math.sin(theta) * ry;
-          const depth = Math.sin(theta);
-
-          const scale = 0.86 + (depth + 1) * 0.085;
-          const tilt = Math.cos(theta) * -5.5;
-          const zIdx = depth > 0.10 ? 34 : 15;
-          const opacity = 0.84 + (depth + 1) * 0.08;
-
-          card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
-          card.style.zIndex = zIdx;
-          card.style.opacity = opacity.toFixed(2);
-        });
-
-        requestAnimationFrame(tickOrbit);
-      }
+      const arena = document.getElementById('orbitalArena');
+      const fit = () => document.getElementById('heroStage').style.setProperty('--s', arena.clientWidth / 1040);
+      new ResizeObserver(fit).observe(arena);
+      fit();
 
       gsap.fromTo('.orbit-bubble',
         { scale: 0.65, opacity: 0, y: 12 },
         { scale: 1, opacity: 1, y: 0, duration: 0.65, stagger: 0.2, delay: 0.35, ease: 'back.out(1.6)' }
       );
-      requestAnimationFrame(tickOrbit);
     })();
 
     function openTicketProofModal(src, title) {
