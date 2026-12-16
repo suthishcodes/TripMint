@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://tripmint.in" />
   <meta property="og:image" content="./tripmint/tripmint-logo.png" />
   <link rel="icon" type="image/png" href="./tripmint/tripmint-logo.png" />
-  <link rel="preload" as="image" href="./web-images/creator-studio.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./web-images/creator-studio-nobg.webp" type="image/webp" />
 
   <!-- Google Analytics (GA4) Placeholder -->
   <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script> -->
@@ -180,8 +180,6 @@
     /* ========================================================= */
     .studio-subject-wrap {
       position: relative;
-      mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 60%, transparent 98%);
-      -webkit-mask-image: radial-gradient(ellipse 74% 88% at 50% 48%, #000 60%, transparent 98%);
     }
 
     @keyframes orbitRingSpin {
@@ -234,6 +232,21 @@
     }
     .sparkle-dot {
       animation: particleFloat 3.6s ease-in-out infinite;
+    }
+
+    
+    /* Exact Reference Warm Champagne-Gold Button Style (#F9DC8C -> #FCE295) */
+    .btn-ref-gold {
+      background: linear-gradient(135deg, #F9DC8C 0%, #FCE194 52%, #FCE295 100%);
+      color: #06140E;
+      border: 1px solid rgba(255, 244, 204, 0.75);
+      box-shadow: 0 8px 26px rgba(249, 220, 140, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.28s ease;
+    }
+    .btn-ref-gold:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 12px 32px rgba(252, 226, 149, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
     /* Custom scrollbar */
@@ -298,7 +311,7 @@
       <!-- Header CTA with Official Logo Emblem -->
       <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
         target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
+        class="inline-flex items-center gap-2.5 btn-ref-gold font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
         <span class="rounded-full p-1 flex items-center justify-center">
           <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path fill="#25D366"
@@ -380,7 +393,7 @@
           <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
               target="_blank" rel="noopener noreferrer"
-              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-base px-7 py-4 rounded-xl gold-glow transition transform hover:-translate-y-0.5 min-h-[52px]">
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 btn-ref-gold font-display font-extrabold text-base px-7 py-4 rounded-xl gold-glow transition transform hover:-translate-y-0.5 min-h-[52px]">
               <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                 <path fill="#25D366"
                   d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
@@ -434,8 +447,8 @@
             <div id="centerSubject" class="relative z-20 flex items-center justify-center pointer-events-none">
               <div class="phone-aura absolute top-[55%] left-1/2 w-32 h-32 sm:w-40 sm:h-40 rounded-full bg-gradient-to-tr from-mintBright/55 via-gold/45 to-emerald-300/40 blur-2xl z-10"></div>
               <div class="studio-subject-wrap w-[245px] sm:w-[310px] h-[370px] sm:h-[460px] flex items-end justify-center">
-                <img src="./web-images/creator-studio.webp" alt="One Message. Ticket Confirmed on WhatsApp."
-                  class="w-full h-full object-cover object-top" />
+                <img src="./web-images/creator-studio-nobg.webp" alt="One Message. Ticket Confirmed on WhatsApp."
+                  class="w-full h-full object-contain object-bottom drop-shadow-[0_14px_28px_rgba(0,0,0,0.55)]" />
               </div>
             </div>
 
@@ -792,7 +805,7 @@
               </p>
               <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20my%20journey."
                 target="_blank" rel="noopener noreferrer"
-                class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
+                class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 btn-ref-gold font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                   <path fill="#25D366"
                     d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
@@ -933,7 +946,7 @@
             </div>
 
             <button type="button" onclick="sendWidgetWhatsApp()"
-              class="w-full lg:w-auto bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center">
+              class="w-full lg:w-auto btn-ref-gold font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center">
               <div class="flex items-center justify-center gap-2">
                 <span>Check Availability</span>
                 <span class="inline-flex items-center justify-center">
@@ -1205,7 +1218,7 @@
     class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-2.5 bg-forest/95 backdrop-blur-md border-t border-white/10">
     <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
       target="_blank" rel="noopener noreferrer"
-      class="w-full flex items-center justify-center gap-2.5 bg-gold text-forest font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
+      class="w-full flex items-center justify-center gap-2.5 btn-ref-gold font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
       <span class="bg-forest rounded-lg px-1.5 py-0.5 flex items-center justify-center">
         <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
       </span>
