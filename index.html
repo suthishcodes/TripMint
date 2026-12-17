@@ -100,31 +100,48 @@
     /* REFERENCE-IMAGE HERO: GLOWING 3D ORBIT RINGS + TICKETS    */
     /* True front/back 3D orbiting around the man (z-10 vs z-32) */
     /* ========================================================= */
+    /* Stacking-context fix: blend mode MUST be on #centerSubject (sibling of the emerald halo & grid) */
+    #centerSubject {
+      mix-blend-mode: screen;
+      isolation: auto;
+      animation: cinemaSubjectBreath 6.5s ease-in-out infinite;
+    }
+
+    @keyframes cinemaSubjectBreath {
+      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.028) translate3d(0, -4px, 0); }
+    }
+
     .studio-subject-wrap {
       position: relative;
-      mask-image: radial-gradient(ellipse 72% 86% at 50% 46%, #000 58%, transparent 96%);
-      -webkit-mask-image: radial-gradient(ellipse 72% 86% at 50% 46%, #000 58%, transparent 96%);
+      mask-image: radial-gradient(ellipse 68% 84% at 50% 46%, #000 52%, transparent 95%);
+      -webkit-mask-image: radial-gradient(ellipse 68% 84% at 50% 46%, #000 52%, transparent 95%);
     }
 
-    /* Blends away any solid black box behind the man so only the subject sits on the emerald hero background */
+    /* Push near-black pixels to pure black so mix-blend-mode: screen removes them cleanly */
     .studio-subject-wrap img {
-      mix-blend-mode: lighten;
-      filter: contrast(1.06) brightness(1.04);
+      filter: contrast(1.18) brightness(0.98);
     }
 
-    /* Soft emerald ambient halo behind the man (matches reference image look) */
+    /* Cinematic breathing volumetric emerald/gold spotlight behind the man */
+    @keyframes cinemaHaloPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.72; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
     .subject-ambient-halo {
       position: absolute;
       left: 50%;
       top: 48%;
-      width: 300px;
-      height: 360px;
-      margin-left: -150px;
-      margin-top: -180px;
+      width: 340px;
+      height: 400px;
+      margin-left: -170px;
+      margin-top: -200px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.08) 48%, rgba(6, 20, 14, 0) 76%);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(250, 204, 21, 0.08) 38%, rgba(16, 185, 129, 0.1) 56%, rgba(6, 20, 14, 0) 76%);
       pointer-events: none;
       z-index: 8;
+      animation: cinemaHaloPulse 5.2s ease-in-out infinite;
     }
 
     /* Better mobile responsiveness for stage, orbit SVG, tickets & chat bubbles */
