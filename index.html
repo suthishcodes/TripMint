@@ -1305,8 +1305,8 @@
       gsap.registerPlugin(ScrollTrigger);
 
       // =========================================================
-      // REFERENCE-IMAGE HERO: TRUE 3D ORBIT AROUND THE MAN
-      // Tickets pass genuinely BEHIND (z-10) & IN FRONT (z-32)
+      // REFERENCE-IMAGE HERO: MOBILE -> 3D ORBIT -> BACK TO MOBILE
+      // Tickets pop out of phone, orbit the man (z-10/z-32), return
       // =========================================================
       (function initHeroOrbitStage() {
         const stage = document.getElementById('heroMagicStage');
@@ -1324,81 +1324,164 @@
 
         if (!stage || !glow || !tickets.length) return;
 
-        let orbitAngle = 0.25;
-        let isHovered = false;
-        let isVisible = true;
-        let rafId = null;
-        let prevTime = 0;
-
-        tickets.forEach((card) => {
-          card.addEventListener('mouseenter', () => { isHovered = true; });
-          card.addEventListener('mouseleave', () => { isHovered = false; });
-        });
-
-        function layoutTickets() {
+        // If reduced motion is preferred, show static orbits around the man
+        if (prefersReducedMotion) {
           const isMobile = window.innerWidth < 640;
           const rx = isMobile ? 108 : 168;
           const ry = isMobile ? 38 : 56;
-          // Orbit sits on the torso/mobile plane so tickets never cover the man's face
-          const offsetY = isMobile ? 6 : 8;
-
           tickets.forEach((card, i) => {
-            const theta = orbitAngle + (i * Math.PI * 2) / 3;
-            const x = Math.cos(theta) * rx;
-            const y = Math.sin(theta) * ry + offsetY;
-            const depth = Math.sin(theta); // -1 = behind man, +1 = in front of man
-
-            const scale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12);
-            const tilt = Math.cos(theta) * -5;
-            const opacity = 0.66 + (depth + 1) * 0.17;
-            // #centerSubject is z-20 -> behind is z-10, in front is z-32
-            const zIdx = depth > 0 ? 32 : 10;
-
-            card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
-            card.style.zIndex = zIdx;
-            card.style.opacity = opacity.toFixed(2);
+            const theta = 0.25 + (i * Math.PI * 2) / 3;
+            const depth = Math.sin(theta);
+            gsap.set(card, {
+              x: Math.cos(theta) * rx,
+              y: Math.sin(theta) * ry + 8,
+              scale: (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12),
+              opacity: 1,
+              zIndex: depth > 0 ? 32 : 10
+            });
           });
-        }
-
-        function tickOrbit(now = 0) {
-          if (!isVisible) { rafId = null; return; }
-          const dt = prevTime ? Math.min(3, (now - prevTime) / 16.67) : 1;
-          prevTime = now;
-          if (!isHovered && !prefersReducedMotion) {
-            orbitAngle += 0.0068 * dt;
-          }
-          layoutTickets();
-          rafId = requestAnimationFrame(tickOrbit);
-        }
-
-        layoutTickets();
-
-        if (prefersReducedMotion) {
           gsap.set(glow, { opacity: 0.72, scale: 1 });
           gsap.set(bubbles, { opacity: 1, scale: 1 });
           return;
         }
 
-        // Intro pulse & bubble pop-in
-        gsap.fromTo(glow,
-          { opacity: 0.4, scale: 0.75 },
-          { opacity: 0.92, scale: 1.12, duration: 2.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }
-        );
+        // Intro chat bubbles pop-in once
         gsap.fromTo(bubbles,
           { opacity: 0, scale: 0.72, y: 12 },
           { opacity: 1, scale: 1, y: 0, duration: 0.55, stagger: 0.22, delay: 0.25, ease: 'back.out(1.6)' }
         );
 
-        // Pause orbit when scrolled off-screen to save CPU/battery
+        let loopTl = null;
+        let isHovered = false;
+
+        tickets.forEach((card) => {
+          card.addEventListener('mouseenter', () => {
+            isHovered = true;
+            if (loopTl) loopTl.pause();
+          });
+          card.addEventListener('mouseleave', () => {
+            isHovered = false;
+            if (loopTl) loopTl.resume();
+          });
+        });
+
+        function buildSequence() {
+          if (loopTl) loopTl.kill();
+          const isMobile = window.innerWidth < 640;
+          const rx = isMobile ? 108 : 168;
+          const ry = isMobile ? 38 : 56;
+          const offsetY = isMobile ? 6 : 8;
+          const orbitState = { angle: 0 };
+
+          function updateOrbit() {
+            tickets.forEach((card, i) => {
+              const theta = orbitState.angle + (i * Math.PI * 2) / 3;
+              const x = Math.cos(theta) * rx;
+              const y = Math.sin(theta) * ry + offsetY;
+              const depth = Math.sin(theta); // -1 = behind man, +1 = in front of man
+              const scale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12);
+              const tilt = Math.cos(theta) * -5;
+              const opacity = 0.66 + (depth + 1) * 0.17;
+              const zIdx = depth > 0 ? 32 : 10;
+
+              gsap.set(card, { x, y, scale, rotation: tilt, opacity, zIndex: zIdx });
+            });
+          }
+
+          loopTl = gsap.timeline({
+            repeat: -1,
+            repeatDelay: 0.65
+          });
+
+          // Initial state: all tickets hidden inside the mobile phone
+          loopTl.set(tickets, {
+            x: 0,
+            y: 0,
+            scale: 0.12,
+            rotation: 0,
+            opacity: 0,
+            zIndex: 24
+          });
+          loopTl.set(glow, { opacity: 0.25, scale: 0.6 });
+
+          // 1) Phone glows softly as tickets launch
+          loopTl.to(glow, {
+            opacity: 0.95,
+            scale: 1.18,
+            duration: 0.65,
+            ease: 'power2.out'
+          }, 0);
+
+          // 2) Tickets fly OUT from the mobile one by one to their orbit start positions
+          tickets.forEach((card, i) => {
+            const theta = (i * Math.PI * 2) / 3;
+            const targetX = Math.cos(theta) * rx;
+            const targetY = Math.sin(theta) * ry + offsetY;
+            const depth = Math.sin(theta);
+            const targetScale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12);
+            const targetTilt = Math.cos(theta) * -5;
+            const targetOpacity = 0.66 + (depth + 1) * 0.17;
+            const targetZ = depth > 0 ? 32 : 10;
+
+            loopTl.to(card, {
+              x: targetX,
+              y: targetY,
+              scale: targetScale,
+              rotation: targetTilt,
+              opacity: targetOpacity,
+              duration: 0.58,
+              ease: 'back.out(1.25)',
+              onStart: () => gsap.set(card, { zIndex: targetZ })
+            }, 0.45 + i * 0.2);
+          });
+
+          // 3) Full 3D orbit around the man (behind z-10 & in front z-32)
+          loopTl.to(orbitState, {
+            angle: Math.PI * 2,
+            duration: 3.4,
+            ease: 'sine.inOut',
+            onUpdate: updateOrbit
+          }, 1.35);
+
+          // 4) Tickets shrink and fly BACK INTO the mobile phone
+          tickets.forEach((card, i) => {
+            loopTl.to(card, {
+              x: 0,
+              y: 0,
+              scale: 0.12,
+              rotation: 0,
+              opacity: 0,
+              duration: 0.62,
+              ease: 'power3.in',
+              onStart: () => gsap.set(card, { zIndex: 28 })
+            }, 4.85 + i * 0.16);
+          });
+
+          // 5) Small glow burst as tickets land back in the phone
+          loopTl.to(glow, {
+            opacity: 1,
+            scale: 1.24,
+            duration: 0.32,
+            ease: 'power2.out'
+          }, 5.55).to(glow, {
+            opacity: 0.35,
+            scale: 0.7,
+            duration: 0.45,
+            ease: 'power2.inOut'
+          }, 5.87);
+        }
+
+        buildSequence();
+
+        // Pause when scrolled off-screen
         new IntersectionObserver((entries) => {
-          isVisible = entries[0].isIntersecting;
-          if (isVisible && !rafId) {
-            prevTime = 0;
-            rafId = requestAnimationFrame(tickOrbit);
+          if (!loopTl) return;
+          if (entries[0].isIntersecting && !isHovered) {
+            loopTl.resume();
+          } else {
+            loopTl.pause();
           }
         }).observe(stage);
-
-        rafId = requestAnimationFrame(tickOrbit);
       })();
 
       // Universal Fade-Up Reveal
