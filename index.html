@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://tripmint-travel.vercel.app/" />
   <meta property="og:image" content="https://tripmint-travel.vercel.app/tripmint/tripmint-logo.png" />
   <link rel="icon" type="image/png" href="./tripmint/tripmint-logo.png" />
-  <link rel="preload" as="image" href="./web-images/creator-studio.webp" type="image/webp" />
+  <link rel="preload" as="image" href="./frames/frame_00001.jpg" type="image/jpeg" />
 
   <!-- Google Fonts: Plus Jakarta Sans & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -97,231 +97,29 @@
     }
 
     /* ========================================================= */
-    /* REFERENCE-IMAGE HERO: GLOWING 3D ORBIT RINGS + TICKETS    */
-    /* True front/back 3D orbiting around the man (z-10 vs z-32) */
+    /* HERO 24FPS IMAGE SEQUENCE CANVAS (16:9)                   */
     /* ========================================================= */
-    /* Stacking-context fix: blend mode MUST be on #centerSubject (sibling of the emerald halo & grid) */
-    #centerSubject {
-      mix-blend-mode: screen;
-      isolation: auto;
-      animation: cinemaSubjectBreath 6.5s ease-in-out infinite;
-    }
-
-    @keyframes cinemaSubjectBreath {
-      0%, 100% { transform: scale(1) translate3d(0, 0, 0); }
-      50% { transform: scale(1.028) translate3d(0, -4px, 0); }
-    }
-
-    .studio-subject-wrap {
+    .hero-canvas-frame {
       position: relative;
-      mask-image: radial-gradient(ellipse 68% 84% at 50% 46%, #000 52%, transparent 95%);
-      -webkit-mask-image: radial-gradient(ellipse 68% 84% at 50% 46%, #000 52%, transparent 95%);
-    }
-
-    /* Push near-black pixels to pure black so mix-blend-mode: screen removes them cleanly */
-    .studio-subject-wrap img {
-      filter: contrast(1.18) brightness(0.98);
-    }
-
-    /* Cinematic breathing volumetric emerald/gold spotlight behind the man */
-    @keyframes cinemaHaloPulse {
-      0%, 100% { transform: scale(0.95); opacity: 0.72; }
-      50% { transform: scale(1.12); opacity: 1; }
-    }
-
-    .subject-ambient-halo {
-      position: absolute;
-      left: 50%;
-      top: 48%;
-      width: 340px;
-      height: 400px;
-      margin-left: -170px;
-      margin-top: -200px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.34) 0%, rgba(250, 204, 21, 0.08) 38%, rgba(16, 185, 129, 0.1) 56%, rgba(6, 20, 14, 0) 76%);
-      pointer-events: none;
-      z-index: 8;
-      animation: cinemaHaloPulse 5.2s ease-in-out infinite;
-    }
-
-    /* Better mobile responsiveness for stage, orbit SVG, tickets & chat bubbles */
-    @media (max-width: 639px) {
-      #heroMagicStage {
-        height: 390px !important;
-        max-width: 360px !important;
-      }
-      .studio-subject-wrap {
-        width: 220px !important;
-        height: 340px !important;
-      }
-      .hero-orbit-svg {
-        width: 330px;
-        height: 150px;
-        margin-left: -165px;
-        margin-top: -75px;
-      }
-      .hero-ref-ticket {
-        width: 148px;
-        margin-left: -74px;
-        margin-top: -38px;
-      }
-      .hero-ref-bubble {
-        padding: 0.35rem 0.55rem !important;
-        transform: scale(0.88);
-      }
-      .subject-ambient-halo {
-        width: 220px;
-        height: 260px;
-        margin-left: -110px;
-        margin-top: -130px;
-      }
-    }
-
-    .hero-bg-grid {
-      background-image:
-        linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 38%, transparent 96%);
-      -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 38%, transparent 96%);
-    }
-
-    .phone-glow-pulse {
-      position: absolute;
-      left: 50%;
-      top: 56%;
-      width: 170px;
-      height: 170px;
-      margin-left: -85px;
-      margin-top: -85px;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(250, 204, 21, 0.48) 32%, rgba(16, 185, 129, 0.35) 58%, rgba(16, 185, 129, 0) 78%);
-      pointer-events: none;
-      will-change: transform, opacity;
-      z-index: 25;
-      opacity: 0.9;
-    }
-
-    /* Glowing multi-layer orbital ribbons behind & in front of the man */
-    .hero-orbit-svg {
-      position: absolute;
-      left: 50%;
-      top: 58%;
-      width: 490px;
-      height: 220px;
-      margin-left: -245px;
-      margin-top: -110px;
-      pointer-events: none;
-      overflow: visible;
-    }
-
-    .hero-orbit-svg.back { z-index: 12; }
-    .hero-orbit-svg.front { z-index: 26; }
-
-    @keyframes orbitDashFlow {
-      to { stroke-dashoffset: -120; }
-    }
-
-    .orbit-flow {
-      stroke-dasharray: 26 14;
-      animation: orbitDashFlow 3.4s linear infinite;
-    }
-
-    .orbit-flow-slow {
-      stroke-dasharray: 42 20;
-      animation: orbitDashFlow 5.2s linear infinite reverse;
-    }
-
-    /* Tickets match the reference image: crisp white/silver body + dark green header + perforated edge */
-    .hero-ref-ticket {
-      position: absolute;
-      left: 50%;
-      top: 58%;
-      width: 174px;
-      margin-left: -87px;
-      margin-top: -46px;
-      background: linear-gradient(150deg, rgba(248, 250, 252, 0.97), rgba(226, 232, 240, 0.94));
-      color: #06140E;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58), 0 0 22px rgba(16, 185, 129, 0.25);
-      border-radius: 0.85rem;
+      width: 100%;
+      max-width: 560px;
+      aspect-ratio: 16 / 9;
+      border-radius: 1.5rem;
       overflow: hidden;
-      cursor: pointer;
-      will-change: transform, opacity;
-      transition: box-shadow 0.25s ease, border-color 0.25s ease;
+      background: #06140E;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(16, 185, 129, 0.18);
     }
 
-    .hero-ref-ticket:hover,
-    .hero-ref-ticket:focus-visible {
-      border-color: #FACC15;
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.78), 0 0 30px rgba(250, 204, 21, 0.48);
-      outline: none;
+    #heroCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      /* Soft edge blend so it merges smoothly with the dark green hero background */
+      -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 72%, transparent 100%);
     }
-
-    .hero-ref-ticket-hdr {
-      background: linear-gradient(90deg, #14532D, #166534);
-      color: #FFFFFF;
-      padding: 0.3rem 0.55rem;
-      font-size: 9px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    @media (min-width: 640px) {
-      .hero-ref-ticket {
-        width: 212px;
-        margin-left: -106px;
-        margin-top: -50px;
-      }
-      .hero-ref-ticket-hdr {
-        font-size: 10px;
-        padding: 0.36rem 0.65rem;
-      }
-    }
-
-    .hero-ref-bubble {
-      position: absolute;
-      background: #FFFFFF;
-      color: #06140E;
-      border-radius: 0.85rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 16px rgba(16, 185, 129, 0.18);
-      will-change: transform, opacity;
-      z-index: 36;
-    }
-
-    .hero-float-icon {
-      position: absolute;
-      color: rgba(52, 211, 153, 0.76);
-      pointer-events: none;
-      z-index: 10;
-      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.38));
-    }
-
-    .hero-sparkle {
-      position: absolute;
-      color: #FACC15;
-      pointer-events: none;
-      z-index: 28;
-    }
-
-    @keyframes subtleDrift {
-      0%, 100% { transform: translate3d(0, 0px, 0); }
-      50% { transform: translate3d(0, -8px, 0); }
-    }
-
-    .drift-a { animation: subtleDrift 4.4s ease-in-out infinite; }
-    .drift-b { animation: subtleDrift 5.2s ease-in-out infinite 0.6s; }
-    .drift-c { animation: subtleDrift 4.8s ease-in-out infinite 1.2s; }
-
-    @keyframes sparkleTwinkle {
-      0%, 100% { opacity: 0.35; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.22); }
-    }
-
-    .twinkle { animation: sparkleTwinkle 2.8s ease-in-out infinite; }
 
     .bg-mint.text-white {
       background-color: #047857;
@@ -482,158 +280,13 @@
           </div>
         </div>
 
-        <!-- REFERENCE-IMAGE HERO VISUAL: TRUE 3D GLOWING ORBIT + TICKETS -->
+        <!-- HERO RIGHT SIDE: 24FPS 16:9 IMAGE SEQUENCE ANIMATION -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center">
-          <div id="heroMagicStage"
-            class="relative w-full max-w-[500px] h-[440px] sm:h-[515px] flex items-center justify-center select-none overflow-hidden rounded-3xl">
-
-            <!-- Subtle Background Grid + Soft Emerald Halo behind man -->
-            <div class="hero-bg-grid absolute inset-0 pointer-events-none z-0"></div>
-            <div class="subject-ambient-halo" aria-hidden="true"></div>
-
-            <!-- Floating Background Travel Icons (Train, Flight, Clock) -->
-            <i class="ph ph-train hero-float-icon drift-a text-2xl sm:text-3xl" style="top: 10%; left: 16%;"></i>
-            <i class="ph ph-airplane-tilt hero-float-icon drift-b text-2xl sm:text-3xl" style="top: 9%; right: 14%;"></i>
-            <i class="ph ph-clock hero-float-icon drift-c text-2xl" style="top: 50%; right: 4%;"></i>
-            <i class="ph ph-train hero-float-icon drift-b text-xl sm:text-2xl" style="bottom: 24%; left: 4%;"></i>
-            <i class="ph ph-airplane-tilt hero-float-icon drift-a text-2xl" style="bottom: 8%; right: 14%;"></i>
-
-            <!-- Ambient Sparkles -->
-            <span class="hero-sparkle twinkle text-sm" style="top: 13%; right: 26%;">✦</span>
-            <span class="hero-sparkle twinkle text-xs" style="top: 39%; right: 18%; animation-delay: 0.9s;">✦</span>
-            <span class="hero-sparkle twinkle text-sm" style="bottom: 17%; left: 26%; animation-delay: 1.5s;">✦</span>
-
-            <!-- BACK HALF of Glowing Emerald/Gold Orbit Ring (Behind the man, z-12) -->
-            <svg class="hero-orbit-svg back" viewBox="0 0 490 220" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="orbBackGrad" x1="0" y1="110" x2="490" y2="110" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.2" />
-                  <stop offset="50%" stop-color="#34D399" stop-opacity="0.85" />
-                  <stop offset="100%" stop-color="#FACC15" stop-opacity="0.55" />
-                </linearGradient>
-                <filter id="orbGlowBack" x="-20%" y="-40%" width="140%" height="180%">
-                  <feGaussianBlur stdDeviation="4.5" result="b" />
-                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-              </defs>
-              <!-- Upper rear arc (passes behind man's shoulders/torso) -->
-              <path d="M 32 110 A 213 78 0 0 1 458 110" stroke="url(#orbBackGrad)" stroke-width="4" filter="url(#orbGlowBack)" />
-              <path d="M 54 112 A 191 66 0 0 1 436 112" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.6" class="orbit-flow-slow" />
-            </svg>
-
-            <!-- Man Holding Mobile (z-20) -->
-            <div id="centerSubject" class="relative z-20 flex items-center justify-center pointer-events-none">
-              <div class="studio-subject-wrap w-[250px] sm:w-[310px] h-[390px] sm:h-[475px] flex items-end justify-center">
-                <img src="./web-images/creator-studio.webp" alt="One Message. Ticket Confirmed on WhatsApp."
-                  class="w-full h-full object-cover object-top" />
-              </div>
-            </div>
-
-            <!-- Warm Golden/Mint Phone Screen Glow (z-25) -->
-            <div id="phoneMagicGlow" class="phone-glow-pulse"></div>
-
-            <!-- FRONT HALF of Glowing Emerald/Gold Orbit Ring (In front of the man's torso, z-26) -->
-            <svg class="hero-orbit-svg front" viewBox="0 0 490 220" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="orbFrontGrad" x1="0" y1="110" x2="490" y2="110" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#34D399" stop-opacity="0.35" />
-                  <stop offset="35%" stop-color="#FACC15" stop-opacity="0.9" />
-                  <stop offset="68%" stop-color="#10B981" stop-opacity="0.95" />
-                  <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.3" />
-                </linearGradient>
-                <filter id="orbGlowFront" x="-20%" y="-40%" width="140%" height="180%">
-                  <feGaussianBlur stdDeviation="5" result="b" />
-                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-                </filter>
-              </defs>
-              <!-- Lower front arc (sweeps in front of the man's mobile & waist) -->
-              <path d="M 458 110 A 213 78 0 0 1 32 110" stroke="url(#orbFrontGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#orbGlowFront)" />
-              <path d="M 442 114 A 197 68 0 0 1 48 114" stroke="#FEF08A" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" class="orbit-flow" />
-              <path d="M 468 106 A 223 86 0 0 1 22 106" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" class="orbit-flow-slow" />
-            </svg>
-
-            <!-- 3 Orbiting Tickets as DIRECT SIBLINGS of #centerSubject (true z-10 behind / z-32 in front) -->
-            <div id="magicTicket0" role="button" tabindex="0"
-              onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan SF Exp • Confirmed')"
-              class="hero-ref-ticket">
-              <div class="hero-ref-ticket-hdr">12606 Pallavan SF Exp</div>
-              <div class="p-2 text-left">
-                <div class="flex items-center justify-between text-[11px] font-display font-extrabold text-forest">
-                  <span>TPJ 06:55</span>
-                  <i class="ph ph-arrow-right text-emerald-700 text-[10px]"></i>
-                  <span>12:15 MS</span>
-                </div>
-                <p class="text-[9px] text-slate-600 truncate">Tiruchirappalli to Chennai Egmore</p>
-                <div class="mt-1.5 pt-1 border-t border-dashed border-slate-300 flex items-center justify-between">
-                  <span class="text-[9px] font-mono font-semibold text-slate-700">D6, 30 Window</span>
-                  <span class="text-[9px] font-bold bg-emerald-700 text-white px-1.5 py-0.5 rounded-full">✓ Confirmed</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="magicTicket1" role="button" tabindex="0"
-              onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian SF Exp • Confirmed')"
-              class="hero-ref-ticket">
-              <div class="hero-ref-ticket-hdr">12637 Pandian SF Exp</div>
-              <div class="p-2 text-left">
-                <div class="flex items-center justify-between text-[11px] font-display font-extrabold text-forest">
-                  <span>MS 21:40</span>
-                  <i class="ph ph-arrow-right text-emerald-700 text-[10px]"></i>
-                  <span>05:25 MDU</span>
-                </div>
-                <p class="text-[9px] text-slate-600 truncate">Chennai Egmore to Madurai Jn</p>
-                <div class="mt-1.5 pt-1 border-t border-dashed border-slate-300 flex items-center justify-between">
-                  <span class="text-[9px] font-mono font-semibold text-slate-700">Lower Berth</span>
-                  <span class="text-[9px] font-bold bg-emerald-700 text-white px-1.5 py-0.5 rounded-full">✓ Confirmed</span>
-                </div>
-              </div>
-            </div>
-
-            <div id="magicTicket2" role="button" tabindex="0"
-              onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai SF Exp • Confirmed')"
-              class="hero-ref-ticket">
-              <div class="hero-ref-ticket-hdr">12676 Kovai SF Exp</div>
-              <div class="p-2 text-left">
-                <div class="flex items-center justify-between text-[11px] font-display font-extrabold text-forest">
-                  <span>MAP 18:30</span>
-                  <i class="ph ph-arrow-right text-emerald-700 text-[10px]"></i>
-                  <span>22:45 MAS</span>
-                </div>
-                <p class="text-[9px] text-slate-600 truncate">Morappur to Mgr Chennai Ctl</p>
-                <div class="mt-1.5 pt-1 border-t border-dashed border-slate-300 flex items-center justify-between">
-                  <span class="text-[9px] font-mono font-semibold text-slate-700">CC • Window</span>
-                  <span class="text-[9px] font-bold bg-emerald-700 text-white px-1.5 py-0.5 rounded-full">✓ Confirmed</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Chat Bubble 1 (Top-Left): Chennai to Madurai? -->
-            <div id="magicBubble1" class="hero-ref-bubble px-3 py-2 text-left rounded-bl-sm drift-a"
-              style="top: 21%; left: 3%; max-width: 158px;">
-              <p class="text-[11px] font-display font-bold leading-tight text-forest">Chennai to Madurai?</p>
-              <p class="text-[10px] text-slate-600 font-medium mt-0.5">• 2 Seats</p>
-            </div>
-
-            <!-- Chat Bubble 2 (Middle-Right): Tatkal Confirmed! -->
-            <a id="magicBubble2"
-              href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20need%20help%20with%20a%20Tatkal%20ticket."
-              target="_blank" rel="noopener noreferrer"
-              class="hero-ref-bubble px-3 py-2 flex items-center gap-1.5 hover:scale-105 transition-transform drift-b"
-              style="top: 43%; right: 3%;">
-              <span class="text-[11px] font-display font-bold text-forest">Tatkal Confirmed!</span>
-              <span class="text-[11px] font-bold text-emerald-700">✓✓</span>
-            </a>
-
-            <!-- Chat Bubble 3 (Bottom-Left): E-Ticket PDF Sent -->
-            <div id="magicBubble3" class="hero-ref-bubble px-3 py-2 flex items-center gap-1.5 drift-c"
-              style="bottom: 13%; left: 5%;">
-              <span class="text-[11px] font-display font-bold text-forest">E-Ticket PDF Sent</span>
-              <i class="ph ph-file-pdf text-emerald-700 text-sm"></i>
-            </div>
-
+          <div id="heroMagicStage" class="hero-canvas-frame select-none">
+            <canvas id="heroCanvas" aria-label="TripMint WhatsApp ticket booking animation"></canvas>
           </div>
-          <p class="text-xs text-slate-400 text-center mt-2">
-            Tap any orbiting ticket to preview confirmed sample
+          <p class="text-xs text-slate-400 text-center mt-3">
+            One message on WhatsApp. Instant booking assistance.
           </p>
         </div>
       </div>
@@ -1345,15 +998,6 @@
     }, { passive: true });
 
     (function setupA11y() {
-      document.querySelectorAll('.hero-ref-ticket').forEach(c => {
-        c.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            c.click();
-          }
-        });
-      });
-
       document.addEventListener('keydown', e => {
         if (e.key === 'Escape') {
           closeModal();
@@ -1371,190 +1015,83 @@
       }
     })();
 
-    // Initialize GSAP Animations & Cinematic Canvas
+    // Initialize Hero Sequence, GSAP Animations & Cinematic Canvas
     window.addEventListener('DOMContentLoaded', () => {
-      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
-      gsap.registerPlugin(ScrollTrigger);
-
       // =========================================================
-      // REFERENCE-IMAGE HERO: MOBILE -> 3D ORBIT -> BACK TO MOBILE
-      // Tickets pop out of phone, orbit the man (z-10/z-32), return
+      // HERO 24FPS IMAGE SEQUENCE PLAYER (video_frames_24fps.zip)
       // =========================================================
-      (function initHeroOrbitStage() {
+      (function initHeroFrameSequence() {
         const stage = document.getElementById('heroMagicStage');
-        const glow = document.getElementById('phoneMagicGlow');
-        const tickets = [
-          document.getElementById('magicTicket0'),
-          document.getElementById('magicTicket1'),
-          document.getElementById('magicTicket2')
-        ].filter(Boolean);
-        const bubbles = [
-          document.getElementById('magicBubble1'),
-          document.getElementById('magicBubble2'),
-          document.getElementById('magicBubble3')
-        ].filter(Boolean);
+        const canvas = document.getElementById('heroCanvas');
+        if (!stage || !canvas) return;
 
-        if (!stage || !glow || !tickets.length) return;
+        const ctx = canvas.getContext('2d');
+        const frameCount = 240;
+        const fps = 24;
+        const frameInterval = 1000 / fps;
 
-        // If reduced motion is preferred, show static orbits around the man
-        if (prefersReducedMotion) {
-          const isMobile = window.innerWidth < 640;
-          const rx = isMobile ? 108 : 168;
-          const ry = isMobile ? 38 : 56;
-          tickets.forEach((card, i) => {
-            const theta = 0.25 + (i * Math.PI * 2) / 3;
-            const depth = Math.sin(theta);
-            gsap.set(card, {
-              x: Math.cos(theta) * rx,
-              y: Math.sin(theta) * ry + 8,
-              scale: (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12),
-              opacity: 1,
-              zIndex: depth > 0 ? 32 : 10
-            });
-          });
-          gsap.set(glow, { opacity: 0.72, scale: 1 });
-          gsap.set(bubbles, { opacity: 1, scale: 1 });
-          return;
+        const getFrameSrc = (index) =>
+          `./frames/frame_${String(index).padStart(5, '0')}.jpg`;
+
+        const images = [];
+        let currentFrame = 0;
+        let lastTime = 0;
+        let isVisible = true;
+        let rafId = null;
+
+        // Load and draw frame 1 immediately
+        const firstImg = new Image();
+        firstImg.src = getFrameSrc(1);
+        firstImg.onload = () => {
+          canvas.width = firstImg.naturalWidth;
+          canvas.height = firstImg.naturalHeight;
+          ctx.drawImage(firstImg, 0, 0, canvas.width, canvas.height);
+        };
+        images.push(firstImg);
+
+        // If user prefers reduced motion, keep only the first frame
+        if (prefersReducedMotion) return;
+
+        // Preload remaining 239 frames in background
+        for (let i = 2; i <= frameCount; i++) {
+          const img = new Image();
+          img.src = getFrameSrc(i);
+          images.push(img);
         }
 
-        // Intro chat bubbles pop-in once
-        gsap.fromTo(bubbles,
-          { opacity: 0, scale: 0.72, y: 12 },
-          { opacity: 1, scale: 1, y: 0, duration: 0.55, stagger: 0.22, delay: 0.25, ease: 'back.out(1.6)' }
-        );
-
-        let loopTl = null;
-        let isHovered = false;
-
-        tickets.forEach((card) => {
-          card.addEventListener('mouseenter', () => {
-            isHovered = true;
-            if (loopTl) loopTl.pause();
-          });
-          card.addEventListener('mouseleave', () => {
-            isHovered = false;
-            if (loopTl) loopTl.resume();
-          });
-        });
-
-        function buildSequence() {
-          if (loopTl) loopTl.kill();
-          const isMobile = window.innerWidth < 640;
-          const rx = isMobile ? 90 : 168;
-          const ry = isMobile ? 34 : 56;
-          const offsetY = isMobile ? 8 : 8;
-          const orbitState = { angle: 0 };
-
-          function updateOrbit() {
-            tickets.forEach((card, i) => {
-              const theta = orbitState.angle + (i * Math.PI * 2) / 3;
-              const x = Math.cos(theta) * rx;
-              const y = Math.sin(theta) * ry + offsetY;
-              const depth = Math.sin(theta); // -1 = behind man, +1 = in front of man
-              const scale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12);
-              const tilt = Math.cos(theta) * -5;
-              const opacity = 0.66 + (depth + 1) * 0.17;
-              const zIdx = depth > 0 ? 32 : 10;
-
-              gsap.set(card, { x, y, scale, rotation: tilt, opacity, zIndex: zIdx });
-            });
+        function renderHeroSequence(timestamp) {
+          if (!isVisible) {
+            rafId = null;
+            return;
           }
 
-          loopTl = gsap.timeline({
-            repeat: -1,
-            repeatDelay: 1.4
-          });
+          if (timestamp - lastTime >= frameInterval) {
+            const img = images[currentFrame];
+            if (img && img.complete && img.naturalWidth > 0) {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              currentFrame = (currentFrame + 1) % frameCount;
+            }
+            lastTime = timestamp;
+          }
 
-          // Initial state: all tickets hidden inside the mobile phone
-          loopTl.set(tickets, {
-            x: 0,
-            y: 0,
-            scale: 0.12,
-            rotation: 0,
-            opacity: 0,
-            zIndex: 24
-          });
-          loopTl.set(glow, { opacity: 0.25, scale: 0.6 });
-
-          // 1) Phone glows softly as tickets launch
-          loopTl.to(glow, {
-            opacity: 0.95,
-            scale: 1.18,
-            duration: 0.65,
-            ease: 'power2.out'
-          }, 0);
-
-          // 2) Tickets fly OUT from the mobile one by one to their orbit start positions
-          tickets.forEach((card, i) => {
-            const theta = (i * Math.PI * 2) / 3;
-            const targetX = Math.cos(theta) * rx;
-            const targetY = Math.sin(theta) * ry + offsetY;
-            const depth = Math.sin(theta);
-            const targetScale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12);
-            const targetTilt = Math.cos(theta) * -5;
-            const targetOpacity = 0.66 + (depth + 1) * 0.17;
-            const targetZ = depth > 0 ? 32 : 10;
-
-            loopTl.to(card, {
-              x: targetX,
-              y: targetY,
-              scale: targetScale,
-              rotation: targetTilt,
-              opacity: targetOpacity,
-              duration: 0.85,
-              ease: 'back.out(1.15)',
-              onStart: () => gsap.set(card, { zIndex: targetZ })
-            }, 0.55 + i * 0.35);
-          });
-
-          // 3) Slow, smooth full 3D orbit around the man (behind z-10 & in front z-32)
-          loopTl.to(orbitState, {
-            angle: Math.PI * 2,
-            duration: 9.5,
-            ease: 'sine.inOut',
-            onUpdate: updateOrbit
-          }, 2.15);
-
-          // 4) Tickets shrink and fly BACK INTO the mobile phone smoothly
-          tickets.forEach((card, i) => {
-            loopTl.to(card, {
-              x: 0,
-              y: 0,
-              scale: 0.12,
-              rotation: 0,
-              opacity: 0,
-              duration: 0.85,
-              ease: 'power3.in',
-              onStart: () => gsap.set(card, { zIndex: 28 })
-            }, 11.75 + i * 0.25);
-          });
-
-          // 5) Small glow burst as tickets land back in the phone
-          loopTl.to(glow, {
-            opacity: 1,
-            scale: 1.24,
-            duration: 0.45,
-            ease: 'power2.out'
-          }, 12.65).to(glow, {
-            opacity: 0.35,
-            scale: 0.7,
-            duration: 0.65,
-            ease: 'power2.inOut'
-          }, 13.1);
+          rafId = requestAnimationFrame(renderHeroSequence);
         }
 
-        buildSequence();
-
-        // Pause when scrolled off-screen
+        // Pause animation automatically when hero scrolls out of view
         new IntersectionObserver((entries) => {
-          if (!loopTl) return;
-          if (entries[0].isIntersecting && !isHovered) {
-            loopTl.resume();
-          } else {
-            loopTl.pause();
+          isVisible = entries[0].isIntersecting;
+          if (isVisible && !rafId) {
+            lastTime = 0;
+            rafId = requestAnimationFrame(renderHeroSequence);
           }
         }).observe(stage);
+
+        rafId = requestAnimationFrame(renderHeroSequence);
       })();
+
+      if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+      gsap.registerPlugin(ScrollTrigger);
 
       // Universal Fade-Up Reveal
       gsap.utils.toArray('.reveal-up').forEach((elem) => {
@@ -1617,7 +1154,7 @@
         }
       });
 
-      // Cinematic Indian Rail Journey Canvas (unchanged)
+      // Cinematic Indian Rail Journey Canvas
       (function initCinematicJourney() {
         const canvas = document.getElementById('cinemaCanvas');
         if (!canvas) return;
