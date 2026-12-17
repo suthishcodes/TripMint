@@ -102,8 +102,62 @@
     /* ========================================================= */
     .studio-subject-wrap {
       position: relative;
-      mask-image: radial-gradient(ellipse 76% 90% at 50% 48%, #000 62%, transparent 98%);
-      -webkit-mask-image: radial-gradient(ellipse 76% 90% at 50% 48%, #000 62%, transparent 98%);
+      mask-image: radial-gradient(ellipse 72% 86% at 50% 46%, #000 58%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 72% 86% at 50% 46%, #000 58%, transparent 96%);
+    }
+
+    /* Blends away any solid black box behind the man so only the subject sits on the emerald hero background */
+    .studio-subject-wrap img {
+      mix-blend-mode: lighten;
+      filter: contrast(1.06) brightness(1.04);
+    }
+
+    /* Soft emerald ambient halo behind the man (matches reference image look) */
+    .subject-ambient-halo {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 300px;
+      height: 360px;
+      margin-left: -150px;
+      margin-top: -180px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(16, 185, 129, 0.08) 48%, rgba(6, 20, 14, 0) 76%);
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    /* Better mobile responsiveness for stage, orbit SVG, tickets & chat bubbles */
+    @media (max-width: 639px) {
+      #heroMagicStage {
+        height: 390px !important;
+        max-width: 360px !important;
+      }
+      .studio-subject-wrap {
+        width: 220px !important;
+        height: 340px !important;
+      }
+      .hero-orbit-svg {
+        width: 330px;
+        height: 150px;
+        margin-left: -165px;
+        margin-top: -75px;
+      }
+      .hero-ref-ticket {
+        width: 148px;
+        margin-left: -74px;
+        margin-top: -38px;
+      }
+      .hero-ref-bubble {
+        padding: 0.35rem 0.55rem !important;
+        transform: scale(0.88);
+      }
+      .subject-ambient-halo {
+        width: 220px;
+        height: 260px;
+        margin-left: -110px;
+        margin-top: -130px;
+      }
     }
 
     .hero-bg-grid {
@@ -416,8 +470,9 @@
           <div id="heroMagicStage"
             class="relative w-full max-w-[500px] h-[440px] sm:h-[515px] flex items-center justify-center select-none overflow-hidden rounded-3xl">
 
-            <!-- Subtle Background Grid -->
+            <!-- Subtle Background Grid + Soft Emerald Halo behind man -->
             <div class="hero-bg-grid absolute inset-0 pointer-events-none z-0"></div>
+            <div class="subject-ambient-halo" aria-hidden="true"></div>
 
             <!-- Floating Background Travel Icons (Train, Flight, Clock) -->
             <i class="ph ph-train hero-float-icon drift-a text-2xl sm:text-3xl" style="top: 10%; left: 16%;"></i>
@@ -1368,9 +1423,9 @@
         function buildSequence() {
           if (loopTl) loopTl.kill();
           const isMobile = window.innerWidth < 640;
-          const rx = isMobile ? 108 : 168;
-          const ry = isMobile ? 38 : 56;
-          const offsetY = isMobile ? 6 : 8;
+          const rx = isMobile ? 90 : 168;
+          const ry = isMobile ? 34 : 56;
+          const offsetY = isMobile ? 8 : 8;
           const orbitState = { angle: 0 };
 
           function updateOrbit() {
@@ -1390,7 +1445,7 @@
 
           loopTl = gsap.timeline({
             repeat: -1,
-            repeatDelay: 0.65
+            repeatDelay: 1.4
           });
 
           // Initial state: all tickets hidden inside the mobile phone
@@ -1429,21 +1484,21 @@
               scale: targetScale,
               rotation: targetTilt,
               opacity: targetOpacity,
-              duration: 0.58,
-              ease: 'back.out(1.25)',
+              duration: 0.85,
+              ease: 'back.out(1.15)',
               onStart: () => gsap.set(card, { zIndex: targetZ })
-            }, 0.45 + i * 0.2);
+            }, 0.55 + i * 0.35);
           });
 
-          // 3) Full 3D orbit around the man (behind z-10 & in front z-32)
+          // 3) Slow, smooth full 3D orbit around the man (behind z-10 & in front z-32)
           loopTl.to(orbitState, {
             angle: Math.PI * 2,
-            duration: 3.4,
+            duration: 9.5,
             ease: 'sine.inOut',
             onUpdate: updateOrbit
-          }, 1.35);
+          }, 2.15);
 
-          // 4) Tickets shrink and fly BACK INTO the mobile phone
+          // 4) Tickets shrink and fly BACK INTO the mobile phone smoothly
           tickets.forEach((card, i) => {
             loopTl.to(card, {
               x: 0,
@@ -1451,24 +1506,24 @@
               scale: 0.12,
               rotation: 0,
               opacity: 0,
-              duration: 0.62,
+              duration: 0.85,
               ease: 'power3.in',
               onStart: () => gsap.set(card, { zIndex: 28 })
-            }, 4.85 + i * 0.16);
+            }, 11.75 + i * 0.25);
           });
 
           // 5) Small glow burst as tickets land back in the phone
           loopTl.to(glow, {
             opacity: 1,
             scale: 1.24,
-            duration: 0.32,
+            duration: 0.45,
             ease: 'power2.out'
-          }, 5.55).to(glow, {
+          }, 12.65).to(glow, {
             opacity: 0.35,
             scale: 0.7,
-            duration: 0.45,
+            duration: 0.65,
             ease: 'power2.inOut'
-          }, 5.87);
+          }, 13.1);
         }
 
         buildSequence();
