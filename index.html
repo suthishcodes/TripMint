@@ -97,8 +97,8 @@
     }
 
     /* ========================================================= */
-    /* RECOMMENDED HERO: LIVE MAGIC SWIRL + INTRO REVEAL         */
-    /* Based on reference image (Idea 2 intro + Idea 1 float)    */
+    /* REFERENCE-IMAGE HERO: GLOWING 3D ORBIT RINGS + TICKETS    */
+    /* True front/back 3D orbiting around the man (z-10 vs z-32) */
     /* ========================================================= */
     .studio-subject-wrap {
       position: relative;
@@ -108,75 +108,89 @@
 
     .hero-bg-grid {
       background-image:
-        linear-gradient(to right, rgba(16, 185, 129, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(16, 185, 129, 0.07) 1px, transparent 1px);
+        linear-gradient(to right, rgba(16, 185, 129, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(16, 185, 129, 0.08) 1px, transparent 1px);
       background-size: 42px 42px;
-      mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 40%, transparent 95%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 75% at 50% 50%, #000 40%, transparent 95%);
+      mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 38%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 78% 78% at 50% 50%, #000 38%, transparent 96%);
     }
 
     .phone-glow-pulse {
       position: absolute;
       left: 50%;
       top: 56%;
-      width: 150px;
-      height: 150px;
-      margin-left: -75px;
-      margin-top: -75px;
+      width: 170px;
+      height: 170px;
+      margin-left: -85px;
+      margin-top: -85px;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(254, 240, 138, 0.72) 0%, rgba(16, 185, 129, 0.42) 45%, rgba(16, 185, 129, 0) 76%);
+      background: radial-gradient(circle, rgba(254, 240, 138, 0.85) 0%, rgba(250, 204, 21, 0.48) 32%, rgba(16, 185, 129, 0.35) 58%, rgba(16, 185, 129, 0) 78%);
       pointer-events: none;
       will-change: transform, opacity;
       z-index: 25;
-      opacity: 0;
+      opacity: 0.9;
     }
 
-    .hero-swirl-svg {
+    /* Glowing multi-layer orbital ribbons behind & in front of the man */
+    .hero-orbit-svg {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      left: 50%;
+      top: 58%;
+      width: 490px;
+      height: 220px;
+      margin-left: -245px;
+      margin-top: -110px;
       pointer-events: none;
-      z-index: 15;
+      overflow: visible;
     }
 
-    .hero-swirl-svg.front {
-      z-index: 26;
+    .hero-orbit-svg.back { z-index: 12; }
+    .hero-orbit-svg.front { z-index: 26; }
+
+    @keyframes orbitDashFlow {
+      to { stroke-dashoffset: -120; }
     }
 
-    .swirl-path {
-      fill: none;
-      stroke-linecap: round;
-      stroke-dasharray: 620;
-      stroke-dashoffset: 620;
-      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.65));
+    .orbit-flow {
+      stroke-dasharray: 26 14;
+      animation: orbitDashFlow 3.4s linear infinite;
     }
 
+    .orbit-flow-slow {
+      stroke-dasharray: 42 20;
+      animation: orbitDashFlow 5.2s linear infinite reverse;
+    }
+
+    /* Tickets match the reference image: crisp white/silver body + dark green header + perforated edge */
     .hero-ref-ticket {
       position: absolute;
-      width: 182px;
-      background: linear-gradient(145deg, rgba(241, 245, 249, 0.96), rgba(226, 232, 240, 0.92));
+      left: 50%;
+      top: 58%;
+      width: 174px;
+      margin-left: -87px;
+      margin-top: -46px;
+      background: linear-gradient(150deg, rgba(248, 250, 252, 0.97), rgba(226, 232, 240, 0.94));
       color: #06140E;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), 0 0 20px rgba(16, 185, 129, 0.22);
-      border-radius: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.58), 0 0 22px rgba(16, 185, 129, 0.25);
+      border-radius: 0.85rem;
       overflow: hidden;
       cursor: pointer;
       will-change: transform, opacity;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .hero-ref-ticket:hover,
     .hero-ref-ticket:focus-visible {
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.7), 0 0 28px rgba(250, 204, 21, 0.45);
+      border-color: #FACC15;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.78), 0 0 30px rgba(250, 204, 21, 0.48);
       outline: none;
-      z-index: 42 !important;
     }
 
     .hero-ref-ticket-hdr {
-      background: #14532D;
+      background: linear-gradient(90deg, #14532D, #166534);
       color: #FFFFFF;
-      padding: 0.32rem 0.55rem;
+      padding: 0.3rem 0.55rem;
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.02em;
@@ -187,7 +201,9 @@
 
     @media (min-width: 640px) {
       .hero-ref-ticket {
-        width: 210px;
+        width: 212px;
+        margin-left: -106px;
+        margin-top: -50px;
       }
       .hero-ref-ticket-hdr {
         font-size: 10px;
@@ -200,17 +216,17 @@
       background: #FFFFFF;
       color: #06140E;
       border-radius: 0.85rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 14px rgba(16, 185, 129, 0.16);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 16px rgba(16, 185, 129, 0.18);
       will-change: transform, opacity;
-      z-index: 32;
+      z-index: 36;
     }
 
     .hero-float-icon {
       position: absolute;
-      color: rgba(52, 211, 153, 0.72);
+      color: rgba(52, 211, 153, 0.76);
       pointer-events: none;
-      z-index: 12;
-      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.35));
+      z-index: 10;
+      filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.38));
     }
 
     .hero-sparkle {
@@ -218,7 +234,6 @@
       color: #FACC15;
       pointer-events: none;
       z-index: 28;
-      opacity: 0.85;
     }
 
     @keyframes subtleDrift {
@@ -232,7 +247,7 @@
 
     @keyframes sparkleTwinkle {
       0%, 100% { opacity: 0.35; transform: scale(0.8); }
-      50% { opacity: 1; transform: scale(1.2); }
+      50% { opacity: 1; transform: scale(1.22); }
     }
 
     .twinkle { animation: sparkleTwinkle 2.8s ease-in-out infinite; }
@@ -396,41 +411,45 @@
           </div>
         </div>
 
-        <!-- RECOMMENDED RIGHT VISUAL: LIVE MAGIC SWIRL + INTRO REVEAL -->
+        <!-- REFERENCE-IMAGE HERO VISUAL: TRUE 3D GLOWING ORBIT + TICKETS -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center">
           <div id="heroMagicStage"
-            class="relative w-full max-w-[490px] h-[440px] sm:h-[510px] flex items-center justify-center select-none overflow-hidden rounded-3xl">
+            class="relative w-full max-w-[500px] h-[440px] sm:h-[515px] flex items-center justify-center select-none overflow-hidden rounded-3xl">
 
             <!-- Subtle Background Grid -->
             <div class="hero-bg-grid absolute inset-0 pointer-events-none z-0"></div>
 
-            <!-- Floating Background Travel Icons -->
-            <i class="ph ph-train hero-float-icon drift-a text-2xl sm:text-3xl" style="top: 12%; left: 16%;"></i>
-            <i class="ph ph-airplane-tilt hero-float-icon drift-b text-2xl sm:text-3xl" style="top: 10%; right: 14%;"></i>
-            <i class="ph ph-clock hero-float-icon drift-c text-2xl" style="top: 52%; right: 5%;"></i>
+            <!-- Floating Background Travel Icons (Train, Flight, Clock) -->
+            <i class="ph ph-train hero-float-icon drift-a text-2xl sm:text-3xl" style="top: 10%; left: 16%;"></i>
+            <i class="ph ph-airplane-tilt hero-float-icon drift-b text-2xl sm:text-3xl" style="top: 9%; right: 14%;"></i>
+            <i class="ph ph-clock hero-float-icon drift-c text-2xl" style="top: 50%; right: 4%;"></i>
             <i class="ph ph-train hero-float-icon drift-b text-xl sm:text-2xl" style="bottom: 24%; left: 4%;"></i>
             <i class="ph ph-airplane-tilt hero-float-icon drift-a text-2xl" style="bottom: 8%; right: 14%;"></i>
 
             <!-- Ambient Sparkles -->
-            <span class="hero-sparkle twinkle text-sm" style="top: 14%; right: 26%;">✦</span>
-            <span class="hero-sparkle twinkle text-xs" style="top: 40%; right: 18%; animation-delay: 0.9s;">✦</span>
-            <span class="hero-sparkle twinkle text-sm" style="bottom: 18%; left: 26%; animation-delay: 1.5s;">✦</span>
+            <span class="hero-sparkle twinkle text-sm" style="top: 13%; right: 26%;">✦</span>
+            <span class="hero-sparkle twinkle text-xs" style="top: 39%; right: 18%; animation-delay: 0.9s;">✦</span>
+            <span class="hero-sparkle twinkle text-sm" style="bottom: 17%; left: 26%; animation-delay: 1.5s;">✦</span>
 
-            <!-- Glowing Ribbon Swirl (Behind the man) -->
-            <svg class="hero-swirl-svg" viewBox="0 0 490 510" fill="none" aria-hidden="true">
-              <path id="swirlBack1" class="swirl-path"
-                d="M245 288 C 120 300, 36 250, 52 195 C 72 130, 210 112, 340 132 C 425 145, 468 188, 445 232"
-                stroke="url(#tmSwirlGrad1)" stroke-width="5" />
+            <!-- BACK HALF of Glowing Emerald/Gold Orbit Ring (Behind the man, z-12) -->
+            <svg class="hero-orbit-svg back" viewBox="0 0 490 220" fill="none" aria-hidden="true">
               <defs>
-                <linearGradient id="tmSwirlGrad1" x1="0" y1="0" x2="490" y2="510" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.15" />
+                <linearGradient id="orbBackGrad" x1="0" y1="110" x2="490" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#10B981" stop-opacity="0.2" />
                   <stop offset="50%" stop-color="#34D399" stop-opacity="0.85" />
-                  <stop offset="100%" stop-color="#FACC15" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#FACC15" stop-opacity="0.55" />
                 </linearGradient>
+                <filter id="orbGlowBack" x="-20%" y="-40%" width="140%" height="180%">
+                  <feGaussianBlur stdDeviation="4.5" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
               </defs>
+              <!-- Upper rear arc (passes behind man's shoulders/torso) -->
+              <path d="M 32 110 A 213 78 0 0 1 458 110" stroke="url(#orbBackGrad)" stroke-width="4" filter="url(#orbGlowBack)" />
+              <path d="M 54 112 A 191 66 0 0 1 436 112" stroke="#6EE7B7" stroke-opacity="0.45" stroke-width="1.6" class="orbit-flow-slow" />
             </svg>
 
-            <!-- Man Holding Mobile (existing photo kept, face stays unobstructed) -->
+            <!-- Man Holding Mobile (z-20) -->
             <div id="centerSubject" class="relative z-20 flex items-center justify-center pointer-events-none">
               <div class="studio-subject-wrap w-[250px] sm:w-[310px] h-[390px] sm:h-[475px] flex items-end justify-center">
                 <img src="./web-images/creator-studio.webp" alt="One Message. Ticket Confirmed on WhatsApp."
@@ -438,70 +457,33 @@
               </div>
             </div>
 
-            <!-- Soft Golden/Mint Phone Screen Glow -->
+            <!-- Warm Golden/Mint Phone Screen Glow (z-25) -->
             <div id="phoneMagicGlow" class="phone-glow-pulse"></div>
 
-            <!-- Glowing Ribbon Swirl (In front of the man's lower torso) -->
-            <svg class="hero-swirl-svg front" viewBox="0 0 490 510" fill="none" aria-hidden="true">
-              <path id="swirlFront1" class="swirl-path"
-                d="M245 288 C 155 318, 44 335, 34 388 C 26 432, 165 446, 315 414 C 415 392, 468 345, 456 292"
-                stroke="url(#tmSwirlGrad2)" stroke-width="6" />
+            <!-- FRONT HALF of Glowing Emerald/Gold Orbit Ring (In front of the man's torso, z-26) -->
+            <svg class="hero-orbit-svg front" viewBox="0 0 490 220" fill="none" aria-hidden="true">
               <defs>
-                <linearGradient id="tmSwirlGrad2" x1="40" y1="300" x2="460" y2="430" gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stop-color="#FACC15" stop-opacity="0.7" />
-                  <stop offset="48%" stop-color="#10B981" stop-opacity="0.95" />
-                  <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.2" />
+                <linearGradient id="orbFrontGrad" x1="0" y1="110" x2="490" y2="110" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#34D399" stop-opacity="0.35" />
+                  <stop offset="35%" stop-color="#FACC15" stop-opacity="0.9" />
+                  <stop offset="68%" stop-color="#10B981" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.3" />
                 </linearGradient>
+                <filter id="orbGlowFront" x="-20%" y="-40%" width="140%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="b" />
+                  <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+                </filter>
               </defs>
+              <!-- Lower front arc (sweeps in front of the man's mobile & waist) -->
+              <path d="M 458 110 A 213 78 0 0 1 32 110" stroke="url(#orbFrontGrad)" stroke-width="5.5" stroke-linecap="round" filter="url(#orbGlowFront)" />
+              <path d="M 442 114 A 197 68 0 0 1 48 114" stroke="#FEF08A" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round" class="orbit-flow" />
+              <path d="M 468 106 A 223 86 0 0 1 22 106" stroke="#10B981" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round" class="orbit-flow-slow" />
             </svg>
 
-            <!-- Chat Bubble 1 (Top-Left): Chennai to Madurai? -->
-            <div id="magicBubble1" class="hero-ref-bubble px-3 py-2 text-left rounded-bl-sm"
-              style="top: 22%; left: 4%; max-width: 158px;">
-              <p class="text-[11px] font-display font-bold leading-tight text-forest">Chennai to Madurai?</p>
-              <p class="text-[10px] text-slate-600 font-medium mt-0.5">• 2 Seats</p>
-            </div>
-
-            <!-- Chat Bubble 2 (Middle-Right): Tatkal Confirmed! -->
-            <a id="magicBubble2"
-              href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20need%20help%20with%20a%20Tatkal%20ticket."
-              target="_blank" rel="noopener noreferrer"
-              class="hero-ref-bubble px-3 py-2 flex items-center gap-1.5 hover:scale-105 transition-transform"
-              style="top: 44%; right: 4%;">
-              <span class="text-[11px] font-display font-bold text-forest">Tatkal Confirmed!</span>
-              <span class="text-[11px] font-bold text-emerald-700">✓✓</span>
-            </a>
-
-            <!-- Chat Bubble 3 (Bottom-Left): E-Ticket PDF Sent -->
-            <div id="magicBubble3" class="hero-ref-bubble px-3 py-2 flex items-center gap-1.5"
-              style="bottom: 14%; left: 5%;">
-              <span class="text-[11px] font-display font-bold text-forest">E-Ticket PDF Sent</span>
-              <i class="ph ph-file-pdf text-emerald-700 text-sm"></i>
-            </div>
-
-            <!-- Ticket 1 (Top-Right): 12637 Pandian SF Exp -->
-            <div id="magicTicket1" role="button" tabindex="0"
-              onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian SF Exp • Confirmed')"
-              class="hero-ref-ticket z-30" style="top: 19%; right: 2%; transform: rotate(4deg);">
-              <div class="hero-ref-ticket-hdr">12637 Pandian SF Exp</div>
-              <div class="p-2 text-left">
-                <div class="flex items-center justify-between text-[11px] font-display font-extrabold text-forest">
-                  <span>MS 21:40</span>
-                  <i class="ph ph-arrow-right text-emerald-700 text-[10px]"></i>
-                  <span>05:25 MDU</span>
-                </div>
-                <p class="text-[9px] text-slate-600 truncate">Chennai Egmore to Madurai Jn</p>
-                <div class="mt-1.5 pt-1 border-t border-dashed border-slate-300 flex items-center justify-between">
-                  <span class="text-[9px] font-mono font-semibold text-slate-700">Lower Berth</span>
-                  <span class="text-[9px] font-bold bg-emerald-700 text-white px-1.5 py-0.5 rounded-full">✓ Confirmed</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Ticket 2 (Middle-Left): 12606 Pallavan SF Exp -->
-            <div id="magicTicket2" role="button" tabindex="0"
+            <!-- 3 Orbiting Tickets as DIRECT SIBLINGS of #centerSubject (true z-10 behind / z-32 in front) -->
+            <div id="magicTicket0" role="button" tabindex="0"
               onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan SF Exp • Confirmed')"
-              class="hero-ref-ticket z-30" style="top: 39%; left: 1%; transform: rotate(-5deg);">
+              class="hero-ref-ticket">
               <div class="hero-ref-ticket-hdr">12606 Pallavan SF Exp</div>
               <div class="p-2 text-left">
                 <div class="flex items-center justify-between text-[11px] font-display font-extrabold text-forest">
@@ -517,10 +499,27 @@
               </div>
             </div>
 
-            <!-- Ticket 3 (Bottom-Right): 12676 Kovai SF Exp -->
-            <div id="magicTicket3" role="button" tabindex="0"
+            <div id="magicTicket1" role="button" tabindex="0"
+              onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian SF Exp • Confirmed')"
+              class="hero-ref-ticket">
+              <div class="hero-ref-ticket-hdr">12637 Pandian SF Exp</div>
+              <div class="p-2 text-left">
+                <div class="flex items-center justify-between text-[11px] font-display font-extrabold text-forest">
+                  <span>MS 21:40</span>
+                  <i class="ph ph-arrow-right text-emerald-700 text-[10px]"></i>
+                  <span>05:25 MDU</span>
+                </div>
+                <p class="text-[9px] text-slate-600 truncate">Chennai Egmore to Madurai Jn</p>
+                <div class="mt-1.5 pt-1 border-t border-dashed border-slate-300 flex items-center justify-between">
+                  <span class="text-[9px] font-mono font-semibold text-slate-700">Lower Berth</span>
+                  <span class="text-[9px] font-bold bg-emerald-700 text-white px-1.5 py-0.5 rounded-full">✓ Confirmed</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="magicTicket2" role="button" tabindex="0"
               onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai SF Exp • Confirmed')"
-              class="hero-ref-ticket z-30" style="bottom: 11%; right: 2%; transform: rotate(-3deg);">
+              class="hero-ref-ticket">
               <div class="hero-ref-ticket-hdr">12676 Kovai SF Exp</div>
               <div class="p-2 text-left">
                 <div class="flex items-center justify-between text-[11px] font-display font-extrabold text-forest">
@@ -536,9 +535,33 @@
               </div>
             </div>
 
+            <!-- Chat Bubble 1 (Top-Left): Chennai to Madurai? -->
+            <div id="magicBubble1" class="hero-ref-bubble px-3 py-2 text-left rounded-bl-sm drift-a"
+              style="top: 21%; left: 3%; max-width: 158px;">
+              <p class="text-[11px] font-display font-bold leading-tight text-forest">Chennai to Madurai?</p>
+              <p class="text-[10px] text-slate-600 font-medium mt-0.5">• 2 Seats</p>
+            </div>
+
+            <!-- Chat Bubble 2 (Middle-Right): Tatkal Confirmed! -->
+            <a id="magicBubble2"
+              href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20need%20help%20with%20a%20Tatkal%20ticket."
+              target="_blank" rel="noopener noreferrer"
+              class="hero-ref-bubble px-3 py-2 flex items-center gap-1.5 hover:scale-105 transition-transform drift-b"
+              style="top: 43%; right: 3%;">
+              <span class="text-[11px] font-display font-bold text-forest">Tatkal Confirmed!</span>
+              <span class="text-[11px] font-bold text-emerald-700">✓✓</span>
+            </a>
+
+            <!-- Chat Bubble 3 (Bottom-Left): E-Ticket PDF Sent -->
+            <div id="magicBubble3" class="hero-ref-bubble px-3 py-2 flex items-center gap-1.5 drift-c"
+              style="bottom: 13%; left: 5%;">
+              <span class="text-[11px] font-display font-bold text-forest">E-Ticket PDF Sent</span>
+              <i class="ph ph-file-pdf text-emerald-700 text-sm"></i>
+            </div>
+
           </div>
           <p class="text-xs text-slate-400 text-center mt-2">
-            Tap any ticket card to preview confirmed sample
+            Tap any orbiting ticket to preview confirmed sample
           </p>
         </div>
       </div>
@@ -1282,87 +1305,100 @@
       gsap.registerPlugin(ScrollTrigger);
 
       // =========================================================
-      // RECOMMENDED HERO: IDEA 2 (Intro Reveal) + IDEA 1 (Live Float)
+      // REFERENCE-IMAGE HERO: TRUE 3D ORBIT AROUND THE MAN
+      // Tickets pass genuinely BEHIND (z-10) & IN FRONT (z-32)
       // =========================================================
-      (function initHeroMagicSwirl() {
+      (function initHeroOrbitStage() {
         const stage = document.getElementById('heroMagicStage');
         const glow = document.getElementById('phoneMagicGlow');
-        const swirlBack = document.getElementById('swirlBack1');
-        const swirlFront = document.getElementById('swirlFront1');
-        const b1 = document.getElementById('magicBubble1');
-        const b2 = document.getElementById('magicBubble2');
-        const b3 = document.getElementById('magicBubble3');
-        const t1 = document.getElementById('magicTicket1');
-        const t2 = document.getElementById('magicTicket2');
-        const t3 = document.getElementById('magicTicket3');
+        const tickets = [
+          document.getElementById('magicTicket0'),
+          document.getElementById('magicTicket1'),
+          document.getElementById('magicTicket2')
+        ].filter(Boolean);
+        const bubbles = [
+          document.getElementById('magicBubble1'),
+          document.getElementById('magicBubble2'),
+          document.getElementById('magicBubble3')
+        ].filter(Boolean);
 
-        if (!stage || !glow || !t1 || !t2 || !t3) return;
+        if (!stage || !glow || !tickets.length) return;
 
-        // Show final state immediately for reduced-motion users
+        let orbitAngle = 0.25;
+        let isHovered = false;
+        let isVisible = true;
+        let rafId = null;
+        let prevTime = 0;
+
+        tickets.forEach((card) => {
+          card.addEventListener('mouseenter', () => { isHovered = true; });
+          card.addEventListener('mouseleave', () => { isHovered = false; });
+        });
+
+        function layoutTickets() {
+          const isMobile = window.innerWidth < 640;
+          const rx = isMobile ? 108 : 168;
+          const ry = isMobile ? 38 : 56;
+          // Orbit sits on the torso/mobile plane so tickets never cover the man's face
+          const offsetY = isMobile ? 6 : 8;
+
+          tickets.forEach((card, i) => {
+            const theta = orbitAngle + (i * Math.PI * 2) / 3;
+            const x = Math.cos(theta) * rx;
+            const y = Math.sin(theta) * ry + offsetY;
+            const depth = Math.sin(theta); // -1 = behind man, +1 = in front of man
+
+            const scale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.12);
+            const tilt = Math.cos(theta) * -5;
+            const opacity = 0.66 + (depth + 1) * 0.17;
+            // #centerSubject is z-20 -> behind is z-10, in front is z-32
+            const zIdx = depth > 0 ? 32 : 10;
+
+            card.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotate(${tilt.toFixed(2)}deg)`;
+            card.style.zIndex = zIdx;
+            card.style.opacity = opacity.toFixed(2);
+          });
+        }
+
+        function tickOrbit(now = 0) {
+          if (!isVisible) { rafId = null; return; }
+          const dt = prevTime ? Math.min(3, (now - prevTime) / 16.67) : 1;
+          prevTime = now;
+          if (!isHovered && !prefersReducedMotion) {
+            orbitAngle += 0.0068 * dt;
+          }
+          layoutTickets();
+          rafId = requestAnimationFrame(tickOrbit);
+        }
+
+        layoutTickets();
+
         if (prefersReducedMotion) {
-          gsap.set([swirlBack, swirlFront], { strokeDashoffset: 0 });
-          gsap.set(glow, { opacity: 0.65, scale: 1 });
-          gsap.set([b1, b2, b3, t1, t2, t3], { opacity: 1, scale: 1, x: 0, y: 0 });
+          gsap.set(glow, { opacity: 0.72, scale: 1 });
+          gsap.set(bubbles, { opacity: 1, scale: 1 });
           return;
         }
 
-        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        // Intro pulse & bubble pop-in
+        gsap.fromTo(glow,
+          { opacity: 0.4, scale: 0.75 },
+          { opacity: 0.92, scale: 1.12, duration: 2.2, repeat: -1, yoyo: true, ease: 'sine.inOut' }
+        );
+        gsap.fromTo(bubbles,
+          { opacity: 0, scale: 0.72, y: 12 },
+          { opacity: 1, scale: 1, y: 0, duration: 0.55, stagger: 0.22, delay: 0.25, ease: 'back.out(1.6)' }
+        );
 
-        // Initial states
-        gsap.set(glow, { opacity: 0, scale: 0.4 });
-        gsap.set([swirlBack, swirlFront], { strokeDashoffset: 620 });
-        gsap.set([b1, b2, b3], { opacity: 0, scale: 0.72, y: 12 });
-        gsap.set(t1, { opacity: 0, scale: 0.85, x: 32, y: -14 });
-        gsap.set(t2, { opacity: 0, scale: 0.85, x: -32, y: 10 });
-        gsap.set(t3, { opacity: 0, scale: 0.85, x: 32, y: 18 });
+        // Pause orbit when scrolled off-screen to save CPU/battery
+        new IntersectionObserver((entries) => {
+          isVisible = entries[0].isIntersecting;
+          if (isVisible && !rafId) {
+            prevTime = 0;
+            rafId = requestAnimationFrame(tickOrbit);
+          }
+        }).observe(stage);
 
-        // 1) Soft golden/mint phone flash & pulse
-        tl.to(glow, { opacity: 0.92, scale: 1.15, duration: 0.75, ease: 'power2.out' }, 0.1)
-          .to(glow, { opacity: 0.58, scale: 0.95, duration: 0.6, ease: 'power2.inOut' }, 0.85);
-
-        // 2) Chat bubble 1 ("Chennai to Madurai?") pops up
-        tl.to(b1, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.6)' }, 0.45);
-
-        // 3) Glowing ribbon swirls draw around the man
-        tl.to([swirlBack, swirlFront], { strokeDashoffset: 0, duration: 1.15, ease: 'power2.inOut', stagger: 0.15 }, 0.6);
-
-        // 4) Tickets slide & settle into their exact positions
-        tl.to(t2, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.65, ease: 'back.out(1.25)' }, 1.0)
-          .to(t1, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.65, ease: 'back.out(1.25)' }, 1.2)
-          .to(t3, { opacity: 1, scale: 1, x: 0, y: 0, duration: 0.65, ease: 'back.out(1.25)' }, 1.4);
-
-        // 5) "Tatkal Confirmed!" & "E-Ticket PDF Sent" bubbles pop up
-        tl.to(b2, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.6)' }, 1.7)
-          .to(b3, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: 'back.out(1.6)' }, 1.95);
-
-        // Continuous Idea 1: gentle phone glow pulse + anti-gravity float after reveal
-        tl.add(() => {
-          gsap.to(glow, {
-            opacity: 0.85,
-            scale: 1.1,
-            duration: 2.4,
-            repeat: -1,
-            yoyo: true,
-            ease: 'sine.inOut'
-          });
-          gsap.to([t1, b1], { y: -7, duration: 3.1, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-          gsap.to([t2, b2], { y: 7, duration: 3.6, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-          gsap.to([t3, b3], { y: -6, duration: 3.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
-        });
-
-        // Subtle desktop mouse parallax depth
-        if (window.innerWidth >= 768) {
-          stage.addEventListener('mousemove', (e) => {
-            const rect = stage.getBoundingClientRect();
-            const mx = (e.clientX - rect.left) / rect.width - 0.5;
-            const my = (e.clientY - rect.top) / rect.height - 0.5;
-            gsap.to([t1, t2, t3], { x: mx * 12, duration: 0.4, overwrite: 'auto' });
-            gsap.to([b1, b2, b3], { x: -mx * 10, duration: 0.4, overwrite: 'auto' });
-          });
-          stage.addEventListener('mouseleave', () => {
-            gsap.to([t1, t2, t3, b1, b2, b3], { x: 0, duration: 0.5, overwrite: 'auto' });
-          });
-        }
+        rafId = requestAnimationFrame(tickOrbit);
       })();
 
       // Universal Fade-Up Reveal
