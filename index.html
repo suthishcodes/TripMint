@@ -150,8 +150,8 @@
 
     .hero-orbit-ticket {
       position: absolute;
-      left: 0;
-      top: 0;
+      left: 50%;
+      top: 56%;
       width: 196px;
       margin-left: -98px;
       margin-top: -46px;
@@ -389,75 +389,70 @@
               </div>
             </div>
 
-            <!-- Percentage-based Phone Anchor: glow, soft flash, and 3 orbiting tickets all originate here -->
+            <!-- Percentage-based Phone Anchor: glow & soft flash sit at the phone position -->
             <div id="phoneAnchor" class="phone-anchor z-30">
               <div id="phoneGlow" class="phone-glow-soft"></div>
               <div id="phoneFlash" class="phone-flash-burst"></div>
+            </div>
 
-              <!-- Ticket Card 0: Pallavan SF Exp -->
-              <div id="heroTicket0" role="button" tabindex="0"
-                onclick="openTicketProofModal('./web-images/ticket-pallavan.webp', '12606 Pallavan SF Exp • Confirmed')"
-                class="hero-orbit-ticket">
-                <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
-                  <span class="font-display font-extrabold text-xs text-white truncate">12606 Pallavan SF Exp</span>
-                  <span class="inline-flex items-center gap-0.5 text-[10px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
-                    <i class="ph ph-check"></i> Confirmed
-                  </span>
-                </div>
-                <div class="flex items-center justify-between text-xs font-display font-bold text-white">
-                  <span>TPJ 06:55</span>
-                  <i class="ph ph-arrow-right text-mintBright text-xs"></i>
-                  <span>12:15 MS</span>
-                </div>
-                <p class="text-[10px] text-slate-300 mt-0.5 truncate">Tiruchirappalli → Chennai Egmore</p>
-                <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[10px]">
-                  <span class="font-mono text-slate-300">PNR: 100934XXXX</span>
-                  <span class="text-gold font-bold">D6, 30 Window</span>
-                </div>
+            <!-- 3 Orbiting Tickets as DIRECT SIBLINGS of #centerSubject for true front/back 3D z-index depth -->
+            <div id="heroTicket0" role="button" tabindex="0" aria-label="Preview 12606 Pallavan SF Exp ticket"
+              class="hero-orbit-ticket">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-xs text-white truncate">12606 Pallavan SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[10px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
               </div>
-
-              <!-- Ticket Card 1: Pandian SF Exp -->
-              <div id="heroTicket1" role="button" tabindex="0"
-                onclick="openTicketProofModal('./web-images/ticket-pandian.webp', '12637 Pandian SF Exp • Confirmed')"
-                class="hero-orbit-ticket">
-                <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
-                  <span class="font-display font-extrabold text-xs text-white truncate">12637 Pandian SF Exp</span>
-                  <span class="inline-flex items-center gap-0.5 text-[10px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
-                    <i class="ph ph-check"></i> Confirmed
-                  </span>
-                </div>
-                <div class="flex items-center justify-between text-xs font-display font-bold text-white">
-                  <span>MS 21:40</span>
-                  <i class="ph ph-arrow-right text-mintBright text-xs"></i>
-                  <span>05:25 MDU</span>
-                </div>
-                <p class="text-[10px] text-slate-300 mt-0.5 truncate">Chennai Egmore → Madurai Jn</p>
-                <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[10px]">
-                  <span class="font-mono text-slate-300">PNR: 414886XXXX</span>
-                  <span class="text-gold font-bold">Sleeper • Lower</span>
-                </div>
+              <div class="flex items-center justify-between text-xs font-display font-bold text-white">
+                <span>TPJ 06:55</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>12:15 MS</span>
               </div>
+              <p class="text-[10px] text-slate-300 mt-0.5 truncate">Tiruchirappalli → Chennai Egmore</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[10px]">
+                <span class="font-mono text-slate-300">PNR: 100934XXXX</span>
+                <span class="text-gold font-bold">D6, 30 Window</span>
+              </div>
+            </div>
 
-              <!-- Ticket Card 2: Kovai SF Exp -->
-              <div id="heroTicket2" role="button" tabindex="0"
-                onclick="openTicketProofModal('./web-images/ticket-kovai.webp', '12676 Kovai SF Exp • Confirmed')"
-                class="hero-orbit-ticket">
-                <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
-                  <span class="font-display font-extrabold text-xs text-white truncate">12676 Kovai SF Exp</span>
-                  <span class="inline-flex items-center gap-0.5 text-[10px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
-                    <i class="ph ph-check"></i> Confirmed
-                  </span>
-                </div>
-                <div class="flex items-center justify-between text-xs font-display font-bold text-white">
-                  <span>MAP 18:30</span>
-                  <i class="ph ph-arrow-right text-mintBright text-xs"></i>
-                  <span>22:45 MAS</span>
-                </div>
-                <p class="text-[10px] text-slate-300 mt-0.5 truncate">Morappur → Mgr Chennai Ctl</p>
-                <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[10px]">
-                  <span class="font-mono text-slate-300">PNR: 700850XXXX</span>
-                  <span class="text-gold font-bold">CC • Window + Aisle</span>
-                </div>
+            <div id="heroTicket1" role="button" tabindex="0" aria-label="Preview 12637 Pandian SF Exp ticket"
+              class="hero-orbit-ticket">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-xs text-white truncate">12637 Pandian SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[10px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-xs font-display font-bold text-white">
+                <span>MS 21:40</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>05:25 MDU</span>
+              </div>
+              <p class="text-[10px] text-slate-300 mt-0.5 truncate">Chennai Egmore → Madurai Jn</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[10px]">
+                <span class="font-mono text-slate-300">PNR: 414886XXXX</span>
+                <span class="text-gold font-bold">Sleeper • Lower</span>
+              </div>
+            </div>
+
+            <div id="heroTicket2" role="button" tabindex="0" aria-label="Preview 12676 Kovai SF Exp ticket"
+              class="hero-orbit-ticket">
+              <div class="flex items-center justify-between gap-1.5 pb-1.5 mb-1.5 border-b border-white/10">
+                <span class="font-display font-extrabold text-xs text-white truncate">12676 Kovai SF Exp</span>
+                <span class="inline-flex items-center gap-0.5 text-[10px] font-bold bg-mint text-white px-1.5 py-0.5 rounded-full shrink-0">
+                  <i class="ph ph-check"></i> Confirmed
+                </span>
+              </div>
+              <div class="flex items-center justify-between text-xs font-display font-bold text-white">
+                <span>MAP 18:30</span>
+                <i class="ph ph-arrow-right text-mintBright text-xs"></i>
+                <span>22:45 MAS</span>
+              </div>
+              <p class="text-[10px] text-slate-300 mt-0.5 truncate">Morappur → Mgr Chennai Ctl</p>
+              <div class="mt-1.5 pt-1.5 border-t border-dashed border-white/15 flex items-center justify-between text-[10px]">
+                <span class="font-mono text-slate-300">PNR: 700850XXXX</span>
+                <span class="text-gold font-bold">CC • Window + Aisle</span>
               </div>
             </div>
 
@@ -1254,17 +1249,78 @@
         if (!glow || !flash || !tickets.length || !endCard) return;
 
         let activeTimeline = null;
+        let previewTween = null;
+        let resumeDelay = null;
+        let isOrbiting = false;
+        let isPreviewing = false;
+
+        function clearPreviewTimers() {
+          if (previewTween) { previewTween.kill(); previewTween = null; }
+          if (resumeDelay) { resumeDelay.kill(); resumeDelay = null; }
+          isPreviewing = false;
+        }
 
         function showEndStateImmediate() {
+          clearPreviewTimers();
+          isOrbiting = false;
           gsap.set(glow, { opacity: 0.4, scale: 0.9 });
           gsap.set(flash, { opacity: 0, scale: 0.2 });
-          gsap.set(tickets, { opacity: 0, scale: 0.15, x: 0, y: 0 });
+          gsap.set(tickets, { opacity: 0, scale: 0.15, x: 0, y: 0, zIndex: 10 });
           gsap.set(endCard, { opacity: 1, y: 0, scale: 1 });
           endCard.classList.add('is-active');
         }
 
+        // Click-to-preview while orbiting: pause -> bring to front -> wait 1s -> return -> resume
+        function handleTicketClick(card) {
+          if (!isOrbiting || isPreviewing || !activeTimeline || prefersReducedMotion) return;
+          isPreviewing = true;
+          activeTimeline.pause();
+
+          const isMobile = window.innerWidth < 640;
+          const saved = {
+            x: gsap.getProperty(card, 'x'),
+            y: gsap.getProperty(card, 'y'),
+            scale: gsap.getProperty(card, 'scale'),
+            opacity: gsap.getProperty(card, 'opacity'),
+            zIndex: gsap.getProperty(card, 'zIndex')
+          };
+
+          gsap.set(card, { zIndex: 45 });
+          previewTween = gsap.to(card, {
+            x: 0,
+            y: isMobile ? -10 : -16,
+            scale: isMobile ? 0.96 : 1.12,
+            opacity: 1,
+            duration: 0.28,
+            ease: 'power2.out',
+            onComplete: () => {
+              resumeDelay = gsap.delayedCall(1.0, () => {
+                previewTween = gsap.to(card, {
+                  x: saved.x,
+                  y: saved.y,
+                  scale: saved.scale,
+                  opacity: saved.opacity,
+                  duration: 0.32,
+                  ease: 'power2.inOut',
+                  onComplete: () => {
+                    gsap.set(card, { zIndex: saved.zIndex });
+                    isPreviewing = false;
+                    if (activeTimeline) activeTimeline.resume();
+                  }
+                });
+              });
+            }
+          });
+        }
+
+        tickets.forEach((card) => {
+          card.addEventListener('click', () => handleTicketClick(card));
+        });
+
         function playSequence() {
+          clearPreviewTimers();
           if (activeTimeline) activeTimeline.kill();
+          isOrbiting = false;
 
           if (prefersReducedMotion) {
             showEndStateImmediate();
@@ -1272,9 +1328,9 @@
           }
 
           const isMobile = window.innerWidth < 640;
-          const rx = isMobile ? 96 : 158;
-          const ry = isMobile ? 42 : 56;
-          // Lower-body / torso orbit center so tickets never cover the man's face
+          const rx = isMobile ? 96 : 162;
+          const ry = isMobile ? 42 : 58;
+          // Lower-body / torso orbit center so tickets stay clear of the man's face
           const orbitCenterY = isMobile ? 28 : 34;
 
           endCard.classList.remove('is-active');
@@ -1290,10 +1346,11 @@
               const theta = orbitState.angle + (i * Math.PI * 2) / 3;
               const x = Math.cos(theta) * rx;
               const y = Math.sin(theta) * ry + orbitCenterY;
-              const depth = Math.sin(theta); // -1 back, +1 front
-              const scale = (isMobile ? 0.72 : 0.82) + (depth + 1) * (isMobile ? 0.12 : 0.11);
-              const opacity = 0.78 + (depth + 1) * 0.11;
-              const zIdx = depth > 0 ? 34 : 15;
+              const depth = Math.sin(theta); // -1 = behind the man, +1 = in front of the man
+              const scale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.13);
+              const opacity = 0.68 + (depth + 1) * 0.16;
+              // #centerSubject is z-20 -> behind is z-10, in front is z-34
+              const zIdx = depth > 0 ? 34 : 10;
 
               gsap.set(card, { x, y, scale, opacity, zIndex: zIdx });
             });
@@ -1327,25 +1384,30 @@
             const theta = (i * Math.PI * 2) / 3;
             const targetX = Math.cos(theta) * rx;
             const targetY = Math.sin(theta) * ry + orbitCenterY;
-            const targetScale = isMobile ? 0.76 : 0.88;
+            const depth = Math.sin(theta);
+            const targetScale = (isMobile ? 0.68 : 0.78) + (depth + 1) * (isMobile ? 0.14 : 0.13);
+            const targetZ = depth > 0 ? 34 : 10;
 
             activeTimeline.to(card, {
               x: targetX,
               y: targetY,
               scale: targetScale,
-              opacity: 1,
+              opacity: 0.68 + (depth + 1) * 0.16,
               duration: 0.55,
-              ease: 'back.out(1.25)'
+              ease: 'back.out(1.25)',
+              onStart: () => gsap.set(card, { zIndex: targetZ })
             }, 1.5 + i * 0.22);
           });
 
-          // 4) 2.5 - 5.0s: One full 3D orbit around the man (lower torso plane, face stays clear)
+          // 4) 2.5 - 5.0s: One full 3D orbit around the man (behind & in front of #centerSubject)
+          activeTimeline.add(() => { isOrbiting = true; }, 2.5);
           activeTimeline.to(orbitState, {
             angle: Math.PI * 2,
             duration: 2.5,
             ease: 'sine.inOut',
             onUpdate: updateOrbitPositions
           }, 2.5);
+          activeTimeline.add(() => { isOrbiting = false; }, 5.0);
 
           // 5) 5.0 - 6.5s: Tickets shrink & fly back into the phone with a small glow
           tickets.forEach((card, i) => {
@@ -1355,7 +1417,8 @@
               scale: 0.14,
               opacity: 0,
               duration: 0.72,
-              ease: 'power3.in'
+              ease: 'power3.in',
+              onStart: () => gsap.set(card, { zIndex: 28 })
             }, 5.0 + i * 0.16);
           });
 
