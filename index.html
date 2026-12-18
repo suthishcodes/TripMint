@@ -97,14 +97,15 @@
     }
 
     /* ========================================================= */
-    /* HERO 24FPS IMAGE SEQUENCE CANVAS (PRO CINEMATIC)          */
+    /* HERO 24FPS IMAGE SEQUENCE CANVAS (VERTICAL 9:16 + BLEND)  */
     /* ========================================================= */
     .hero-canvas-frame {
       position: relative;
       width: 100%;
-      max-width: 620px;
+      max-width: 390px;
+      aspect-ratio: 9 / 14;
       margin: 0 auto;
-      overflow: visible;
+      overflow: hidden;
       background: transparent;
       border: none;
       box-shadow: none;
@@ -117,17 +118,17 @@
     .hero-canvas-frame::before {
       content: "";
       position: absolute;
-      inset: 10% 8%;
+      inset: 12% 10%;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(16, 185, 129, 0.28) 0%, rgba(250, 204, 21, 0.08) 45%, transparent 72%);
-      filter: blur(42px);
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.24) 0%, rgba(250, 204, 21, 0.06) 45%, transparent 72%);
+      filter: blur(46px);
       z-index: 0;
       pointer-events: none;
       animation: heroAmbientPulse 5s ease-in-out infinite;
     }
 
     @keyframes heroAmbientPulse {
-      0%, 100% { transform: scale(0.96); opacity: 0.75; }
+      0%, 100% { transform: scale(0.96); opacity: 0.72; }
       50% { transform: scale(1.06); opacity: 1; }
     }
 
@@ -135,13 +136,15 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      height: auto;
+      height: 100%;
       display: block;
-      mix-blend-mode: screen;
-      filter: contrast(1.18) brightness(0.96) saturate(1.08);
-      /* Soft edge blend so it merges seamlessly with the hero background */
-      -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 58%, transparent 100%);
-      mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 58%, transparent 100%);
+      object-fit: cover;
+      object-position: center top;
+      mix-blend-mode: lighten;
+      filter: contrast(1.22) brightness(0.9) saturate(1.1);
+      /* Deep radial fade so all 4 edges dissolve completely into #06140E */
+      -webkit-mask-image: radial-gradient(ellipse 74% 82% at 50% 48%, #000 44%, rgba(0,0,0,0.45) 70%, transparent 98%);
+      mask-image: radial-gradient(ellipse 74% 82% at 50% 48%, #000 44%, rgba(0,0,0,0.45) 70%, transparent 98%);
       will-change: transform;
     }
 
@@ -223,7 +226,7 @@
 
       <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
         target="_blank" rel="noopener noreferrer"
-        class="hidden md:inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
+        class="hidden md:flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
         <span class="rounded-full p-0.5 flex items-center justify-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path fill="#25D366"
