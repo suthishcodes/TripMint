@@ -102,23 +102,20 @@
     .hero-canvas-frame {
       position: relative;
       width: 100%;
-      max-width: 560px;
-      aspect-ratio: 16 / 9;
-      border-radius: 1.5rem;
       overflow: hidden;
-      background: #06140E;
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), 0 0 40px rgba(16, 185, 129, 0.18);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      border-radius: 0;
     }
 
     #heroCanvas {
       width: 100%;
-      height: 100%;
+      height: auto;
       display: block;
-      object-fit: cover;
       /* Soft edge blend so it merges smoothly with the dark green hero background */
-      -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 72%, transparent 100%);
-      mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 72%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 76%, transparent 100%);
+      mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 76%, transparent 100%);
     }
 
     .bg-mint.text-white {
