@@ -113,9 +113,11 @@
       width: 100%;
       height: auto;
       display: block;
-      /* Soft edge blend so it merges smoothly with the dark green hero background */
-      -webkit-mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 76%, transparent 100%);
-      mask-image: radial-gradient(ellipse 94% 94% at 50% 50%, #000 76%, transparent 100%);
+      mix-blend-mode: screen;
+      filter: contrast(1.16) brightness(0.95);
+      /* Soft edge blend so it merges seamlessly with the hero background */
+      -webkit-mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 58%, transparent 100%);
+      mask-image: radial-gradient(ellipse 88% 88% at 50% 50%, #000 58%, transparent 100%);
     }
 
     .bg-mint.text-white {
@@ -177,8 +179,13 @@
       </nav>
 
       <details class="md:hidden relative" id="mobileMenuDetails">
-        <summary class="list-none cursor-pointer px-3 py-2 text-sm border border-white/20 rounded-full hover:bg-white/10 transition">
-          Menu
+        <summary aria-label="Open menu"
+          class="list-none cursor-pointer p-2.5 text-white border border-white/20 rounded-xl hover:bg-white/10 transition flex items-center justify-center min-h-[44px] min-w-[44px]">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
         </summary>
         <nav class="absolute right-0 mt-2 w-48 bg-forest border border-white/15 rounded-xl p-3 text-sm shadow-2xl">
           <a href="#why-tripmint" class="block py-2 hover:text-mintBright" onclick="this.closest('details').open=false">Why TripMint</a>
@@ -191,7 +198,7 @@
 
       <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
         target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
+        class="hidden md:inline-flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
         <span class="rounded-full p-0.5 flex items-center justify-center">
           <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path fill="#25D366"
@@ -233,12 +240,6 @@
 
       <div class="max-w-6xl mx-auto w-full grid lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
         <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="flex justify-center lg:justify-start mb-4">
-            <div class="inline-flex items-center gap-3 px-4 py-2 rounded-2xl bg-forestCard/90 border border-mintBright/25 tm-logo-hover tm-logo-float">
-              <img src="./tripmint/tripmint-logo.png" alt="TripMint Official Brand Logo" class="h-10 sm:h-12 w-auto tm-logo-img tm-logo-glow" />
-            </div>
-          </div>
-
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-mint/15 border border-mintBright/30 text-mintBright text-xs font-semibold tracking-wide uppercase mb-5">
             <span class="w-2 h-2 rounded-full bg-mintBright animate-ping"></span>
             Human-Assisted Train, Tatkal &amp; Flight Bookings
