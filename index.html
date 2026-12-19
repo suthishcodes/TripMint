@@ -165,6 +165,159 @@
     ::-webkit-scrollbar-track { background: #06140E; }
     ::-webkit-scrollbar-thumb { background: #16A34A; border-radius: 999px; }
 
+    /* Verified Ticket Proof Modal Styling (Self-contained, zero missing Tailwind utilities) */
+    .tm-proof-modal-box {
+      background: #0B1F16;
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      border-radius: 24px;
+      max-width: 430px;
+      width: 100%;
+      padding: 18px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+    }
+    .tm-proof-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .tm-proof-topbar-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      color: #FFFFFF;
+    }
+    .tm-proof-topbar-title span:last-child {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .tm-ticket-sheet {
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+    }
+    .tm-ticket-header {
+      background: linear-gradient(135deg, #06140E 0%, #0D2E20 100%);
+      color: #FFFFFF;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #10B981;
+    }
+    .tm-ticket-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .tm-ticket-kicker {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #34D399;
+      line-height: 1.2;
+    }
+    .tm-ticket-train {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      color: #FFFFFF;
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+    .tm-ticket-badge {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6EE7B7;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .tm-ticket-body {
+      padding: 18px 20px;
+      color: #0F172A;
+    }
+    .tm-ticket-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tm-ticket-time {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+    .tm-ticket-pnr-box {
+      background: #F1F5F9;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .tm-ticket-pax-row {
+      padding: 12px 0;
+      border-top: 1px dashed #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .tm-seat-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      color: #065F46;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .tm-confirmed-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #047857;
+      white-space: nowrap;
+    }
+    .tm-confirmed-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #059669;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -1041,18 +1194,18 @@
   <!-- Ticket Proof Modal (Self-Contained High-Res Digital E-Ticket Proof) -->
   <div id="ticketProofModal" role="dialog" aria-modal="true" aria-labelledby="ticketProofTitle" onclick="closeTicketProofModal()"
     class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-forestCard border border-mintBright/40 rounded-3xl max-w-md w-full p-5 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-mintBright"></span>
-          <span id="ticketProofTitle" class="font-display font-bold text-sm text-white">Verified Confirmation</span>
+    <div onclick="event.stopPropagation()" class="tm-proof-modal-box">
+      <div class="tm-proof-topbar">
+        <div class="tm-proof-topbar-title">
+          <span class="w-2 h-2 rounded-full bg-mintBright shrink-0"></span>
+          <span id="ticketProofTitle">Verified Confirmation</span>
         </div>
         <button type="button" onclick="closeTicketProofModal()" aria-label="Close Ticket Preview"
-          class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">
+          class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20 shrink-0">
           <i class="ph ph-x"></i>
         </button>
       </div>
-      <div id="ticketProofCard" class="bg-white text-forest rounded-2xl overflow-hidden shadow-xl">
+      <div id="ticketProofCard" class="tm-ticket-sheet">
         <!-- Populated dynamically on click -->
       </div>
     </div>
@@ -1327,16 +1480,16 @@
       const t = CONFIRMED_TICKET_DATA[key] || CONFIRMED_TICKET_DATA.vaigai;
       document.getElementById('ticketProofTitle').textContent = t.title;
       const paxHtml = t.passengers.map(p => `
-        <div class="py-3 border-t border-slate-200 flex items-center justify-between">
+        <div class="tm-ticket-pax-row">
           <div>
-            <p class="font-bold text-sm text-slate-900">${p.label}</p>
-            <div class="flex items-center gap-2 mt-1">
-              <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-800 font-mono font-bold text-xs">${p.seat}</span>
-              <span class="text-xs text-slate-600">${p.pref}</span>
+            <p style="font-weight:700;font-size:14px;color:#0F172A;margin:0;">${p.label}</p>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:4px;">
+              <span class="tm-seat-pill">${p.seat}</span>
+              <span style="font-size:12px;color:#475569;">${p.pref}</span>
             </div>
           </div>
-          <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
-            <span class="w-4 h-4 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-[10px]">✓</span>
+          <span class="tm-confirmed-pill">
+            <span class="tm-confirmed-dot">✓</span>
             ${p.status}
           </span>
         </div>
@@ -1345,47 +1498,50 @@
       const waMsg = encodeURIComponent('Hi TripMint! I want to book a similar ticket like ' + t.train);
 
       document.getElementById('ticketProofCard').innerHTML = `
-        <div class="bg-forest text-white px-5 py-3.5 flex items-center justify-between">
-          <div>
-            <p class="text-[10px] uppercase tracking-wider text-mintBright font-bold">TripMint Verified E-Ticket</p>
-            <h4 class="font-display font-extrabold text-base text-white mt-0.5">${t.train}</h4>
+        <div class="tm-ticket-header">
+          <div class="tm-ticket-header-left">
+            <img src="./tripmint/tripmint-logo.png" alt="TripMint" style="height:30px;width:auto;object-fit:contain;flex-shrink:0;" />
+            <div style="min-width:0;">
+              <p class="tm-ticket-kicker">Verified E-Ticket</p>
+              <h4 class="tm-ticket-train">${t.train}</h4>
+            </div>
           </div>
-          <span class="px-2.5 py-1 rounded-full bg-mintBright/20 text-mintBright text-[11px] font-bold">IRCTC OK</span>
+          <span class="tm-ticket-badge">✓ IRCTC OK</span>
         </div>
-        <div class="p-5">
-          <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <div class="tm-ticket-body">
+          <div class="tm-ticket-row" style="font-size:12px;color:#64748B;margin-bottom:4px;">
             <span>${t.depDate}</span>
             <span>${t.arrDate}</span>
           </div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="font-display font-extrabold text-2xl text-slate-900">${t.depTime}</span>
-            <span class="text-xs font-semibold text-slate-400">•— ${t.duration} —•</span>
-            <span class="font-display font-extrabold text-2xl text-slate-900">${t.arrTime}</span>
+          <div class="tm-ticket-row" style="margin-bottom:4px;">
+            <span class="tm-ticket-time">${t.depTime}</span>
+            <span style="font-size:12px;font-weight:600;color:#94A3B8;">•— ${t.duration} —•</span>
+            <span class="tm-ticket-time">${t.arrTime}</span>
           </div>
-          <div class="flex items-center justify-between text-xs font-bold text-slate-800">
-            <span>${t.depCode} <span class="font-normal text-slate-500">${t.depPf}</span></span>
-            <span><span class="font-normal text-slate-500">${t.arrPf}</span> ${t.arrCode}</span>
+          <div class="tm-ticket-row" style="font-size:13px;font-weight:700;color:#1E293B;">
+            <span>${t.depCode} <span style="font-weight:400;color:#64748B;">${t.depPf}</span></span>
+            <span><span style="font-weight:400;color:#64748B;">${t.arrPf}</span> ${t.arrCode}</span>
           </div>
-          <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5 mb-4">
+          <div class="tm-ticket-row" style="font-size:12px;color:#64748B;margin-top:2px;">
             <span>${t.depName}</span>
             <span>${t.arrName}</span>
           </div>
 
-          <div class="bg-slate-100 rounded-xl p-3.5 mb-2 flex items-center justify-between">
+          <div class="tm-ticket-pnr-box">
             <div>
-              <p class="font-mono font-bold text-sm text-slate-900">PNR : ${t.pnr}</p>
-              <p class="text-xs text-slate-600 mt-0.5">${t.travelClass}</p>
+              <p style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;font-size:13px;color:#0F172A;margin:0;">PNR : ${t.pnr}</p>
+              <p style="font-size:12px;color:#475569;margin:2px 0 0;">${t.travelClass}</p>
             </div>
-            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Booked via WhatsApp</span>
+            <span style="font-size:11px;font-weight:700;color:#047857;background:#D1FAE5;padding:4px 10px;border-radius:8px;white-space:nowrap;">WhatsApp Desk</span>
           </div>
 
           ${paxHtml}
 
-          <div class="pt-3 mt-2 border-t border-slate-200 flex items-center justify-between">
-            <span class="text-[11px] text-slate-500">All-inclusive transparent fare</span>
+          <div class="tm-ticket-row" style="padding-top:12px;margin-top:6px;border-top:1px solid #E2E8F0;">
+            <span style="font-size:11px;color:#64748B;">All-inclusive transparent fare</span>
             <a href="https://wa.me/919087996351?text=${waMsg}"
               target="_blank" rel="noopener noreferrer"
-              class="text-xs font-bold text-emerald-700 hover:underline">Book Similar Trip →</a>
+              style="font-size:12px;font-weight:700;color:#047857;text-decoration:none;">Book Similar Trip →</a>
           </div>
         </div>
       `;
