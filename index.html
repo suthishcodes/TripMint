@@ -460,6 +460,36 @@
     @media (max-width: 639px) { .tm-rc-card { min-height: 372px; padding: 0; } .tm-rc-media { height: 152px; } .tm-rc-inner { padding: 6px 18px 18px; } }
     @media (prefers-reduced-motion: reduce) { .tm-rc-media img { transition: none; } }
   </style>
+  <style id="tm-hiw-details-css">
+    .tm-hd { margin-top: 2rem; display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+    @media (max-width: 859px) { .tm-hd { grid-template-columns: 1fr; } }
+    .tm-hd-card { padding: 22px; border-radius: 20px; background: rgba(11,31,22,.78); border: 1px solid rgba(16,185,129,.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+    .tm-hd-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px; color: #fff; margin: 4px 0 12px; }
+    .tm-hd-kicker { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #10B981; }
+    .tm-hd-gold .tm-hd-kicker { color: #FACC15; }
+    .tm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .tm-chip { font-size: 12px; font-weight: 600; padding: 6px 11px; border-radius: 999px; color: #d1fae5; background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.28); }
+    .tm-note { display: flex; gap: 10px; font-size: 12.5px; line-height: 1.55; color: #cbd5e1; padding: 11px 13px; border-radius: 12px; background: rgba(250,204,21,.08); border: 1px solid rgba(250,204,21,.22); margin-bottom: 14px; }
+    .tm-note i { color: #FACC15; font-size: 16px; margin-top: 1px; flex: 0 0 auto; }
+    .tm-note b { color: #fff; }
+    .tm-tpl { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; line-height: 1.6; white-space: pre-wrap; color: #a7f3d0; background: #06140E; border: 1px dashed rgba(16,185,129,.35); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; }
+    .tm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tm-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 12px; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13px; transition: transform .25s ease, background .25s ease, border-color .25s ease; }
+    .tm-btn:hover { transform: translateY(-2px); }
+    .tm-btn-ghost { color: #fff; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2); }
+    .tm-btn-ghost:hover { border-color: #10B981; background: rgba(16,185,129,.15); }
+    .tm-btn-gold { color: #06140E; background: #FACC15; }
+    .tm-btn-gold:hover { background: #fde047; }
+    .tm-know { display: grid; gap: 11px; }
+    .tm-know li { display: flex; gap: 11px; font-size: 13px; line-height: 1.55; color: #cbd5e1; }
+    .tm-know li i { flex: 0 0 auto; font-size: 18px; color: #10B981; margin-top: 1px; }
+    .tm-know li b { color: #fff; }
+    .tm-know li.g i { color: #FACC15; }
+    .tm-flow { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px 10px; margin-top: 1.25rem; font-size: 12px; font-weight: 600; color: #cbd5e1; }
+    .tm-flow span { padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+    .tm-flow i { color: #10B981; }
+    .tm-disc { margin-top: 1rem; text-align: center; font-size: 11.5px; line-height: 1.55; color: #64748b; }
+  </style>
 </head>
 
 <body class="antialiased selection:bg-mintBright selection:text-forest pb-24 md:pb-0">
@@ -904,6 +934,47 @@
           </div>
         </div>
 
+
+        <!-- What to send / Good to know -->
+        <div class="tm-hd reveal-up">
+          <div class="tm-hd-card">
+            <span class="tm-hd-kicker">Step 1 • What to send us</span>
+            <h3>Share these details on WhatsApp</h3>
+            <div class="tm-chips">
+              <span class="tm-chip">From &amp; To</span><span class="tm-chip">Travel date</span><span class="tm-chip">Passenger name</span>
+              <span class="tm-chip">Age &amp; gender</span><span class="tm-chip">Berth / seat preference</span><span class="tm-chip">Class (SL / 3A / 2A / CC)</span><span class="tm-chip">Flight: airline &amp; baggage</span>
+            </div>
+            <div class="tm-note"><i class="ph ph-clock"></i><span><b>Tatkal?</b> Send passenger details at least <b>1 hour before</b> the window opens: by <b>9:00 AM</b> for AC classes and <b>10:00 AM</b> for Sleeper / Non-AC.</span></div>
+            <div class="tm-tpl" id="tmTemplate">Hi TripMint! I need confirmed tickets.
+Mode: Train / Tatkal / Flight
+From:
+To:
+Date:
+Class:
+Passengers (Name, Age, Gender, Berth):</div>
+            <div class="tm-actions">
+              <button type="button" class="tm-btn tm-btn-ghost" onclick="tmCopyTemplate()"><i class="ph ph-copy"></i> Copy message</button>
+              <a class="tm-btn tm-btn-gold" id="tmTplWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/919087996351"><i class="ph ph-whatsapp-logo"></i> Open in WhatsApp</a>
+            </div>
+          </div>
+
+          <div class="tm-hd-card tm-hd-gold">
+            <span class="tm-hd-kicker">Good to know</span>
+            <h3>Fees, payment &amp; after-booking support</h3>
+            <ul class="tm-know">
+              <li><i class="ph ph-receipt"></i><span><b>Clear fee.</b> Official IRCTC / airline fare + a nominal assistance fee = one total, shown in your quote before you pay. <!-- TODO: add your fee range here, e.g. "From ₹xx per passenger" --></span></li>
+              <li class="g"><i class="ph ph-qr-code"></i><span><b>Pay after you approve.</b> You pay via UPI only once you accept the all-inclusive quote.</span></li>
+              <li><i class="ph ph-airplane-in-flight"></i><span><b>Flights.</b> Share airline preference and baggage needs; the airline e-ticket and PNR arrive in the same WhatsApp chat.</span></li>
+              <li class="g"><i class="ph ph-chats-circle"></i><span><b>After booking.</b> Your e-ticket PDF and PNR status come to your chat. Cancellations follow standard IRCTC / airline rules with <b>₹0</b> extra from TripMint.</span></li>
+              <li><i class="ph ph-headset"></i><span><b>Human desk</b> on WhatsApp daily, <b>8 AM – 10 PM</b>, ~10 min average reply.</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tm-flow" aria-label="Typical timeline">
+          <span>Send details · ~30 sec</span><i class="ph ph-arrow-right"></i><span>Get quote · ~10 min avg</span><i class="ph ph-arrow-right"></i><span>Approve &amp; pay (UPI)</span><i class="ph ph-arrow-right"></i><span>E-ticket in chat</span>
+        </div>
+
         <!-- Trust stats strip (count-up) -->
         <div class="tm-stats reveal-up" id="tmStats">
           <div class="tm-stat"><b data-count="10" data-prefix="~" data-suffix=" min">~10 min</b><span>AVG DESK RESPONSE</span></div>
@@ -911,6 +982,7 @@
           <div class="tm-stat"><b data-count="0" data-prefix="₹">₹0</b><span>EXTRA CANCELLATION FEE</span></div>
           <div class="tm-stat"><b data-count="3" data-suffix=" steps">3 steps</b><span>MESSAGE TO E-TICKET</span></div>
           <div class="tm-stats-cta"><a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket." target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo"></i> Start on WhatsApp</a></div>
+          <p class="tm-disc" style="grid-column: 1 / -1;">TripMint is an independent booking-assistance service and is not affiliated with IRCTC or any airline. Fares and availability are subject to IRCTC / airline rules.</p>
         </div>
       </div>
     </section>
@@ -2532,6 +2604,30 @@
       }
       const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 });
       io.observe(box);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const tpl = document.getElementById('tmTemplate');
+      const wa = document.getElementById('tmTplWa');
+      if (!tpl) return;
+      const text = () => tpl.innerText.trim();
+      if (wa) wa.href = 'https://wa.me/919087996351?text=' + encodeURIComponent(text());
+      window.tmCopyTemplate = function () {
+        const t = text();
+        const done = () => { if (typeof showToast === 'function') showToast('Message copied! Paste it on WhatsApp'); };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(t).then(done, fallback);
+        } else { fallback(); }
+        function fallback() {
+          const a = document.createElement('textarea');
+          a.value = t; a.style.position = 'fixed'; a.style.opacity = '0';
+          document.body.appendChild(a); a.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          a.remove();
+        }
+      };
     })();
   </script>
 </body>
