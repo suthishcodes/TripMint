@@ -466,7 +466,7 @@
               </div>
             </div>
             <button type="button"
-              onclick="openTicketProofModal('./web-images/ticket-vaigai.jpg', '12635 Vaigai SF Exp • Confirmed Window Seat')"
+              onclick="openTicketProofModal('vaigai')"
               class="mt-5 w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-mintBright transition flex items-center justify-center gap-1.5">
               <i class="ph ph-ticket"></i> View Confirmation Snapshot
             </button>
@@ -487,7 +487,7 @@
               </div>
             </div>
             <button type="button"
-              onclick="openTicketProofModal('./web-images/ticket-kovai.jpg', '12676 Kovai SF Exp • AC Chair Car Confirmed')"
+              onclick="openTicketProofModal('kovai')"
               class="mt-5 w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-mintBright transition flex items-center justify-center gap-1.5">
               <i class="ph ph-ticket"></i> View Confirmation Snapshot
             </button>
@@ -508,7 +508,7 @@
               </div>
             </div>
             <button type="button"
-              onclick="openTicketProofModal('./web-images/ticket-pandian.jpg', '12637 Pandian SF Exp • Lower Berth Confirmed')"
+              onclick="openTicketProofModal('pandian')"
               class="mt-5 w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gold transition flex items-center justify-center gap-1.5">
               <i class="ph ph-ticket"></i> View Confirmation Snapshot
             </button>
@@ -1038,18 +1038,23 @@
     </a>
   </div>
 
-  <!-- Ticket Proof Modal -->
+  <!-- Ticket Proof Modal (Self-Contained High-Res Digital E-Ticket Proof) -->
   <div id="ticketProofModal" role="dialog" aria-modal="true" aria-labelledby="ticketProofTitle" onclick="closeTicketProofModal()"
     class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div onclick="event.stopPropagation()" class="bg-forestCard border border-mintBright/40 rounded-3xl max-w-sm w-full p-4 shadow-2xl">
-      <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
-        <span id="ticketProofTitle" class="font-display font-bold text-sm text-white">Verified Confirmation</span>
+    <div onclick="event.stopPropagation()" class="bg-forestCard border border-mintBright/40 rounded-3xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-mintBright"></span>
+          <span id="ticketProofTitle" class="font-display font-bold text-sm text-white">Verified Confirmation</span>
+        </div>
         <button type="button" onclick="closeTicketProofModal()" aria-label="Close Ticket Preview"
           class="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-white/20">
           <i class="ph ph-x"></i>
         </button>
       </div>
-      <img id="ticketProofImg" src="" alt="Verified Confirmed Ticket" class="w-full h-auto rounded-2xl border border-white/10" />
+      <div id="ticketProofCard" class="bg-white text-forest rounded-2xl overflow-hidden shadow-xl">
+        <!-- Populated dynamically on click -->
+      </div>
     </div>
   </div>
 
@@ -1254,9 +1259,136 @@
     function closeModal() {
       document.getElementById('legalModal').classList.add('hidden');
     }
-    function openTicketProofModal(src, title) {
-      document.getElementById('ticketProofImg').src = src;
-      document.getElementById('ticketProofTitle').textContent = title;
+    const CONFIRMED_TICKET_DATA = {
+      vaigai: {
+        title: '12635 Vaigai SF Exp • Confirmed Window Seat',
+        train: '12635 Vaigai SF Exp',
+        depDate: 'Sat, 19 Dec',
+        depTime: '13:15',
+        depCode: 'MS',
+        depPf: 'PF 5',
+        depName: 'Chennai Egmore',
+        duration: '7h 20m',
+        arrDate: 'Sat, 19 Dec',
+        arrTime: '20:35',
+        arrCode: 'MDU',
+        arrPf: 'PF 2',
+        arrName: 'Madurai Jn',
+        pnr: '5010196•••',
+        travelClass: 'Second Sitting (Reserved)',
+        passengers: [
+          { label: 'Passenger 1', seat: 'D2, 55', pref: 'Window Side', status: 'Confirmed' }
+        ]
+      },
+      kovai: {
+        title: '12676 Kovai SF Exp • AC Chair Car Confirmed',
+        train: '12676 Kovai SF Exp',
+        depDate: 'Sun, 13 Dec',
+        depTime: '18:30',
+        depCode: 'MAP',
+        depPf: 'PF 2',
+        depName: 'Morappur',
+        duration: '4h 15m',
+        arrDate: 'Sun, 13 Dec',
+        arrTime: '22:45',
+        arrCode: 'MAS',
+        arrPf: 'PF 7',
+        arrName: 'Mgr Chennai Ctl',
+        pnr: '7008508•••',
+        travelClass: 'AC Chair Car (CC)',
+        passengers: [
+          { label: 'Passenger 1', seat: 'C4, 24', pref: 'Window Side', status: 'Confirmed' },
+          { label: 'Passenger 2', seat: 'C4, 23', pref: 'Aisle', status: 'Confirmed' }
+        ]
+      },
+      pandian: {
+        title: '12637 Pandian SF Exp • Tatkal Lower Berth',
+        train: '12637 Pandian SF Exp',
+        depDate: 'Sun, 13 Dec',
+        depTime: '21:40',
+        depCode: 'MS',
+        depPf: 'PF 4',
+        depName: 'Chennai Egmore',
+        duration: '7h 45m',
+        arrDate: 'Mon, 14 Dec',
+        arrTime: '05:25',
+        arrCode: 'MDU',
+        arrPf: 'PF 1',
+        arrName: 'Madurai Jn',
+        pnr: '414886••••',
+        travelClass: 'Sleeper Class (SL) • Tatkal',
+        passengers: [
+          { label: 'Passenger 1', seat: 'S4, 10', pref: 'Lower Berth', status: 'Confirmed' }
+        ]
+      }
+    };
+
+    function openTicketProofModal(key) {
+      const t = CONFIRMED_TICKET_DATA[key] || CONFIRMED_TICKET_DATA.vaigai;
+      document.getElementById('ticketProofTitle').textContent = t.title;
+      const paxHtml = t.passengers.map(p => `
+        <div class="py-3 border-t border-slate-200 flex items-center justify-between">
+          <div>
+            <p class="font-bold text-sm text-slate-900">${p.label}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="px-2 py-0.5 rounded bg-emerald-50 border border-emerald-300 text-emerald-800 font-mono font-bold text-xs">${p.seat}</span>
+              <span class="text-xs text-slate-600">${p.pref}</span>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+            <span class="w-4 h-4 rounded-full bg-emerald-600 text-white inline-flex items-center justify-center text-[10px]">✓</span>
+            ${p.status}
+          </span>
+        </div>
+      `).join('');
+
+      const waMsg = encodeURIComponent('Hi TripMint! I want to book a similar ticket like ' + t.train);
+
+      document.getElementById('ticketProofCard').innerHTML = `
+        <div class="bg-forest text-white px-5 py-3.5 flex items-center justify-between">
+          <div>
+            <p class="text-[10px] uppercase tracking-wider text-mintBright font-bold">TripMint Verified E-Ticket</p>
+            <h4 class="font-display font-extrabold text-base text-white mt-0.5">${t.train}</h4>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-mintBright/20 text-mintBright text-[11px] font-bold">IRCTC OK</span>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+            <span>${t.depDate}</span>
+            <span>${t.arrDate}</span>
+          </div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-display font-extrabold text-2xl text-slate-900">${t.depTime}</span>
+            <span class="text-xs font-semibold text-slate-400">•— ${t.duration} —•</span>
+            <span class="font-display font-extrabold text-2xl text-slate-900">${t.arrTime}</span>
+          </div>
+          <div class="flex items-center justify-between text-xs font-bold text-slate-800">
+            <span>${t.depCode} <span class="font-normal text-slate-500">${t.depPf}</span></span>
+            <span><span class="font-normal text-slate-500">${t.arrPf}</span> ${t.arrCode}</span>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-500 mt-0.5 mb-4">
+            <span>${t.depName}</span>
+            <span>${t.arrName}</span>
+          </div>
+
+          <div class="bg-slate-100 rounded-xl p-3.5 mb-2 flex items-center justify-between">
+            <div>
+              <p class="font-mono font-bold text-sm text-slate-900">PNR : ${t.pnr}</p>
+              <p class="text-xs text-slate-600 mt-0.5">${t.travelClass}</p>
+            </div>
+            <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-lg">Booked via WhatsApp</span>
+          </div>
+
+          ${paxHtml}
+
+          <div class="pt-3 mt-2 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-[11px] text-slate-500">All-inclusive transparent fare</span>
+            <a href="https://wa.me/919087996351?text=${waMsg}"
+              target="_blank" rel="noopener noreferrer"
+              class="text-xs font-bold text-emerald-700 hover:underline">Book Similar Trip →</a>
+          </div>
+        </div>
+      `;
       document.getElementById('ticketProofModal').classList.remove('hidden');
     }
     function closeTicketProofModal() {
