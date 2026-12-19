@@ -426,6 +426,24 @@
       .tm-rc-card, .tm-rc-card::before, .tm-rc-line::after, .tm-rc-cta i { transition: none; }
     }
   </style>
+  <style id="tm-hiw-tighten-css">
+    /* Tighten the empty space around "From WhatsApp Message to E-Ticket" */
+    #how-it-works { padding-top: 4.5rem; padding-bottom: 1.75rem; }
+    #how-it-works .mb-16 { margin-bottom: 2.25rem; }
+    @media (max-width: 639px) { #how-it-works { padding-top: 3.5rem; padding-bottom: 1.25rem; } }
+
+    .tm-stats { margin-top: 2.25rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 18px; border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16,185,129,.10), rgba(250,204,21,.07)); border: 1px solid rgba(255,255,255,.10); }
+    .tm-stat { text-align: center; padding: 6px 4px; }
+    .tm-stat b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 28px; line-height: 1.1; color: #10B981; }
+    .tm-stat:nth-child(even) b { color: #FACC15; }
+    .tm-stat span { display: block; margin-top: 4px; font-size: 11px; letter-spacing: .04em; color: #94a3b8; }
+    .tm-stats-cta { grid-column: 1 / -1; display: flex; justify-content: center; padding-top: 6px; }
+    .tm-stats-cta a { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 12px; background: #FACC15; color: #06140E;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 14px; box-shadow: 0 10px 28px rgba(250,204,21,.25); transition: transform .25s ease, background .25s ease; }
+    .tm-stats-cta a:hover { transform: translateY(-2px) scale(1.03); background: #fde047; }
+    @media (max-width: 639px) { .tm-stats { grid-template-columns: repeat(2, 1fr); } .tm-stat b { font-size: 24px; } }
+  </style>
 </head>
 
 <body class="antialiased selection:bg-mintBright selection:text-forest pb-24 md:pb-0">
@@ -868,6 +886,15 @@
               <span>Ready to Travel</span>
             </div>
           </div>
+        </div>
+
+        <!-- Trust stats strip (count-up) -->
+        <div class="tm-stats reveal-up" id="tmStats">
+          <div class="tm-stat"><b data-count="10" data-prefix="~" data-suffix=" min">~10 min</b><span>AVG DESK RESPONSE</span></div>
+          <div class="tm-stat"><b>8AM–10PM</b><span>DAILY WHATSAPP DESK</span></div>
+          <div class="tm-stat"><b data-count="0" data-prefix="₹">₹0</b><span>EXTRA CANCELLATION FEE</span></div>
+          <div class="tm-stat"><b data-count="3" data-suffix=" steps">3 steps</b><span>MESSAGE TO E-TICKET</span></div>
+          <div class="tm-stats-cta"><a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket." target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo"></i> Start on WhatsApp</a></div>
         </div>
       </div>
     </section>
@@ -2426,6 +2453,29 @@
 
       buildDots();
       startAuto();
+    })();
+  </script>
+
+  <script>
+    (function () {
+      const box = document.getElementById('tmStats');
+      if (!box) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = Array.from(box.querySelectorAll('[data-count]'));
+      function run() {
+        els.forEach((el) => {
+          const end = parseFloat(el.dataset.count), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+          if (reduce) { el.textContent = pre + end + suf; return; }
+          const t0 = performance.now(), dur = 1400;
+          (function f(now) {
+            const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+            el.textContent = pre + Math.round(end * e) + suf;
+            if (k < 1) requestAnimationFrame(f);
+          })(t0);
+        });
+      }
+      const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 });
+      io.observe(box);
     })();
   </script>
 </body>
