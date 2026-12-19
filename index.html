@@ -97,6 +97,15 @@
       filter: drop-shadow(0 0 18px rgba(16, 185, 129, 0.5));
     }
 
+    @keyframes logoFloat {
+      0%, 100% { transform: translate3d(0, 0px, 0); }
+      50% { transform: translate3d(0, -6px, 0); }
+    }
+
+    .tm-logo-float {
+      animation: logoFloat 4.5s ease-in-out infinite;
+    }
+
     .cinema-stage {
       height: 100dvh;
       width: 100%;
@@ -843,7 +852,7 @@
         </div>
 
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-10">
-          <button type="button" onclick="selectRoute('Chennai Egmore (MS)', 'Madurai Jn (MDU)', 'Train / Tatkal')"
+          <button type="button" onclick="selectRoute('Chennai', 'Madurai', 'Train / Tatkal')"
             class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
@@ -851,11 +860,11 @@
             </div>
             <div class="mt-4">
               <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Madurai</h3>
-              <p class="text-xs text-slate-400 mt-1">Pandian, Vaigai &amp; Vande Bharat</p>
+              <p class="text-xs text-slate-400 mt-1">Overnight Express &amp; Vande Bharat</p>
             </div>
           </button>
 
-          <button type="button" onclick="selectRoute('KSR Bengaluru (SBC)', 'MGR Chennai Central (MAS)', 'Train / Flight')"
+          <button type="button" onclick="selectRoute('Bengaluru', 'Chennai', 'Train / Flight')"
             class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright"><i class="ph ph-train"></i> Train &amp; Flight</span>
@@ -867,7 +876,7 @@
             </div>
           </button>
 
-          <button type="button" onclick="selectRoute('Coimbatore Jn (CBE)', 'MGR Chennai Central (MAS)', 'Train / Tatkal')"
+          <button type="button" onclick="selectRoute('Coimbatore', 'Chennai', 'Train / Tatkal')"
             class="route-card text-left glass-card hover:border-mintBright p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-mint/20 text-mintBright"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
@@ -875,11 +884,11 @@
             </div>
             <div class="mt-4">
               <h3 class="font-display font-bold text-lg text-white">Coimbatore ↔ Chennai</h3>
-              <p class="text-xs text-slate-400 mt-1">Kovai, Cheran &amp; Nilagiri Express</p>
+              <p class="text-xs text-slate-400 mt-1">Cheran, Nilagiri &amp; Intercity Express</p>
             </div>
           </button>
 
-          <button type="button" onclick="selectRoute('Chennai Airport (MAA)', 'New Delhi Airport (DEL)', 'Flight')"
+          <button type="button" onclick="selectRoute('Chennai', 'Mumbai / Delhi', 'Flight')"
             class="route-card text-left glass-card hover:border-gold p-5 rounded-2xl transition transform hover:-translate-y-1 group min-h-[140px] flex flex-col justify-between">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold px-2.5 py-1 rounded-md bg-gold/20 text-gold"><i class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
@@ -906,7 +915,7 @@
             <!-- Mode Selector Pills -->
             <div class="flex items-center gap-2" role="group" aria-label="Travel Mode">
               <button type="button" data-mode="Train / Tatkal" onclick="setWidgetMode(this)"
-                class="mode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-mintBright text-forest transition">
+                class="mode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
                 🚆 Train / Tatkal
               </button>
               <button type="button" data-mode="Flight" onclick="setWidgetMode(this)"
@@ -920,12 +929,12 @@
             <div class="grid sm:grid-cols-3 gap-4 w-full lg:flex-1">
               <div>
                 <label for="widgetFrom" class="block text-xs text-slate-400 mb-1.5 font-medium">From City / Station</label>
-                <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai Egmore (MS)" value="Chennai Egmore (MS)"
+                <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai" value="Chennai"
                   class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
               </div>
               <div>
                 <label for="widgetTo" class="block text-xs text-slate-400 mb-1.5 font-medium">To City / Station</label>
-                <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai Jn (MDU)" value="Madurai Jn (MDU)"
+                <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai" value="Madurai"
                   class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
               </div>
               <div>
@@ -1063,7 +1072,6 @@
                   <option>3A</option>
                   <option>2A</option>
                   <option>CC</option>
-                  <option>2S (Second Sitting)</option>
                   <option>Flight</option>
                 </select>
               </div>
@@ -1227,7 +1235,7 @@
   <!-- Main Script -->
   <script>
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let selectedMode = 'Train / Tatkal';
+    let selectedMode = '';
 
     document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -1316,7 +1324,7 @@
     initializeBookingDates();
 
     function setWidgetMode(btn) {
-      selectedMode = btn.getAttribute('data-mode') || 'Train / Tatkal';
+      selectedMode = btn.getAttribute('data-mode') || '';
       document.querySelectorAll('.mode-pill').forEach((p) => {
         if (p === btn) {
           p.className = 'mode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-mintBright text-forest transition';
@@ -1358,7 +1366,7 @@
         return;
       }
       dateInput.setCustomValidity('');
-      const msg = `Hi TripMint! I need ticket availability & all-inclusive fare details:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${dateInput.value}\n• Type: ${selectedMode}`;
+      const msg = `Hi TripMint! I need ticket availability & all-inclusive fare details:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${dateInput.value}\n• Type: ${selectedMode || 'Please suggest'}`;
       window.open(`https://wa.me/919087996351?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
     }
 
@@ -1738,6 +1746,9 @@
         let isSeen = true;
         let rafId = null;
         let last = 0;
+
+        const logoImg = new Image();
+        logoImg.src = './tripmint/tripmint-logo.png';
 
         const birds = Array.from({ length: 7 }, (_, i) => ({
           x: Math.random() * 1400, y: 85 + i * 24, speed: 0.55 + (i % 3) * 0.3, wingPhase: i * 1.1
