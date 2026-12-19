@@ -444,6 +444,22 @@
     .tm-stats-cta a:hover { transform: translateY(-2px) scale(1.03); background: #fde047; }
     @media (max-width: 639px) { .tm-stats { grid-template-columns: repeat(2, 1fr); } .tm-stat b { font-size: 24px; } }
   </style>
+  <style id="tm-routes-carousel-img-css">
+    .tm-rc-card { padding: 0; gap: 0; min-height: 392px; }
+    .tm-rc-card::before { display: none; }
+    .tm-rc-media { position: relative; display: block; height: 168px; overflow: hidden; background: linear-gradient(135deg, #0f3a28, #06140E); border-radius: 20px 20px 0 0; flex: 0 0 auto; }
+    .tm-rc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.22,1,.36,1); }
+    .tm-rc-card:hover .tm-rc-media img { transform: scale(1.08); }
+    .tm-rc-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(6,20,14,.55) 0%, rgba(6,20,14,0) 38%, rgba(6,20,14,.35) 70%, rgba(11,31,22,1) 100%); }
+    .tm-rc-media .tm-rc-top { position: absolute; z-index: 2; left: 14px; right: 14px; top: 14px; }
+    .tm-rc-badge { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); background: rgba(6,20,14,.72); border: 1px solid rgba(16,185,129,.35); }
+    .tm-rc-flight .tm-rc-badge { background: rgba(6,20,14,.72); border-color: rgba(250,204,21,.4); }
+    .tm-rc-hot { background: rgba(6,20,14,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .tm-rc-inner { position: relative; display: flex; flex-direction: column; gap: 14px; flex: 1; padding: 6px 20px 20px; }
+    @media (max-width: 639px) { .tm-rc-card { min-height: 372px; padding: 0; } .tm-rc-media { height: 152px; } .tm-rc-inner { padding: 6px 18px 18px; } }
+    @media (prefers-reduced-motion: reduce) { .tm-rc-media img { transition: none; } }
+  </style>
 </head>
 
 <body class="antialiased selection:bg-mintBright selection:text-forest pb-24 md:pb-0">
@@ -974,153 +990,193 @@
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="1 of 8">
             <button type="button" onclick="selectRoute('Chennai', 'Madurai', 'Train / Tatkal')"
               class="route-card tm-rc-card tm-rc-train group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
-                <span class="tm-rc-hot">Most Booked</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/hero-vande-bharat-4k.webp" alt="Orange Vande Bharat Express speeding through a station" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
+                  <span class="tm-rc-hot">Most Booked</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>MS</b><small>Chennai</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~5h 35m</span><i class="ph ph-train tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>MDU</b><small>Madurai</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>MS</b><small>Chennai</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~5h 35m</span><i class="ph ph-train tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>MDU</b><small>Madurai</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Madurai</h3>
+                  <span class="tm-rc-sub">20665 Vande Bharat • 22671 Tejas • 12637 Pandian SF Exp</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Madurai</h3>
-                <span class="tm-rc-sub">20665 Vande Bharat • 22671 Tejas • 12637 Pandian SF Exp</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="2 of 8">
             <button type="button" onclick="selectRoute('Bengaluru', 'Chennai', 'Train / Flight')"
               class="route-card tm-rc-card tm-rc-train group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Flight</span>
-                <span class="tm-rc-hot">Daily Commute</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/rec-ghats-4k.webp" alt="Western Ghats waterfall with a railway bridge in the mist" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Flight</span>
+                  <span class="tm-rc-hot">Daily Commute</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>SBC</b><small>Bengaluru</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~4h 30m</span><i class="ph ph-train tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>MAS</b><small>Chennai</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>SBC</b><small>Bengaluru</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~4h 30m</span><i class="ph ph-train tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>MAS</b><small>Chennai</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Bengaluru ↔ Chennai</h3>
+                  <span class="tm-rc-sub">20608 Vande Bharat • 12028 Shatabdi • 22626 Double Decker</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Bengaluru ↔ Chennai</h3>
-                <span class="tm-rc-sub">20608 Vande Bharat • 12028 Shatabdi • 22626 Double Decker</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="3 of 8">
             <button type="button" onclick="selectRoute('Coimbatore', 'Chennai', 'Train / Tatkal')"
               class="route-card tm-rc-card tm-rc-train group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
-                <span class="tm-rc-hot">Tatkal Priority</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/rec-mist-4k.webp" alt="Express train approaching through the dawn mist" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
+                  <span class="tm-rc-hot">Tatkal Priority</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>CBE</b><small>Coimbatore</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~5h 50m</span><i class="ph ph-train tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>MAS</b><small>Chennai</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>CBE</b><small>Coimbatore</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~5h 50m</span><i class="ph ph-train tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>MAS</b><small>Chennai</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Coimbatore ↔ Chennai</h3>
+                  <span class="tm-rc-sub">20644 Vande Bharat • 12674 Cheran SF • 12676 Kovai Exp</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Coimbatore ↔ Chennai</h3>
-                <span class="tm-rc-sub">20644 Vande Bharat • 12674 Cheran SF • 12676 Kovai Exp</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="4 of 8">
             <button type="button" onclick="selectRoute('Tiruchirappalli', 'Chennai', 'Train / Tatkal')"
               class="route-card tm-rc-card tm-rc-train group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
-                <span class="tm-rc-hot">Day Intercity</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/rec-station-4k.webp" alt="Train arriving at a sunlit railway platform" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-train"></i> Train &amp; Tatkal</span>
+                  <span class="tm-rc-hot">Day Intercity</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>TPJ</b><small>Tiruchirappalli</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~5h 20m</span><i class="ph ph-train tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>MS</b><small>Chennai</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>TPJ</b><small>Tiruchirappalli</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~5h 20m</span><i class="ph ph-train tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>MS</b><small>Chennai</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Tiruchirappalli ↔ Chennai</h3>
+                  <span class="tm-rc-sub">12606 Pallavan SF Exp • Rock Fort • Intercity</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Tiruchirappalli ↔ Chennai</h3>
-                <span class="tm-rc-sub">12606 Pallavan SF Exp • Rock Fort • Intercity</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="5 of 8">
             <button type="button" onclick="selectRoute('Chennai', 'New Delhi', 'Flight')"
               class="route-card tm-rc-card tm-rc-flight group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
-                <span class="tm-rc-hot">Direct Non-Stop</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/hero-flight-runway-4k.webp" alt="Aircraft landing on a lit runway at dusk" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
+                  <span class="tm-rc-hot">Direct Non-Stop</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~2h 50m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>DEL</b><small>New Delhi</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~2h 50m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>DEL</b><small>New Delhi</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Delhi</h3>
+                  <span class="tm-rc-sub">IndiGo • Air India • Akasa — all-inclusive fares</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Delhi</h3>
-                <span class="tm-rc-sub">IndiGo • Air India • Akasa — all-inclusive fares</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="6 of 8">
             <button type="button" onclick="selectRoute('Chennai', 'Mumbai', 'Flight')"
               class="route-card tm-rc-card tm-rc-flight group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
-                <span class="tm-rc-hot">Metro Favourite</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/hero-flight-sunset-4k.webp" alt="Aircraft wing over a golden sunset" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
+                  <span class="tm-rc-hot">Metro Favourite</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~2h 05m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>BOM</b><small>Mumbai</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~2h 05m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>BOM</b><small>Mumbai</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Mumbai</h3>
+                  <span class="tm-rc-sub">IndiGo • Air India • Akasa — all-inclusive fares</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Mumbai</h3>
-                <span class="tm-rc-sub">IndiGo • Air India • Akasa — all-inclusive fares</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="7 of 8">
             <button type="button" onclick="selectRoute('Chennai', 'Dubai', 'Flight')"
               class="route-card tm-rc-card tm-rc-flight group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> International</span>
-                <span class="tm-rc-hot">Air Concierge</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/hero-flight-coast-4k.webp" alt="Aircraft wing above clouds and a turquoise coastline" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> International</span>
+                  <span class="tm-rc-hot">Air Concierge</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~4h 00m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>DXB</b><small>Dubai</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~4h 00m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>DXB</b><small>Dubai</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Dubai</h3>
+                  <span class="tm-rc-sub">Emirates • IndiGo • Air India — international fares</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Dubai</h3>
-                <span class="tm-rc-sub">Emirates • IndiGo • Air India — international fares</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
           <div class="tm-rc-slide" role="group" aria-roledescription="slide" aria-label="8 of 8">
             <button type="button" onclick="selectRoute('Chennai', 'Kochi', 'Flight')"
               class="route-card tm-rc-card tm-rc-flight group">
-              <span class="tm-rc-top">
-                <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
-                <span class="tm-rc-hot">Quick Hop</span>
+              <span class="tm-rc-media">
+                <img src="./web-images/rec-flight-4k.webp" alt="Aircraft wing over a blue coastline" width="800" height="500" loading="lazy" decoding="async" onerror="this.style.display='none'" />
+                <span class="tm-rc-top">
+                  <span class="tm-rc-badge"><i class="ph ph-airplane-in-flight"></i> Domestic Flights</span>
+                  <span class="tm-rc-hot">Quick Hop</span>
+                </span>
               </span>
-              <span class="tm-rc-route" aria-hidden="true">
-                <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
-                <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~1h 20m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
-                <span class="tm-rc-city tm-rc-end"><b>COK</b><small>Kochi</small></span>
+              <span class="tm-rc-inner">
+                <span class="tm-rc-route" aria-hidden="true">
+                  <span class="tm-rc-city"><b>MAA</b><small>Chennai</small></span>
+                  <span class="tm-rc-line"><span class="tm-rc-dur"><i class="ph ph-clock"></i> ~1h 20m</span><i class="ph ph-airplane-in-flight tm-rc-mover"></i></span>
+                  <span class="tm-rc-city tm-rc-end"><b>COK</b><small>Kochi</small></span>
+                </span>
+                <span class="tm-rc-body">
+                  <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Kochi</h3>
+                  <span class="tm-rc-sub">Daily direct flights — quote on WhatsApp</span>
+                </span>
+                <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
               </span>
-              <span class="tm-rc-body">
-                <h3 class="font-display font-bold text-lg text-white">Chennai ↔ Kochi</h3>
-                <span class="tm-rc-sub">Daily direct flights — quote on WhatsApp</span>
-              </span>
-              <span class="tm-rc-cta">Pre-fill &amp; get quote <i class="ph ph-arrow-right"></i></span>
             </button>
           </div>
             </div>
