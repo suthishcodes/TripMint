@@ -490,9 +490,16 @@
     .tm-flow i { color: #10B981; }
     .tm-disc { margin-top: 1rem; text-align: center; font-size: 11.5px; line-height: 1.55; color: #64748b; }
   </style>
+  <style id="tm-wa-css">.tm-wa{display:inline-block;flex:0 0 auto;vertical-align:middle}</style>
 </head>
 
 <body class="antialiased selection:bg-mintBright selection:text-forest pb-24 md:pb-0">
+  <!-- Official WhatsApp logo sprite (reused everywhere) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="tm-wa" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#25D366"/><path fill="#FFFFFF" transform="translate(3.1 3.1) scale(.742)" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></symbol>
+    <symbol id="tm-wa-glyph" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413"/></symbol>
+  </svg>
+
 
   <!-- Reusable Station & Airport Autocomplete List -->
   <datalist id="tmLocations">
@@ -563,14 +570,7 @@
       <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
         target="_blank" rel="noopener noreferrer"
         class="hidden md:flex items-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-bold text-sm px-4 py-2 rounded-full transition transform hover:scale-105 min-h-[44px] shadow-md">
-        <span class="rounded-full p-0.5 flex items-center justify-center">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path fill="#25D366"
-              d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
-            <path fill="#FFFFFF"
-              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
-          </svg>
-        </span>
+        <svg class="tm-wa" style="width:22px;height:22px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
         <span>Book Now</span>
       </a>
     </div>
@@ -595,10 +595,7 @@
   <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20need%20help%20booking%20tickets."
     target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
     class="hidden md:flex fixed bottom-6 right-6 z-40 items-center gap-2.5 bg-mint hover:bg-mintBright text-white font-display font-bold text-xs px-4 py-3 rounded-full shadow-2xl border border-white/20 transition transform hover:scale-105">
-    <svg class="w-5 h-5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path fill="#FFFFFF"
-        d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Zm5.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
-    </svg>
+    <svg class="tm-wa" style="width:22px;height:22px;color:#fff" aria-hidden="true" focusable="false"><use href="#tm-wa-glyph"/></svg>
     <span>Chat on WhatsApp</span>
   </a>
 
@@ -641,10 +638,7 @@
             <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
               target="_blank" rel="noopener noreferrer"
               class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-base px-7 py-4 rounded-xl gold-glow transition transform hover:-translate-y-0.5 min-h-[52px]">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <path fill="#25D366" d="M12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.11 1.52 5.84L0 24l6.335-1.48A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0Z" />
-                <path fill="#FFFFFF" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.058-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.173.198-.297.297-.495.099-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.241-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.793.371-.272.297-1.04 1.016-1.04 2.479s1.065 2.875 1.213 3.073c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347Z" />
-              </svg>
+              <svg class="tm-wa" style="width:26px;height:26px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
               <span>Book via WhatsApp</span>
             </a>
 
@@ -744,7 +738,7 @@
               <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20Can%20you%20help%20me%20check%20ticket%20availability?"
                 target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-1 text-xs font-bold text-gold hover:underline">
-                Try it on WhatsApp <i class="ph ph-arrow-right"></i>
+                <svg class="tm-wa" style="width:15px;height:15px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg> Try it on WhatsApp <i class="ph ph-arrow-right"></i>
               </a>
             </div>
           </div>
@@ -894,7 +888,7 @@
               </p>
             </div>
             <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-              <span class="flex items-center gap-1.5 text-mintBright font-medium"><i class="ph ph-whatsapp-logo text-base"></i> Instant Chat Intake</span>
+              <span class="flex items-center gap-1.5 text-mintBright font-medium"><svg class="tm-wa" style="width:18px;height:18px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg> Instant Chat Intake</span>
               <span>~30 secs</span>
             </div>
           </div>
@@ -954,7 +948,7 @@ Class:
 Passengers (Name, Age, Gender, Berth):</div>
             <div class="tm-actions">
               <button type="button" class="tm-btn tm-btn-ghost" onclick="tmCopyTemplate()"><i class="ph ph-copy"></i> Copy message</button>
-              <a class="tm-btn tm-btn-gold" id="tmTplWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/919087996351"><i class="ph ph-whatsapp-logo"></i> Open in WhatsApp</a>
+              <a class="tm-btn tm-btn-gold" id="tmTplWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/919087996351"><svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg> Open in WhatsApp</a>
             </div>
           </div>
 
@@ -981,7 +975,7 @@ Passengers (Name, Age, Gender, Berth):</div>
           <div class="tm-stat"><b>8AM–10PM</b><span>DAILY WHATSAPP DESK</span></div>
           <div class="tm-stat"><b data-count="0" data-prefix="₹">₹0</b><span>EXTRA CANCELLATION FEE</span></div>
           <div class="tm-stat"><b data-count="3" data-suffix=" steps">3 steps</b><span>MESSAGE TO E-TICKET</span></div>
-          <div class="tm-stats-cta"><a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket." target="_blank" rel="noopener noreferrer"><i class="ph ph-whatsapp-logo"></i> Start on WhatsApp</a></div>
+          <div class="tm-stats-cta"><a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket." target="_blank" rel="noopener noreferrer"><svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg> Start on WhatsApp</a></div>
           <p class="tm-disc" style="grid-column: 1 / -1;">TripMint is an independent booking-assistance service and is not affiliated with IRCTC or any airline. Fares and availability are subject to IRCTC / airline rules.</p>
         </div>
       </div>
@@ -1018,7 +1012,7 @@ Passengers (Name, Age, Gender, Berth):</div>
               <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20my%20journey."
                 target="_blank" rel="noopener noreferrer"
                 class="pointer-events-auto w-full inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm sm:text-base px-6 py-4 rounded-xl gold-glow transition transform hover:scale-105 min-h-[50px]">
-                <span>Book Your Journey on WhatsApp</span>
+                <svg class="tm-wa" style="width:22px;height:22px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg><span>Book Your Journey on WhatsApp</span>
                 <i class="ph ph-arrow-right"></i>
               </a>
             </div>
@@ -1309,7 +1303,7 @@ Passengers (Name, Age, Gender, Berth):</div>
 
             <button type="button" onclick="sendWidgetWhatsApp()"
               class="w-full lg:w-auto bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl transition shrink-0 min-h-[48px] flex items-center justify-center gap-2">
-              <span>Check Availability</span>
+              <svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg><span>Check Availability</span>
               <i class="ph ph-arrow-right text-base"></i>
             </button>
           </div>
@@ -1444,7 +1438,7 @@ Passengers (Name, Age, Gender, Berth):</div>
                 </p>
                 <button type="submit"
                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 text-white font-display font-extrabold text-base px-8 py-4 rounded-xl shadow-lg transition min-h-[52px]">
-                  <span>Send Details on WhatsApp</span>
+                  <svg class="tm-wa" style="width:22px;height:22px;color:#fff" aria-hidden="true" focusable="false"><use href="#tm-wa-glyph"/></svg><span>Send Details on WhatsApp</span>
                   <i class="ph ph-arrow-right"></i>
                 </button>
               </div>
@@ -1524,7 +1518,7 @@ Passengers (Name, Age, Gender, Berth):</div>
         <div>
           <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider mb-4">Contact &amp; Bookings</h4>
           <ul class="space-y-2.5 text-sm">
-            <li><a href="https://wa.me/919087996351" target="_blank" rel="noopener noreferrer" class="hover:text-mintBright transition flex items-center gap-2"><span class="text-mintBright font-bold">WhatsApp:</span> +91 9087996351</a></li>
+            <li><a href="https://wa.me/919087996351" target="_blank" rel="noopener noreferrer" class="hover:text-mintBright transition flex items-center gap-2"><svg class="tm-wa" style="width:16px;height:16px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg><span class="text-mintBright font-bold">WhatsApp:</span> +91 9087996351</a></li>
             <li><a href="mailto:tripmint.bookings@gmail.com" class="hover:text-mintBright transition flex items-center gap-2"><span class="text-mintBright font-bold">Email:</span> tripmint.bookings@gmail.com</a></li>
             <li><a href="https://instagram.com/tripmint.in" target="_blank" rel="noopener noreferrer" class="hover:text-mintBright transition flex items-center gap-2"><span class="text-mintBright font-bold">Instagram:</span> @tripmint.in</a></li>
             <li class="text-xs text-slate-500 pt-1">Support Hours: 8:00 AM - 10:00 PM IST (Mon - Sun)</li>
@@ -1555,9 +1549,7 @@ Passengers (Name, Age, Gender, Berth):</div>
     <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
       target="_blank" rel="noopener noreferrer"
       class="w-full flex items-center justify-center gap-2.5 bg-gold text-forest font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
-      <span class="bg-forest rounded-lg px-1.5 py-0.5 flex items-center justify-center">
-        <img src="./tripmint/tripmint-logo.png" alt="TripMint" class="h-5 w-auto tm-logo-img" />
-      </span>
+      <svg class="tm-wa" style="width:24px;height:24px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
       <span>Book on WhatsApp • +91 9087996351</span>
     </a>
   </div>
