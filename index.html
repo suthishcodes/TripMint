@@ -656,7 +656,11 @@
             </a>
           </div>
 
-          <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+          <p class="mt-3 text-xs text-emerald-200/90 font-medium">
+            Quote first • Pay UPI only after approval • ₹0 extra cancellation fee • <span class="text-gold">WhatsApp-la pesi e-ticket vaangunga</span>
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
             <span class="flex items-center gap-1.5"><i class="ph ph-check text-mintBright"></i> Train &amp; Tatkal Assistance</span>
             <span class="flex items-center gap-1.5"><i class="ph ph-check text-mintBright"></i> Domestic &amp; International Flights</span>
             <span class="flex items-center gap-1.5"><i class="ph ph-check text-mintBright"></i> All-Inclusive Fares</span>
@@ -767,7 +771,7 @@
             Recent Confirmed Bookings
           </h2>
           <p class="text-slate-400 text-sm sm:text-base">
-            Real reservations assisted via WhatsApp (PNRs masked for passenger privacy). Tap any pass to inspect details.
+            Real reservations assisted via WhatsApp (PNRs masked for passenger privacy; delivered as PDF + chat summary). Tap any pass to inspect details.
           </p>
         </div>
 
@@ -1223,22 +1227,26 @@ Passengers (Name, Age, Gender, Berth):</div>
           </div>
         </div>
 
-        <!-- Quick Quote Widget with Train / Tatkal / Flight Mode Toggle + Autocomplete -->
+        <!-- Unified Smart Booking Bar (Mode + Tatkal Intent + Route + Class + Passengers) -->
         <div id="quickWidget" class="glass-card rounded-2xl p-6 sm:p-8 border border-mintBright/30 transition-all mb-10" style="box-shadow: 0 20px 45px -18px rgba(0,0,0,0.65);">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6" style="border-bottom: 1px solid rgba(16, 185, 129, 0.22);">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5" style="border-bottom: 1px solid rgba(16, 185, 129, 0.22);">
             <div class="flex items-center gap-3.5">
               <img src="./tripmint/tripmint-logo.png" alt="TripMint" loading="lazy" decoding="async" class="h-10 w-auto tm-logo-img hidden sm:block" />
               <div>
                 <span class="text-xs font-bold uppercase tracking-wider text-mintBright">Instant WhatsApp Quote</span>
-                <h3 class="font-display font-bold text-xl text-white mt-0.5">Customize Your Route</h3>
+                <h3 class="font-display font-bold text-xl text-white mt-0.5">Customize Your Route &amp; Preferences</h3>
               </div>
             </div>
 
             <!-- Mode Selector Pills -->
-            <div class="inline-flex items-center gap-1.5 p-1 rounded-xl bg-forest/90 border border-white/10 self-start sm:self-auto" role="group" aria-label="Travel Mode">
+            <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-forest/90 border border-white/10 self-start sm:self-auto" role="group" aria-label="Travel Mode">
               <button type="button" data-mode="Train / Tatkal" onclick="setWidgetMode(this)"
                 class="mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
-                🚆 Train / Tatkal
+                🚆 Train
+              </button>
+              <button type="button" data-mode="Tatkal Priority" onclick="setWidgetMode(this)"
+                class="mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
+                ⚡ Tatkal
               </button>
               <button type="button" data-mode="Flight" onclick="setWidgetMode(this)"
                 class="mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
@@ -1247,30 +1255,69 @@ Passengers (Name, Age, Gender, Berth):</div>
             </div>
           </div>
 
-          <div class="flex flex-col lg:flex-row items-end justify-between gap-4">
-            <div class="grid sm:grid-cols-3 gap-4 w-full lg:flex-1">
-              <div>
-                <label for="widgetFrom" class="block text-xs text-slate-400 mb-1.5 font-medium">From City / Station</label>
-                <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai" value="Chennai"
-                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
-              </div>
-              <div>
-                <label for="widgetTo" class="block text-xs text-slate-400 mb-1.5 font-medium">To City / Station</label>
-                <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai" value="Madurai"
-                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
-              </div>
-              <div>
-                <label for="widgetDate" class="block text-xs text-slate-400 mb-1.5 font-medium">Travel Date</label>
-                <input id="widgetDate" type="date"
-                  class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
-              </div>
-            </div>
+          <div id="tatkalIntentBanner" class="hidden mb-5 px-4 py-3 rounded-xl bg-gold/10 border border-gold/35 text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2">
+            <span><strong class="text-gold">Tatkal Cutoff Alert:</strong> Send passenger names, ages, genders &amp; ID match by <strong>9:00 AM</strong> (AC) or <strong>10:00 AM</strong> (Non-AC). Seats not guaranteed.</span>
+            <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20Please%20remind%20me%20about%20Tatkal%20cutoff%20and%20checklist."
+              target="_blank" rel="noopener noreferrer" class="text-gold font-bold underline">Set Reminder</a>
+          </div>
 
-            <button type="button" onclick="sendWidgetWhatsApp()"
-              class="w-full lg:w-auto bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl gold-glow transition shrink-0 min-h-[48px] flex items-center justify-center gap-2">
-              <svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg><span>Check Availability</span>
-              <i class="ph ph-arrow-right text-base"></i>
-            </button>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+            <div>
+              <label for="widgetFrom" class="block text-xs text-slate-400 mb-1.5 font-medium">From City / Station</label>
+              <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai" value="Chennai"
+                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+            </div>
+            <div>
+              <label for="widgetTo" class="block text-xs text-slate-400 mb-1.5 font-medium">To City / Station</label>
+              <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai" value="Madurai"
+                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+            </div>
+            <div>
+              <label for="widgetDate" class="block text-xs text-slate-400 mb-1.5 font-medium">Travel Date</label>
+              <input id="widgetDate" type="date"
+                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+            </div>
+            <div>
+              <label for="widgetClass" class="block text-xs text-slate-400 mb-1.5 font-medium">Class / Preference</label>
+              <select id="widgetClass"
+                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-3.5 py-3 text-sm text-white outline-none min-h-[48px]">
+                <option value="Sleeper (SL)">Sleeper (SL)</option>
+                <option value="3A AC">3A AC</option>
+                <option value="2A AC">2A AC</option>
+                <option value="CC Chair Car">CC Chair Car</option>
+                <option value="Flight (Economy)">Flight (Economy)</option>
+              </select>
+            </div>
+            <div>
+              <label for="widgetPax" class="block text-xs text-slate-400 mb-1.5 font-medium">Passengers</label>
+              <input id="widgetPax" type="number" min="1" max="6" value="1"
+                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <p class="text-xs text-slate-400">
+              Next step: WhatsApp draft opens with your route • Avg desk reply ~10 min (8 AM – 10 PM IST)
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="copyWidgetDraft()"
+                class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition min-h-[48px]">
+                Copy Draft
+              </button>
+              <button type="button" onclick="sendWidgetWhatsApp()"
+                class="bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl gold-glow transition min-h-[48px] flex items-center justify-center gap-2">
+                <svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg><span>Check Availability</span>
+                <i class="ph ph-arrow-right text-base"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="tmDraftStatus" class="hidden mt-4 p-3.5 rounded-xl bg-forest/95 border border-mintBright/35 text-xs text-slate-200">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <strong class="text-mintBright">Draft ready (popup-safe fallback):</strong>
+              <span class="text-gold">Keep Govt ID &amp; ages ready</span>
+            </div>
+            <pre id="tmDraftPreview" class="whitespace-pre-wrap font-mono text-[11.5px] text-emerald-100 m-0"></pre>
           </div>
         </div>
 
@@ -1675,6 +1722,33 @@ Passengers (Name, Age, Gender, Berth):</div>
           p.className = 'mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition';
         }
       });
+      const banner = document.getElementById('tatkalIntentBanner');
+      if (banner) {
+        banner.classList.toggle('hidden', !selectedMode.toLowerCase().includes('tatkal'));
+      }
+      const clsSel = document.getElementById('widgetClass');
+      if (clsSel && selectedMode === 'Flight') clsSel.value = 'Flight (Economy)';
+    }
+
+    function buildWidgetMessage() {
+      const from = document.getElementById('widgetFrom').value.trim() || 'Origin';
+      const to = document.getElementById('widgetTo').value.trim() || 'Destination';
+      const dateVal = document.getElementById('widgetDate').value;
+      const clsVal = document.getElementById('widgetClass').value;
+      const paxVal = document.getElementById('widgetPax').value || '1';
+      return `Hi TripMint! I need ticket availability & all-inclusive fare details:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${dateVal}\n• Type: ${selectedMode || 'Train / Flight'}\n• Class: ${clsVal}\n• Passengers: ${paxVal}`;
+    }
+
+    function copyWidgetDraft() {
+      const msg = buildWidgetMessage();
+      navigator.clipboard?.writeText(msg).catch(() => {});
+      const statusBox = document.getElementById('tmDraftStatus');
+      const preview = document.getElementById('tmDraftPreview');
+      if (statusBox && preview) {
+        preview.textContent = msg;
+        statusBox.classList.remove('hidden');
+      }
+      showToast('Draft copied & shown below!');
     }
 
     function selectRoute(from, to, mode) {
@@ -1697,8 +1771,6 @@ Passengers (Name, Age, Gender, Berth):</div>
     }
 
     function sendWidgetWhatsApp() {
-      const from = document.getElementById('widgetFrom').value.trim() || 'Origin';
-      const to = document.getElementById('widgetTo').value.trim() || 'Destination';
       const dateInput = document.getElementById('widgetDate');
       const today = formatLocalDate(new Date());
       dateInput.min = today;
@@ -1709,12 +1781,15 @@ Passengers (Name, Age, Gender, Berth):</div>
         return;
       }
       dateInput.setCustomValidity('');
-      const msg = `Hi TripMint! I need ticket availability & all-inclusive fare details:
-• From: ${from}
-• To: ${to}
-• Travel Date: ${dateInput.value}
-• Type: ${selectedMode || 'Please suggest'}`;
-      window.open(`https://wa.me/919087996351?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      const msg = buildWidgetMessage();
+      const statusBox = document.getElementById('tmDraftStatus');
+      const preview = document.getElementById('tmDraftPreview');
+      if (statusBox && preview) {
+        preview.textContent = msg;
+        statusBox.classList.remove('hidden');
+      }
+      const opened = window.open(`https://wa.me/919087996351?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      if (!opened) showToast('Popup blocked — use the copied draft below!');
     }
 
     function submitBoardingPass(e) {
