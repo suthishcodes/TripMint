@@ -1295,29 +1295,38 @@ Passengers (Name, Age, Gender, Berth):</div>
             </div>
           </div>
 
-          <div class="mt-5 pt-4 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <p class="text-xs text-slate-400 m-0">
+          <div class="mt-5 pt-4 border-t border-white/10 flex flex-col gap-3">
+            <p class="text-xs text-slate-400 m-0 text-center sm:text-left">
               Next step: WhatsApp draft opens with your route • Avg desk reply ~10 min (8 AM – 10 PM IST)
             </p>
-            <div class="flex items-center gap-2.5 shrink-0" style="flex-wrap:nowrap;">
-              <button type="button" onclick="copyWidgetDraft()"
-                class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition min-h-[48px] whitespace-nowrap">
-                Copy Draft
-              </button>
+            <div class="flex flex-col gap-2.5 w-full">
               <button type="button" onclick="sendWidgetWhatsApp()"
-                class="bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-5 py-3.5 rounded-xl gold-glow transition min-h-[48px] inline-flex items-center justify-center gap-2 whitespace-nowrap">
-                <svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg><span>Check Availability</span>
+                class="w-full bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-5 py-3.5 rounded-xl gold-glow transition min-h-[50px] inline-flex items-center justify-center gap-2">
+                <svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
+                <span>Check Availability on WhatsApp</span>
                 <i class="ph ph-arrow-right text-base"></i>
+              </button>
+              <button type="button" onclick="copyWidgetDraft()"
+                class="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition min-h-[44px] inline-flex items-center justify-center gap-2">
+                <i class="ph ph-copy text-mintBright text-base"></i>
+                <span>Copy Draft Message</span>
               </button>
             </div>
           </div>
 
-          <div id="tmDraftStatus" class="hidden mt-4 p-4 rounded-xl bg-[#06140E] border border-mintBright/35 text-xs text-slate-200">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-white/10">
-              <strong class="text-mintBright">Draft ready (popup-safe fallback):</strong>
-              <span class="text-gold font-semibold">Keep Govt ID &amp; ages ready</span>
+          <div id="tmDraftStatus" class="hidden mt-5 rounded-2xl overflow-hidden border border-mintBright/35"
+            style="background: linear-gradient(160deg, #092117 0%, #05120C 100%); box-shadow: 0 18px 36px -14px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.06);">
+            <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-2"
+              style="background: rgba(16, 185, 129, 0.1); border-bottom: 1px solid rgba(16, 185, 129, 0.22);">
+              <div class="inline-flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-mintBright"></span>
+                <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-mintBright">TripMint Request Pass • Ready</span>
+              </div>
+              <span class="text-[11px] font-semibold text-gold bg-gold/10 border border-gold/30 px-2.5 py-0.5 rounded-full">
+                Keep Govt ID &amp; ages handy
+              </span>
             </div>
-            <div id="tmDraftPreview" class="text-[12.5px] leading-relaxed text-emerald-100"></div>
+            <div id="tmDraftPreview" class="p-4 sm:p-5 text-[13px] text-slate-200"></div>
           </div>
         </div>
 
@@ -1744,18 +1753,58 @@ Passengers (Name, Age, Gender, Berth):</div>
       const preview = document.getElementById('tmDraftPreview');
       if (!statusBox || !preview) return;
       const lines = msg.split('\n').filter(Boolean);
-      const header = lines[0] || '';
-      const items = lines.slice(1).map((line) => {
+      const map = {};
+      lines.slice(1).forEach((line) => {
         const clean = line.replace(/^[•\-]\s*/, '');
         const parts = clean.split(':');
         if (parts.length >= 2) {
-          const k = parts[0].trim();
-          const v = parts.slice(1).join(':').trim();
-          return `<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,0.08);"><span style="color:#94a3b8;">${k}</span><strong style="color:#ffffff;text-align:right;">${v}</strong></div>`;
+          map[parts[0].trim().toLowerCase()] = parts.slice(1).join(':').trim();
         }
-        return `<div style="padding:4px 0;">${clean}</div>`;
-      }).join('');
-      preview.innerHTML = `<div style="color:#34d399;font-weight:700;margin-bottom:6px;">${header}</div><div>${items}</div>`;
+      });
+
+      const from = map['from'] || 'Origin';
+      const to = map['to'] || 'Destination';
+      const date = map['travel date'] || 'Not selected';
+      const type = map['type'] || 'Train / Flight';
+      const cls = map['class'] || 'Standard';
+      const pax = map['passengers'] || '1';
+      const waHref = `https://wa.me/919087996351?text=${encodeURIComponent(msg)}`;
+
+      preview.innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);margin-bottom:12px;">
+          <div style="min-width:0;">
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;">From</span>
+            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#fff;word-break:break-word;">${from}</strong>
+          </div>
+          <div style="color:#10B981;font-weight:800;font-size:16px;flex-shrink:0;">→</div>
+          <div style="min-width:0;text-align:right;">
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;">To</span>
+            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:15px;color:#fff;word-break:break-word;">${to}</strong>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px;">
+          <div style="padding:9px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;">Travel Date</span>
+            <strong style="font-size:12.5px;color:#FACC15;">${date}</strong>
+          </div>
+          <div style="padding:9px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;">Booking Mode</span>
+            <strong style="font-size:12.5px;color:#6EE7B7;">${type}</strong>
+          </div>
+          <div style="padding:9px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;">Class / Cabin</span>
+            <strong style="font-size:12.5px;color:#fff;">${cls}</strong>
+          </div>
+          <div style="padding:9px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);">
+            <span style="display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#94a3b8;">Passengers</span>
+            <strong style="font-size:12.5px;color:#fff;">${pax}</strong>
+          </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px dashed rgba(255,255,255,0.12);font-size:11.5px;color:#94a3b8;">
+          <span>Copied to clipboard • Ready to paste</span>
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" style="color:#FACC15;font-weight:700;text-decoration:none;">Open Direct WhatsApp Link →</a>
+        </div>
+      `;
       statusBox.classList.remove('hidden');
     }
 
