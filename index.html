@@ -1739,7 +1739,17 @@ Passengers (Name, Age, Gender, Berth):</div>
         banner.classList.toggle('hidden', !selectedMode.toLowerCase().includes('tatkal'));
       }
       const clsSel = document.getElementById('widgetClass');
-      if (clsSel && selectedMode === 'Flight') clsSel.value = 'Flight (Economy)';
+      if (clsSel) {
+        if (selectedMode === 'Flight') {
+          clsSel.value = 'Flight (Economy)';
+        } else if (clsSel.value === 'Flight (Economy)') {
+          clsSel.value = 'Sleeper (SL)';
+        }
+      }
+      const statusBox = document.getElementById('tmDraftStatus');
+      if (statusBox && !statusBox.classList.contains('hidden')) {
+        renderDraftPreview(buildWidgetMessage());
+      }
     }
 
     function buildWidgetMessage() {
@@ -1768,55 +1778,78 @@ Passengers (Name, Age, Gender, Berth):</div>
       const from = map['from'] || 'Origin';
       const to = map['to'] || 'Destination';
       const date = map['travel date'] || 'Not selected';
-      const type = map['type'] || 'Train / Flight';
-      const cls = map['class'] || 'Standard';
+      const type = map['type'] || 'Train / Tatkal';
+      const cls = map['class'] || 'Sleeper (SL)';
       const pax = map['passengers'] || '1';
       const waHref = `https://wa.me/919087996351?text=${encodeURIComponent(msg)}`;
-      const isFlight = type.toLowerCase().includes('flight');
+      const isFlight = (type.toLowerCase().includes('flight') && !type.toLowerCase().includes('train')) || cls.toLowerCase().includes('flight');
+      const isTatkal = type.toLowerCase().includes('tatkal');
+      const accentColor = isFlight ? '#FACC15' : '#10B981';
+      const accentBg = isFlight ? 'rgba(250,204,21,0.14)' : 'rgba(16,185,129,0.14)';
+      const accentBorder = isFlight ? 'rgba(250,204,21,0.38)' : 'rgba(16,185,129,0.38)';
+      const modeIcon = isFlight ? 'ph-airplane-in-flight' : (isTatkal ? 'ph-lightning' : 'ph-train');
+      const modeLabel = isFlight ? 'Flight Concierge' : (isTatkal ? 'Train / Tatkal' : 'Express Rail');
 
       preview.innerHTML = `
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 16px;border-radius:16px;background:linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(16,185,129,0.08) 100%);border:1px solid rgba(250,204,21,0.22);margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.08);">
-          <div style="min-width:0;flex:1;">
-            <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;margin-bottom:3px;">Departure</span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#fff;word-break:break-word;line-height:1.25;">${from}</strong>
+        <div style="position:relative;padding:18px;border-radius:18px;background:radial-gradient(circle at 85% 15%, rgba(250,204,21,0.10), transparent 55%), linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(11,38,27,0.85) 100%);border:1px solid rgba(250,204,21,0.24);margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.10), 0 12px 28px -12px rgba(0,0,0,0.6);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div style="min-width:0;flex:1;">
+              <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:4px;">Departure</span>
+              <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#fff;word-break:break-word;line-height:1.2;">${from}</strong>
+            </div>
+
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;padding:0 6px;">
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="width:18px;height:1px;background:linear-gradient(90deg,transparent,${accentColor});"></span>
+                <span style="width:36px;height:36px;border-radius:999px;background:${accentBg};border:1px solid ${accentBorder};color:${accentColor};display:inline-flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 16px ${accentBg};">
+                  <i class="ph ${modeIcon}"></i>
+                </span>
+                <span style="width:18px;height:1px;background:linear-gradient(90deg,${accentColor},transparent);"></span>
+              </div>
+              <span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:${accentColor};">${modeLabel}</span>
+            </div>
+
+            <div style="min-width:0;flex:1;text-align:right;">
+              <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:4px;">Destination</span>
+              <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#fff;word-break:break-word;line-height:1.2;">${to}</strong>
+            </div>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;flex-shrink:0;padding:0 6px;">
-            <span style="width:32px;height:32px;border-radius:999px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.35);color:#FACC15;display:inline-flex;align-items:center;justify-content:center;font-size:15px;">
-              <i class="ph ${isFlight ? 'ph-airplane-in-flight' : 'ph-train'}"></i>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:15px;">
+          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
+            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
+              <i class="ph ph-calendar-blank" style="color:#FACC15;font-size:13px;"></i> Travel Date
             </span>
+            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#FACC15;">${date}</strong>
           </div>
-          <div style="min-width:0;flex:1;text-align:right;">
-            <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#94a3b8;margin-bottom:3px;">Destination</span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:16px;font-weight:800;color:#fff;word-break:break-word;line-height:1.25;">${to}</strong>
+          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
+            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
+              <i class="ph ${modeIcon}" style="color:${accentColor};font-size:13px;"></i> Booking Mode
+            </span>
+            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#6EE7B7;">${type}</strong>
           </div>
-        </div>
-
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px;">
-          <div style="padding:11px 13px;border-radius:13px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);">
-            <span style="display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:3px;">Travel Date</span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#FACC15;">${date}</strong>
+          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
+            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
+              <i class="ph ph-armchair" style="color:#10B981;font-size:13px;"></i> Class / Cabin
+            </span>
+            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#fff;">${cls}</strong>
           </div>
-          <div style="padding:11px 13px;border-radius:13px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);">
-            <span style="display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:3px;">Booking Mode</span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#6EE7B7;">${type}</strong>
-          </div>
-          <div style="padding:11px 13px;border-radius:13px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);">
-            <span style="display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:3px;">Class / Cabin</span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#fff;">${cls}</strong>
-          </div>
-          <div style="padding:11px 13px;border-radius:13px;background:rgba(255,255,255,0.035);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.04);">
-            <span style="display:block;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:3px;">Passengers</span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;color:#fff;">${pax} ${Number(pax) === 1 ? 'Traveler' : 'Travelers'}</strong>
+          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
+            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
+              <i class="ph ph-users" style="color:#10B981;font-size:13px;"></i> Passengers
+            </span>
+            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#fff;">${pax} ${Number(pax) === 1 ? 'Traveler' : 'Travelers'}</strong>
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px solid rgba(255,255,255,0.09);font-size:12px;color:#94a3b8;">
-          <span style="display:inline-flex;align-items:center;gap:6px;color:#cbd5e1;">
-            <i class="ph ph-check-circle" style="color:#10B981;font-size:15px;"></i> Draft copied &amp; ready to paste
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:13px;border-top:1px dashed rgba(250,204,21,0.22);font-size:12px;color:#94a3b8;">
+          <span style="display:inline-flex;align-items:center;gap:6px;color:#cbd5e1;font-weight:500;">
+            <i class="ph ph-check-circle" style="color:#10B981;font-size:16px;"></i> Ready for instant WhatsApp quote
           </span>
           <a href="${waHref}" target="_blank" rel="noopener noreferrer"
-            style="display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:rgba(250,204,21,0.14);border:1px solid rgba(250,204,21,0.38);color:#FACC15;font-weight:700;font-size:12px;text-decoration:none;">
-            <span>Open Direct WhatsApp</span>
+            style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;background:linear-gradient(135deg,#FACC15,#fde047);color:#06140E;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:12px;text-decoration:none;box-shadow:0 6px 18px rgba(250,204,21,0.28);">
+            <span>Send on WhatsApp</span>
             <i class="ph ph-arrow-up-right"></i>
           </a>
         </div>
@@ -1832,22 +1865,41 @@ Passengers (Name, Age, Gender, Berth):</div>
     }
 
     function selectRoute(from, to, mode) {
-      selectedMode = mode;
+      const isPureFlight = mode.includes('Flight') && !mode.includes('Train');
+      const normalizedMode = isPureFlight ? 'Flight' : 'Train / Tatkal';
+      selectedMode = normalizedMode;
+
       document.querySelectorAll('.mode-pill').forEach((p) => {
-        const isMatch = mode.includes('Flight') && !mode.includes('Train')
-          ? p.getAttribute('data-mode') === 'Flight'
-          : p.getAttribute('data-mode') === 'Train / Tatkal';
+        const isMatch = p.getAttribute('data-mode') === normalizedMode;
         p.className = isMatch
           ? 'mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-mintBright text-forest transition'
           : 'mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition';
       });
+
+      const banner = document.getElementById('tatkalIntentBanner');
+      if (banner) banner.classList.add('hidden');
+
+      const clsSel = document.getElementById('widgetClass');
+      if (clsSel) {
+        if (isPureFlight) {
+          clsSel.value = 'Flight (Economy)';
+        } else if (clsSel.value === 'Flight (Economy)') {
+          clsSel.value = 'Sleeper (SL)';
+        }
+      }
+
       document.getElementById('widgetFrom').value = from;
       document.getElementById('widgetTo').value = to;
+
+      // Immediately refresh & display the Concierge Pass draft with the matching train/flight icon
+      const msg = buildWidgetMessage();
+      renderDraftPreview(msg);
+
       const widget = document.getElementById('quickWidget');
       widget.scrollIntoView({ behavior: 'smooth', block: 'center' });
       widget.classList.add('ring-2', 'ring-gold');
       setTimeout(() => widget.classList.remove('ring-2', 'ring-gold'), 1200);
-      showToast(`${from} ↔ ${to} pre-filled!`);
+      showToast(`${from} ↔ ${to} (${isPureFlight ? 'Flight' : 'Train'}) ready!`);
     }
 
     function sendWidgetWhatsApp() {
