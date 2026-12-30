@@ -500,6 +500,237 @@
     .tm-flow i { color: #10B981; }
     .tm-disc { margin-top: 1rem; text-align: center; font-size: 11.5px; line-height: 1.55; color: #64748b; }
   </style>
+  <style id="tm-concierge-pass-css">
+    #tmDraftStatus {
+      margin-top: 22px;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(250,204,21,0.52) 0%, rgba(16,185,129,0.42) 50%, rgba(255,255,255,0.14) 100%);
+      box-shadow: 0 24px 50px -16px rgba(0,0,0,0.8), 0 0 32px rgba(16,185,129,0.12);
+    }
+    .tm-cp-shell {
+      border-radius: 23px;
+      overflow: hidden;
+      background: linear-gradient(168deg, #0B251A 0%, #06150F 58%, #040D09 100%);
+    }
+    .tm-cp-top {
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, rgba(250,204,21,0.10) 0%, rgba(16,185,129,0.08) 100%);
+      border-bottom: 1px solid rgba(250,204,21,0.18);
+    }
+    .tm-cp-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #FACC15;
+    }
+    .tm-cp-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #FACC15;
+      box-shadow: 0 0 10px rgba(250,204,21,0.9);
+      flex-shrink: 0;
+    }
+    .tm-cp-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: #d1fae5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16,185,129,0.13);
+      border: 1px solid rgba(16,185,129,0.28);
+      white-space: nowrap;
+    }
+    .tm-cp-body {
+      padding: 18px;
+    }
+    .tm-cp-route {
+      padding: 16px;
+      border-radius: 18px;
+      background: radial-gradient(circle at 85% 15%, rgba(250,204,21,0.10), transparent 58%),
+                  linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(11,38,27,0.88) 100%);
+      border: 1px solid rgba(250,204,21,0.24);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 12px 26px -12px rgba(0,0,0,0.6);
+      margin-bottom: 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+    .tm-cp-stop { min-width: 0; }
+    .tm-cp-stop--end { text-align: right; }
+    .tm-cp-kicker {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .tm-cp-city {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 17px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+    .tm-cp-mid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 0 4px;
+    }
+    .tm-cp-mid-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tm-cp-line {
+      width: 18px;
+      height: 1px;
+    }
+    .tm-cp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+    .tm-cp-badge {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+    .tm-cp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    .tm-cp-tile {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid rgba(255,255,255,0.09);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
+      min-width: 0;
+    }
+    .tm-cp-tile-lbl {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+    .tm-cp-tile-val {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      overflow-wrap: break-word;
+    }
+    .tm-cp-foot {
+      padding-top: 14px;
+      border-top: 1px dashed rgba(250,204,21,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+    }
+    .tm-cp-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .tm-cp-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FACC15, #fde047);
+      color: #06140E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 12.5px;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(250,204,21,0.28);
+      white-space: nowrap;
+    }
+
+    /* Clean Mobile Stacking so nothing squishes or wraps awkwardly on phones */
+    @media (max-width: 540px) {
+      .tm-cp-top {
+        padding: 12px 14px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .tm-cp-body { padding: 14px; }
+      .tm-cp-route {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 14px;
+        text-align: left;
+      }
+      .tm-cp-stop--end { text-align: left; }
+      .tm-cp-city { font-size: 16px; }
+      .tm-cp-mid {
+        flex-direction: row;
+        justify-content: flex-start;
+        padding: 4px 0;
+        gap: 10px;
+      }
+      .tm-cp-line { display: none; }
+      .tm-cp-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .tm-cp-tile {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 13px;
+      }
+      .tm-cp-tile-lbl { margin-bottom: 0; }
+      .tm-cp-tile-val { text-align: right; font-size: 13px; }
+      .tm-cp-foot {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      .tm-cp-status { justify-content: center; font-size: 11.5px; }
+      .tm-cp-wa { width: 100%; min-height: 44px; font-size: 13px; }
+    }
+  </style>
   <style id="tm-wa-css">.tm-wa{display:inline-block;flex:0 0 auto;vertical-align:middle}</style>
 </head>
 
@@ -1314,21 +1545,16 @@ Passengers (Name, Age, Gender, Berth):</div>
             </div>
           </div>
 
-          <div id="tmDraftStatus" class="hidden mt-6 rounded-3xl p-[1px]"
-            style="background: linear-gradient(135deg, rgba(250,204,21,0.55) 0%, rgba(16,185,129,0.45) 50%, rgba(255,255,255,0.14) 100%); box-shadow: 0 24px 50px -16px rgba(0,0,0,0.78), 0 0 32px rgba(16,185,129,0.12);">
-            <div class="rounded-[23px] overflow-hidden" style="background: linear-gradient(165deg, #0B251A 0%, #06150F 55%, #040D09 100%);">
-              <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-2"
-                style="background: linear-gradient(90deg, rgba(250,204,21,0.10) 0%, rgba(16,185,129,0.08) 100%); border-bottom: 1px solid rgba(250,204,21,0.18);">
-                <div class="inline-flex items-center gap-2.5">
-                  <span class="w-2 h-2 rounded-full bg-gold" style="box-shadow: 0 0 10px rgba(250,204,21,0.85);"></span>
-                  <span class="text-[11px] font-display font-extrabold uppercase tracking-widest text-gold">TripMint Concierge Pass • Ready</span>
+          <div id="tmDraftStatus" class="hidden">
+            <div class="tm-cp-shell">
+              <div class="tm-cp-top">
+                <div class="tm-cp-title">
+                  <span class="tm-cp-dot"></span>
+                  <span>TripMint Concierge Pass • Ready</span>
                 </div>
-                <span class="text-[11px] font-semibold text-emerald-200 px-3 py-1 rounded-full"
-                  style="background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.28);">
-                  Keep Govt ID &amp; ages handy
-                </span>
+                <span class="tm-cp-pill">Keep Govt ID &amp; ages handy</span>
               </div>
-              <div id="tmDraftPreview" class="p-5 sm:p-6 text-[13px] text-slate-200"></div>
+              <div id="tmDraftPreview" class="tm-cp-body"></div>
             </div>
           </div>
         </div>
@@ -1791,64 +2017,53 @@ Passengers (Name, Age, Gender, Berth):</div>
       const modeLabel = isFlight ? 'Flight Concierge' : (isTatkal ? 'Train / Tatkal' : 'Express Rail');
 
       preview.innerHTML = `
-        <div style="position:relative;padding:18px;border-radius:18px;background:radial-gradient(circle at 85% 15%, rgba(250,204,21,0.10), transparent 55%), linear-gradient(145deg, rgba(255,255,255,0.06) 0%, rgba(11,38,27,0.85) 100%);border:1px solid rgba(250,204,21,0.24);margin-bottom:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.10), 0 12px 28px -12px rgba(0,0,0,0.6);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-            <div style="min-width:0;flex:1;">
-              <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:4px;">Departure</span>
-              <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#fff;word-break:break-word;line-height:1.2;">${from}</strong>
-            </div>
+        <div class="tm-cp-route">
+          <div class="tm-cp-stop">
+            <span class="tm-cp-kicker">Departure</span>
+            <strong class="tm-cp-city">${from}</strong>
+          </div>
 
-            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;flex-shrink:0;padding:0 6px;">
-              <div style="display:flex;align-items:center;gap:6px;">
-                <span style="width:18px;height:1px;background:linear-gradient(90deg,transparent,${accentColor});"></span>
-                <span style="width:36px;height:36px;border-radius:999px;background:${accentBg};border:1px solid ${accentBorder};color:${accentColor};display:inline-flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 0 16px ${accentBg};">
-                  <i class="ph ${modeIcon}"></i>
-                </span>
-                <span style="width:18px;height:1px;background:linear-gradient(90deg,${accentColor},transparent);"></span>
-              </div>
-              <span style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:${accentColor};">${modeLabel}</span>
+          <div class="tm-cp-mid">
+            <div class="tm-cp-mid-row">
+              <span class="tm-cp-line" style="background:linear-gradient(90deg,transparent,${accentColor});"></span>
+              <span class="tm-cp-icon" style="background:${accentBg};border:1px solid ${accentBorder};color:${accentColor};box-shadow:0 0 16px ${accentBg};">
+                <i class="ph ${modeIcon}"></i>
+              </span>
+              <span class="tm-cp-line" style="background:linear-gradient(90deg,${accentColor},transparent);"></span>
             </div>
+            <span class="tm-cp-badge" style="color:${accentColor};">${modeLabel}</span>
+          </div>
 
-            <div style="min-width:0;flex:1;text-align:right;">
-              <span style="display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#94a3b8;margin-bottom:4px;">Destination</span>
-              <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:800;color:#fff;word-break:break-word;line-height:1.2;">${to}</strong>
-            </div>
+          <div class="tm-cp-stop tm-cp-stop--end">
+            <span class="tm-cp-kicker">Destination</span>
+            <strong class="tm-cp-city">${to}</strong>
           </div>
         </div>
 
-        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:15px;">
-          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
-            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
-              <i class="ph ph-calendar-blank" style="color:#FACC15;font-size:13px;"></i> Travel Date
-            </span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#FACC15;">${date}</strong>
+        <div class="tm-cp-grid">
+          <div class="tm-cp-tile">
+            <span class="tm-cp-tile-lbl"><i class="ph ph-calendar-blank" style="color:#FACC15;font-size:13px;"></i> Travel Date</span>
+            <strong class="tm-cp-tile-val" style="color:#FACC15;">${date}</strong>
           </div>
-          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
-            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
-              <i class="ph ${modeIcon}" style="color:${accentColor};font-size:13px;"></i> Booking Mode
-            </span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#6EE7B7;">${type}</strong>
+          <div class="tm-cp-tile">
+            <span class="tm-cp-tile-lbl"><i class="ph ${modeIcon}" style="color:${accentColor};font-size:13px;"></i> Booking Mode</span>
+            <strong class="tm-cp-tile-val" style="color:#6EE7B7;">${type}</strong>
           </div>
-          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
-            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
-              <i class="ph ph-armchair" style="color:#10B981;font-size:13px;"></i> Class / Cabin
-            </span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#fff;">${cls}</strong>
+          <div class="tm-cp-tile">
+            <span class="tm-cp-tile-lbl"><i class="ph ph-armchair" style="color:#10B981;font-size:13px;"></i> Class / Cabin</span>
+            <strong class="tm-cp-tile-val" style="color:#fff;">${cls}</strong>
           </div>
-          <div style="padding:12px 14px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(255,255,255,0.02) 100%);border:1px solid rgba(255,255,255,0.09);box-shadow:inset 0 1px 0 rgba(255,255,255,0.05);">
-            <span style="display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin-bottom:4px;">
-              <i class="ph ph-users" style="color:#10B981;font-size:13px;"></i> Passengers
-            </span>
-            <strong style="font-family:'Plus Jakarta Sans',sans-serif;font-size:13.5px;color:#fff;">${pax} ${Number(pax) === 1 ? 'Traveler' : 'Travelers'}</strong>
+          <div class="tm-cp-tile">
+            <span class="tm-cp-tile-lbl"><i class="ph ph-users" style="color:#10B981;font-size:13px;"></i> Passengers</span>
+            <strong class="tm-cp-tile-val" style="color:#fff;">${pax} ${Number(pax) === 1 ? 'Traveler' : 'Travelers'}</strong>
           </div>
         </div>
 
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:13px;border-top:1px dashed rgba(250,204,21,0.22);font-size:12px;color:#94a3b8;">
-          <span style="display:inline-flex;align-items:center;gap:6px;color:#cbd5e1;font-weight:500;">
+        <div class="tm-cp-foot">
+          <span class="tm-cp-status">
             <i class="ph ph-check-circle" style="color:#10B981;font-size:16px;"></i> Ready for instant WhatsApp quote
           </span>
-          <a href="${waHref}" target="_blank" rel="noopener noreferrer"
-            style="display:inline-flex;align-items:center;gap:7px;padding:8px 15px;border-radius:999px;background:linear-gradient(135deg,#FACC15,#fde047);color:#06140E;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:12px;text-decoration:none;box-shadow:0 6px 18px rgba(250,204,21,0.28);">
+          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="tm-cp-wa">
             <span>Send on WhatsApp</span>
             <i class="ph ph-arrow-up-right"></i>
           </a>
