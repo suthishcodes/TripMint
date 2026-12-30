@@ -1295,29 +1295,29 @@ Passengers (Name, Age, Gender, Berth):</div>
             </div>
           </div>
 
-          <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p class="text-xs text-slate-400">
+          <div class="mt-5 pt-4 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <p class="text-xs text-slate-400 m-0">
               Next step: WhatsApp draft opens with your route • Avg desk reply ~10 min (8 AM – 10 PM IST)
             </p>
-            <div class="flex flex-wrap items-center gap-2.5">
+            <div class="flex items-center gap-2.5 shrink-0" style="flex-wrap:nowrap;">
               <button type="button" onclick="copyWidgetDraft()"
-                class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition min-h-[48px]">
+                class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition min-h-[48px] whitespace-nowrap">
                 Copy Draft
               </button>
               <button type="button" onclick="sendWidgetWhatsApp()"
-                class="bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-6 py-3.5 rounded-xl gold-glow transition min-h-[48px] flex items-center justify-center gap-2">
+                class="bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-5 py-3.5 rounded-xl gold-glow transition min-h-[48px] inline-flex items-center justify-center gap-2 whitespace-nowrap">
                 <svg class="tm-wa" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg><span>Check Availability</span>
                 <i class="ph ph-arrow-right text-base"></i>
               </button>
             </div>
           </div>
 
-          <div id="tmDraftStatus" class="hidden mt-4 p-3.5 rounded-xl bg-forest/95 border border-mintBright/35 text-xs text-slate-200">
-            <div class="flex items-center justify-between gap-2 mb-1.5">
+          <div id="tmDraftStatus" class="hidden mt-4 p-4 rounded-xl bg-[#06140E] border border-mintBright/35 text-xs text-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-white/10">
               <strong class="text-mintBright">Draft ready (popup-safe fallback):</strong>
-              <span class="text-gold">Keep Govt ID &amp; ages ready</span>
+              <span class="text-gold font-semibold">Keep Govt ID &amp; ages ready</span>
             </div>
-            <pre id="tmDraftPreview" class="whitespace-pre-wrap font-mono text-[11.5px] text-emerald-100 m-0"></pre>
+            <div id="tmDraftPreview" class="text-[12.5px] leading-relaxed text-emerald-100"></div>
           </div>
         </div>
 
@@ -1739,15 +1739,30 @@ Passengers (Name, Age, Gender, Berth):</div>
       return `Hi TripMint! I need ticket availability & all-inclusive fare details:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${dateVal}\n• Type: ${selectedMode || 'Train / Flight'}\n• Class: ${clsVal}\n• Passengers: ${paxVal}`;
     }
 
+    function renderDraftPreview(msg) {
+      const statusBox = document.getElementById('tmDraftStatus');
+      const preview = document.getElementById('tmDraftPreview');
+      if (!statusBox || !preview) return;
+      const lines = msg.split('\n').filter(Boolean);
+      const header = lines[0] || '';
+      const items = lines.slice(1).map((line) => {
+        const clean = line.replace(/^[•\-]\s*/, '');
+        const parts = clean.split(':');
+        if (parts.length >= 2) {
+          const k = parts[0].trim();
+          const v = parts.slice(1).join(':').trim();
+          return `<div style="display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,0.08);"><span style="color:#94a3b8;">${k}</span><strong style="color:#ffffff;text-align:right;">${v}</strong></div>`;
+        }
+        return `<div style="padding:4px 0;">${clean}</div>`;
+      }).join('');
+      preview.innerHTML = `<div style="color:#34d399;font-weight:700;margin-bottom:6px;">${header}</div><div>${items}</div>`;
+      statusBox.classList.remove('hidden');
+    }
+
     function copyWidgetDraft() {
       const msg = buildWidgetMessage();
       navigator.clipboard?.writeText(msg).catch(() => {});
-      const statusBox = document.getElementById('tmDraftStatus');
-      const preview = document.getElementById('tmDraftPreview');
-      if (statusBox && preview) {
-        preview.textContent = msg;
-        statusBox.classList.remove('hidden');
-      }
+      renderDraftPreview(msg);
       showToast('Draft copied & shown below!');
     }
 
@@ -1782,12 +1797,7 @@ Passengers (Name, Age, Gender, Berth):</div>
       }
       dateInput.setCustomValidity('');
       const msg = buildWidgetMessage();
-      const statusBox = document.getElementById('tmDraftStatus');
-      const preview = document.getElementById('tmDraftPreview');
-      if (statusBox && preview) {
-        preview.textContent = msg;
-        statusBox.classList.remove('hidden');
-      }
+      renderDraftPreview(msg);
       const opened = window.open(`https://wa.me/919087996351?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
       if (!opened) showToast('Popup blocked — use the copied draft below!');
     }
