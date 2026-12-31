@@ -866,6 +866,275 @@
     }
     .tm-spotlight:hover::after { opacity: 1; }
   </style>
+  <style id="tm-quickwidget-v18-css">
+    #quickWidget {
+      position: relative;
+      border-radius: 28px !important;
+      padding: 1px !important;
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.34) 0%, rgba(16, 185, 129, 0.28) 45%, rgba(255, 255, 255, 0.08) 100%) !important;
+      box-shadow: 0 32px 70px -24px rgba(0, 0, 0, 0.85), 0 0 40px rgba(16, 185, 129, 0.08) !important;
+      border: none !important;
+    }
+    .tm-qw-inner {
+      border-radius: 27px;
+      background: radial-gradient(circle at 92% 6%, rgba(250, 204, 21, 0.07), transparent 42%),
+                  radial-gradient(circle at 8% 94%, rgba(16, 185, 129, 0.08), transparent 45%),
+                  linear-gradient(170deg, #0C2318 0%, #07160F 62%, #05100B 100%);
+      padding: 28px;
+    }
+    @media (max-width: 639px) {
+      .tm-qw-inner { padding: 20px 16px; border-radius: 25px; }
+      #quickWidget { border-radius: 26px !important; }
+    }
+    .tm-qw-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .tm-qw-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .tm-qw-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #10B981;
+    }
+    .tm-qw-eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #10B981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.9);
+    }
+    .tm-qw-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 3px 0 0;
+      line-height: 1.2;
+    }
+    @media (max-width: 639px) { .tm-qw-title { font-size: 19px; } }
+
+    /* Apple-style Segmented Control */
+    .tm-seg {
+      display: inline-grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: 4px;
+      border-radius: 14px;
+      background: rgba(4, 13, 9, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      gap: 4px;
+    }
+    @media (max-width: 540px) {
+      .tm-seg { width: 100%; }
+    }
+    .tm-seg-btn {
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #94A3B8;
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+    .tm-seg-btn:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
+    .tm-seg-btn.is-active {
+      background: linear-gradient(135deg, #10B981, #059669);
+      color: #04110B;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.32);
+    }
+
+    /* Route Deck (From <-> Swap <-> To) */
+    .tm-route-deck {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(4, 13, 9, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      margin-bottom: 14px;
+    }
+    @media (max-width: 639px) {
+      .tm-route-deck {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+      }
+    }
+    .tm-field-box {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: border-color 0.2s ease, background 0.2s ease;
+      min-width: 0;
+    }
+    .tm-field-box:focus-within {
+      border-color: rgba(16, 185, 129, 0.55);
+      background: rgba(16, 185, 129, 0.05);
+    }
+    .tm-field-lbl {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94A3B8;
+    }
+    .tm-field-input {
+      width: 100%;
+      background: transparent !important;
+      border: none !important;
+      padding: 2px 0 !important;
+      min-height: 28px !important;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      outline: none;
+    }
+    .tm-field-select {
+      width: 100%;
+      background: #07160F !important;
+      border: none !important;
+      padding: 2px 0 !important;
+      min-height: 28px !important;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      outline: none;
+      cursor: pointer;
+    }
+    .tm-route-swap {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(250, 204, 21, 0.12);
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      color: #FACC15;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin: 0 auto;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, color 0.2s ease;
+    }
+    .tm-route-swap:hover {
+      background: #FACC15;
+      color: #06140E;
+      transform: rotate(180deg) scale(1.06);
+    }
+
+    /* 4-Column Journey Specs Row */
+    .tm-specs-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 900px) {
+      .tm-specs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .tm-specs-row { grid-template-columns: 1fr; gap: 10px; }
+    }
+
+    /* Bottom Action Bar */
+    .tm-qw-actions {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tm-qw-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #94A3B8;
+    }
+    .tm-qw-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+    @media (max-width: 768px) {
+      .tm-qw-actions { flex-direction: column; align-items: stretch; }
+      .tm-qw-meta { justify-content: center; text-align: center; }
+      .tm-qw-btns { width: 100%; margin-left: 0; flex-direction: column; }
+      .tm-qw-btns > button { width: 100%; }
+    }
+    .tm-qw-primary {
+      background: linear-gradient(135deg, #FACC15 0%, #fde047 100%);
+      color: #06140E;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 13px 24px;
+      border-radius: 14px;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 12px 28px -8px rgba(250, 204, 21, 0.42);
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+    .tm-qw-primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+    .tm-qw-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #E2E8F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 13px 18px;
+      border-radius: 14px;
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .tm-qw-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+  </style>
   <style id="tm-wa-css">    .tm-wa-icon {
       display: inline-block;
       flex: 0 0 auto;
@@ -1614,119 +1883,119 @@ Passengers (Name, Age, Gender, Berth):</div>
           </div>
         </div>
 
-        <!-- Unified Smart Booking Bar (Mode + Tatkal Intent + Route + Class + Passengers) -->
-        <div id="quickWidget" class="glass-card rounded-2xl p-6 sm:p-8 border border-mintBright/30 transition-all mb-10" style="box-shadow: 0 20px 45px -18px rgba(0,0,0,0.65);">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-5" style="border-bottom: 1px solid rgba(16, 185, 129, 0.22);">
-            <div class="flex items-center gap-3.5">
-              <img src="./tripmint/tripmint-logo.png" alt="TripMint" loading="lazy" decoding="async" class="h-10 w-auto tm-logo-img hidden sm:block" />
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-mintBright">Instant WhatsApp Quote</span>
-                <h3 class="font-display font-bold text-xl text-white mt-0.5">Customize Your Route &amp; Preferences</h3>
+        <!-- Unified Smart Booking Console (Apple-Grade Segmented Concierge Bar) -->
+        <div id="quickWidget" class="transition-all mb-10">
+          <div class="tm-qw-inner">
+            <div class="tm-qw-head">
+              <div class="tm-qw-brand">
+                <img src="./tripmint/tripmint-logo.png" alt="TripMint" loading="lazy" decoding="async" class="h-10 w-auto tm-logo-img hidden sm:block" />
+                <div>
+                  <span class="tm-qw-eyebrow"><span class="tm-qw-eyebrow-dot"></span> Instant WhatsApp Quote</span>
+                  <h3 class="tm-qw-title">Customize Your Route &amp; Preferences</h3>
+                </div>
               </div>
-            </div>
 
-            <!-- Mode Selector Pills -->
-            <div class="inline-flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-forest/90 border border-white/10 self-start sm:self-auto" role="group" aria-label="Travel Mode">
-              <button type="button" data-mode="Train / Tatkal" onclick="setWidgetMode(this)"
-                class="mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
-                🚆 Train
-              </button>
-              <button type="button" data-mode="Tatkal Priority" onclick="setWidgetMode(this)"
-                class="mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
-                ⚡ Tatkal
-              </button>
-              <button type="button" data-mode="Flight" onclick="setWidgetMode(this)"
-                class="mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">
-                ✈️ Flight
-              </button>
-            </div>
-          </div>
-
-          <div id="tatkalIntentBanner" class="hidden mb-5 px-4 py-3 rounded-xl bg-gold/10 border border-gold/35 text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2">
-            <span><strong class="text-gold">Tatkal Cutoff Alert:</strong> Send passenger names, ages, genders &amp; ID match by <strong>9:00 AM</strong> (AC) or <strong>10:00 AM</strong> (Non-AC). Seats not guaranteed.</span>
-            <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20Please%20remind%20me%20about%20Tatkal%20cutoff%20and%20checklist."
-              target="_blank" rel="noopener noreferrer" class="text-gold font-bold underline">Set Reminder</a>
-          </div>
-
-          <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
-            <div>
-              <div class="flex items-center justify-between mb-1.5">
-                <label for="widgetFrom" class="block text-xs text-slate-400 font-medium">From City / Station</label>
-                <button type="button" onclick="swapWidgetCities()" title="Swap From & To" aria-label="Swap From and To"
-                  class="text-[11px] font-bold text-mintBright hover:text-gold inline-flex items-center gap-1 transition">
-                  <i class="ph ph-arrows-left-right"></i> Swap
+              <!-- Segmented Travel Mode Switcher -->
+              <div class="tm-seg" role="group" aria-label="Travel Mode">
+                <button type="button" data-mode="Train / Tatkal" onclick="setWidgetMode(this)" class="mode-pill tm-seg-btn is-active">
+                  <i class="ph ph-train"></i><span>Train</span>
+                </button>
+                <button type="button" data-mode="Tatkal Priority" onclick="setWidgetMode(this)" class="mode-pill tm-seg-btn">
+                  <i class="ph ph-lightning"></i><span>Tatkal</span>
+                </button>
+                <button type="button" data-mode="Flight" onclick="setWidgetMode(this)" class="mode-pill tm-seg-btn">
+                  <i class="ph ph-airplane-in-flight"></i><span>Flight</span>
                 </button>
               </div>
-              <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai" value="Chennai" oninput="syncOpenDraft()"
-                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
             </div>
-            <div>
-              <label for="widgetTo" class="block text-xs text-slate-400 mb-1.5 font-medium">To City / Station</label>
-              <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai" value="Madurai" oninput="syncOpenDraft()"
-                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
-            </div>
-            <div>
-              <label for="widgetDate" class="block text-xs text-slate-400 mb-1.5 font-medium">Travel Date</label>
-              <input id="widgetDate" type="date" onchange="syncOpenDraft()"
-                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
-            </div>
-            <div>
-              <label for="widgetClass" class="block text-xs text-slate-400 mb-1.5 font-medium">Class / Cabin</label>
-              <select id="widgetClass" onchange="syncOpenDraft()"
-                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-3.5 py-3 text-sm text-white outline-none min-h-[48px]">
-                <option value="Sleeper (SL)">Sleeper (SL)</option>
-                <option value="3A AC">3A AC</option>
-                <option value="2A AC">2A AC</option>
-                <option value="CC Chair Car">CC Chair Car</option>
-                <option value="Flight (Economy)">Flight (Economy)</option>
-              </select>
-            </div>
-            <div>
-              <label for="widgetBerth" class="block text-xs text-slate-400 mb-1.5 font-medium">Berth / Seat Pref</label>
-              <select id="widgetBerth" onchange="syncOpenDraft()"
-                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-3.5 py-3 text-sm text-white outline-none min-h-[48px]">
-                <option value="Lower Berth">Lower Berth</option>
-                <option value="Window Seat">Window Seat</option>
-                <option value="Side Lower">Side Lower</option>
-                <option value="No Preference">No Preference</option>
-              </select>
-            </div>
-            <div>
-              <label for="widgetPax" class="block text-xs text-slate-400 mb-1.5 font-medium">Passengers</label>
-              <input id="widgetPax" type="number" min="1" max="6" value="1" oninput="syncOpenDraft()"
-                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
-            </div>
-          </div>
 
-          <div class="mt-5 pt-4 border-t border-white/10 flex flex-col gap-3">
-            <p class="text-xs text-slate-400 m-0 text-center sm:text-left">
-              Next step: WhatsApp draft opens with your route • Avg desk reply ~10 min (8 AM – 10 PM IST)
-            </p>
-            <div class="flex flex-col gap-2.5 w-full">
-              <button type="button" onclick="sendWidgetWhatsApp()"
-                class="w-full bg-gold hover:bg-yellow-300 text-forest font-display font-extrabold text-sm px-5 py-3.5 rounded-xl gold-glow transition min-h-[50px] inline-flex items-center justify-center gap-2">
-                <svg class="tm-wa tm-wa-icon" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
-                <span>Check Availability on WhatsApp</span>
-                <i class="ph ph-arrow-right text-base"></i>
-              </button>
-              <button type="button" onclick="copyWidgetDraft()"
-                class="w-full px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-slate-200 transition min-h-[44px] inline-flex items-center justify-center gap-2">
-                <i class="ph ph-copy text-mintBright text-base"></i>
-                <span>Copy Draft Message</span>
-              </button>
+            <div id="tatkalIntentBanner" class="hidden mb-4 px-4 py-3 rounded-xl bg-gold/10 border border-gold/30 text-xs text-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <span><strong class="text-gold">Tatkal Cutoff Alert:</strong> Send passenger names, ages, genders &amp; ID match by <strong>9:00 AM</strong> (AC) or <strong>10:00 AM</strong> (Non-AC). Seats not guaranteed.</span>
+              <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20Please%20remind%20me%20about%20Tatkal%20cutoff%20and%20checklist."
+                target="_blank" rel="noopener noreferrer" class="text-gold font-bold underline">Set Reminder</a>
             </div>
-          </div>
 
-          <div id="tmDraftStatus" class="hidden">
-            <div class="tm-cp-shell">
-              <div class="tm-cp-top">
-                <div class="tm-cp-title">
-                  <span class="tm-cp-dot"></span>
-                  <span>TripMint Concierge Pass • Ready</span>
-                </div>
-                <span class="tm-cp-pill">Keep Govt ID &amp; ages handy</span>
+            <!-- Row 1: Grouped Route Deck (From <-> Swap <-> To) -->
+            <div class="tm-route-deck">
+              <div class="tm-field-box">
+                <label for="widgetFrom" class="tm-field-lbl"><i class="ph ph-map-pin text-mintBright"></i> From City / Station</label>
+                <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai" value="Chennai" oninput="syncOpenDraft()" class="tm-field-input" />
               </div>
-              <div id="tmDraftPreview" class="tm-cp-body"></div>
+
+              <button type="button" onclick="swapWidgetCities()" title="Swap From & To" aria-label="Swap From and To" class="tm-route-swap">
+                <i class="ph ph-arrows-left-right"></i>
+              </button>
+
+              <div class="tm-field-box">
+                <label for="widgetTo" class="tm-field-lbl"><i class="ph ph-navigation-arrow text-gold"></i> To City / Station</label>
+                <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai" value="Madurai" oninput="syncOpenDraft()" class="tm-field-input" />
+              </div>
+            </div>
+
+            <!-- Row 2: 4-Column Journey Specs -->
+            <div class="tm-specs-row">
+              <div class="tm-field-box">
+                <label for="widgetDate" class="tm-field-lbl"><i class="ph ph-calendar-blank text-gold"></i> Travel Date</label>
+                <input id="widgetDate" type="date" onchange="syncOpenDraft()" class="tm-field-input" />
+              </div>
+
+              <div class="tm-field-box">
+                <label for="widgetClass" class="tm-field-lbl"><i class="ph ph-armchair text-mintBright"></i> Class / Cabin</label>
+                <select id="widgetClass" onchange="syncOpenDraft()" class="tm-field-select">
+                  <option value="Sleeper (SL)">Sleeper (SL)</option>
+                  <option value="3A AC">3A AC</option>
+                  <option value="2A AC">2A AC</option>
+                  <option value="CC Chair Car">CC Chair Car</option>
+                  <option value="Flight (Economy)">Flight (Economy)</option>
+                </select>
+              </div>
+
+              <div class="tm-field-box">
+                <label for="widgetBerth" class="tm-field-lbl"><i class="ph ph-sliders-horizontal text-mintBright"></i> Berth / Seat Pref</label>
+                <select id="widgetBerth" onchange="syncOpenDraft()" class="tm-field-select">
+                  <option value="Lower Berth">Lower Berth</option>
+                  <option value="Window Seat">Window Seat</option>
+                  <option value="Side Lower">Side Lower</option>
+                  <option value="No Preference">No Preference</option>
+                </select>
+              </div>
+
+              <div class="tm-field-box">
+                <label for="widgetPax" class="tm-field-lbl"><i class="ph ph-users text-mintBright"></i> Passengers</label>
+                <input id="widgetPax" type="number" min="1" max="6" value="1" oninput="syncOpenDraft()" class="tm-field-input" />
+              </div>
+            </div>
+
+            <!-- Action Footer -->
+            <div class="tm-qw-actions">
+              <div class="tm-qw-meta">
+                <i class="ph ph-shield-check text-mintBright text-base"></i>
+                <span>All-inclusive quote on WhatsApp • Avg desk reply ~10 min (8 AM – 10 PM IST)</span>
+              </div>
+              <div class="tm-qw-btns">
+                <button type="button" onclick="copyWidgetDraft()" class="tm-qw-secondary">
+                  <i class="ph ph-copy text-mintBright text-base"></i>
+                  <span>Copy Draft</span>
+                </button>
+                <button type="button" onclick="sendWidgetWhatsApp()" class="tm-qw-primary">
+                  <svg class="tm-wa tm-wa-icon" style="width:20px;height:20px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
+                  <span>Check Availability</span>
+                  <i class="ph ph-arrow-right text-base"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="tmDraftStatus" class="hidden">
+              <div class="tm-cp-shell">
+                <div class="tm-cp-top">
+                  <div class="tm-cp-title">
+                    <span class="tm-cp-dot"></span>
+                    <span>TripMint Concierge Pass • Ready</span>
+                  </div>
+                  <span class="tm-cp-pill">Keep Govt ID &amp; ages handy</span>
+                </div>
+                <div id="tmDraftPreview" class="tm-cp-body"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -2126,11 +2395,7 @@ Passengers (Name, Age, Gender, Berth):</div>
     function setWidgetMode(btn) {
       selectedMode = btn.getAttribute('data-mode') || '';
       document.querySelectorAll('.mode-pill').forEach((p) => {
-        if (p === btn) {
-          p.className = 'mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-mintBright text-forest transition';
-        } else {
-          p.className = 'mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition';
-        }
+        p.classList.toggle('is-active', p === btn);
       });
       const banner = document.getElementById('tatkalIntentBanner');
       if (banner) {
@@ -2285,9 +2550,7 @@ Passengers (Name, Age, Gender, Berth):</div>
 
       document.querySelectorAll('.mode-pill').forEach((p) => {
         const isMatch = p.getAttribute('data-mode') === normalizedMode;
-        p.className = isMatch
-          ? 'mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-mintBright text-forest transition'
-          : 'mode-pill px-3.5 py-2 rounded-lg text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition';
+        p.classList.toggle('is-active', isMatch);
       });
 
       const banner = document.getElementById('tatkalIntentBanner');
