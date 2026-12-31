@@ -13,6 +13,54 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://tripmint-travel.vercel.app/" />
   <meta property="og:image" content="https://tripmint-travel.vercel.app/tripmint/tripmint-logo.png" />
+  <meta name="theme-color" content="#06140E" />
+  <link rel="canonical" href="https://tripmint-travel.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TripMint - Train, Tatkal &amp; Flight Booking Help via WhatsApp" />
+  <meta name="twitter:description" content="Skip booking portal stress and waitlist anxiety. Get help booking train, Tatkal and flight tickets effortlessly on WhatsApp with TripMint." />
+  <meta name="twitter:image" content="https://tripmint-travel.vercel.app/tripmint/tripmint-logo.png" />
+
+  <!-- FAQPage Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are TripMint's operating hours?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Our booking desk operates daily from 8:00 AM to 10:00 PM IST (Monday - Sunday). Messages received outside working hours are prioritized first thing at 8:00 AM."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How early should I message for Tatkal train tickets?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Share all passenger names, ages, genders, and berth preferences at least 1 hour prior to the Tatkal booking window (by 9:00 AM for AC Tatkal and 10:00 AM for Non-AC Sleeper Tatkal)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are service charges included in the quoted fare?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Every fare quote shared on WhatsApp is all-inclusive — our service fee is already included so you pay one clear total."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is your ticket cancellation policy?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "If you need to cancel a confirmed ticket, only the official IRCTC or airline cancellation fee is deducted. TripMint charges zero additional cancellation fees."
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="./tripmint/tripmint-logo.png" />
   <link rel="preload" as="image" href="./frames/frame_00001.jpg" type="image/jpeg" />
 
@@ -156,10 +204,30 @@
       height: auto;
       display: block;
       mix-blend-mode: screen;
-      filter: contrast(1.22) brightness(0.92) saturate(1.1);
-      -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.48) 64%, transparent 94%);
-      mask-image: radial-gradient(ellipse 76% 84% at 50% 48%, #000 38%, rgba(0, 0, 0, 0.48) 64%, transparent 94%);
+      filter: contrast(1.18) brightness(0.94) saturate(1.08);
+      -webkit-mask-image: radial-gradient(ellipse 72% 80% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.52) 68%, transparent 92%);
+      mask-image: radial-gradient(ellipse 72% 80% at 50% 48%, #000 44%, rgba(0, 0, 0, 0.52) 68%, transparent 92%);
       will-change: transform;
+    }
+    .tm-mobile-safe-bar {
+      padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+    }
+    .tm-swap-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #10B981;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    }
+    .tm-swap-btn:hover {
+      background: #10B981;
+      color: #06140E;
+      transform: rotate(180deg);
     }
 
     .bg-mint.text-white {
@@ -863,6 +931,12 @@
     <span>Chat on WhatsApp</span>
   </a>
 
+    <noscript>
+    <div style="background:#0B251A;color:#fff;padding:14px 18px;text-align:center;border-bottom:1px solid rgba(16,185,129,0.4);font-size:14px;">
+      JavaScript is disabled. Message TripMint directly on WhatsApp at
+      <a href="https://wa.me/919087996351" style="color:#FACC15;font-weight:700;text-decoration:underline;">+91 9087996351</a>.
+    </div>
+  </noscript>
   <main>
     <!-- CHAPTER 1: HERO -->
     <section id="hero" class="relative hero-height pt-24 pb-12 px-4 sm:px-6 flex items-center overflow-hidden">
@@ -927,6 +1001,8 @@
         <!-- HERO RIGHT SIDE: PROGRESSIVELY LOADED 24FPS SEQUENCE CANVAS -->
         <div class="lg:col-span-5 flex flex-col items-center justify-center">
           <div id="heroMagicStage" class="hero-canvas-frame select-none">
+            <img id="heroFallbackPoster" src="./tripmint/tripmint-logo.png" alt="TripMint Booking Concierge"
+              class="absolute w-44 sm:w-52 h-auto opacity-80 tm-logo-float pointer-events-none" />
             <canvas id="heroCanvas" aria-label="TripMint WhatsApp ticket booking animation"></canvas>
           </div>
           <p class="text-xs text-slate-400 text-center mt-3">
@@ -1518,25 +1594,31 @@ Passengers (Name, Age, Gender, Berth):</div>
               target="_blank" rel="noopener noreferrer" class="text-gold font-bold underline">Set Reminder</a>
           </div>
 
-          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
+          <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-3.5 items-end">
             <div>
-              <label for="widgetFrom" class="block text-xs text-slate-400 mb-1.5 font-medium">From City / Station</label>
-              <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai" value="Chennai"
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="widgetFrom" class="block text-xs text-slate-400 font-medium">From City / Station</label>
+                <button type="button" onclick="swapWidgetCities()" title="Swap From & To" aria-label="Swap From and To"
+                  class="text-[11px] font-bold text-mintBright hover:text-gold inline-flex items-center gap-1 transition">
+                  <i class="ph ph-arrows-left-right"></i> Swap
+                </button>
+              </div>
+              <input id="widgetFrom" list="tmLocations" type="text" placeholder="e.g. Chennai" value="Chennai" oninput="syncOpenDraft()"
                 class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
             </div>
             <div>
               <label for="widgetTo" class="block text-xs text-slate-400 mb-1.5 font-medium">To City / Station</label>
-              <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai" value="Madurai"
+              <input id="widgetTo" list="tmLocations" type="text" placeholder="e.g. Madurai" value="Madurai" oninput="syncOpenDraft()"
                 class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
             </div>
             <div>
               <label for="widgetDate" class="block text-xs text-slate-400 mb-1.5 font-medium">Travel Date</label>
-              <input id="widgetDate" type="date"
+              <input id="widgetDate" type="date" onchange="syncOpenDraft()"
                 class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
             </div>
             <div>
-              <label for="widgetClass" class="block text-xs text-slate-400 mb-1.5 font-medium">Class / Preference</label>
-              <select id="widgetClass"
+              <label for="widgetClass" class="block text-xs text-slate-400 mb-1.5 font-medium">Class / Cabin</label>
+              <select id="widgetClass" onchange="syncOpenDraft()"
                 class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-3.5 py-3 text-sm text-white outline-none min-h-[48px]">
                 <option value="Sleeper (SL)">Sleeper (SL)</option>
                 <option value="3A AC">3A AC</option>
@@ -1546,8 +1628,18 @@ Passengers (Name, Age, Gender, Berth):</div>
               </select>
             </div>
             <div>
+              <label for="widgetBerth" class="block text-xs text-slate-400 mb-1.5 font-medium">Berth / Seat Pref</label>
+              <select id="widgetBerth" onchange="syncOpenDraft()"
+                class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-3.5 py-3 text-sm text-white outline-none min-h-[48px]">
+                <option value="Lower Berth">Lower Berth</option>
+                <option value="Window Seat">Window Seat</option>
+                <option value="Side Lower">Side Lower</option>
+                <option value="No Preference">No Preference</option>
+              </select>
+            </div>
+            <div>
               <label for="widgetPax" class="block text-xs text-slate-400 mb-1.5 font-medium">Passengers</label>
-              <input id="widgetPax" type="number" min="1" max="6" value="1"
+              <input id="widgetPax" type="number" min="1" max="6" value="1" oninput="syncOpenDraft()"
                 class="w-full bg-forest border border-white/15 focus:border-mintBright rounded-xl px-4 py-3 text-sm text-white outline-none min-h-[48px]" />
             </div>
           </div>
@@ -1844,7 +1936,7 @@ Passengers (Name, Age, Gender, Berth):</div>
   </footer>
 
   <!-- Sticky Mobile Bottom WhatsApp Bar -->
-  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-2.5 bg-forest/95 backdrop-blur-md border-t border-white/10">
+  <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 p-2.5 tm-mobile-safe-bar bg-forest/95 backdrop-blur-md border-t border-white/10">
     <a href="https://wa.me/919087996351?text=Hi%20TripMint!%20I%20would%20like%20to%20book%20a%20ticket."
       target="_blank" rel="noopener noreferrer"
       class="w-full flex items-center justify-center gap-2.5 bg-gold text-forest font-display font-extrabold text-sm py-3 rounded-xl shadow-lg min-h-[48px]">
@@ -2004,13 +2096,32 @@ Passengers (Name, Age, Gender, Berth):</div>
       }
     }
 
+    function swapWidgetCities() {
+      const fromEl = document.getElementById('widgetFrom');
+      const toEl = document.getElementById('widgetTo');
+      if (!fromEl || !toEl) return;
+      const tmp = fromEl.value;
+      fromEl.value = toEl.value;
+      toEl.value = tmp;
+      syncOpenDraft();
+      showToast('Swapped From ↔ To');
+    }
+
+    function syncOpenDraft() {
+      const statusBox = document.getElementById('tmDraftStatus');
+      if (statusBox && !statusBox.classList.contains('hidden')) {
+        renderDraftPreview(buildWidgetMessage());
+      }
+    }
+
     function buildWidgetMessage() {
       const from = document.getElementById('widgetFrom').value.trim() || 'Origin';
       const to = document.getElementById('widgetTo').value.trim() || 'Destination';
       const dateVal = document.getElementById('widgetDate').value;
       const clsVal = document.getElementById('widgetClass').value;
+      const berthVal = document.getElementById('widgetBerth') ? document.getElementById('widgetBerth').value : 'No Preference';
       const paxVal = document.getElementById('widgetPax').value || '1';
-      return `Hi TripMint! I need ticket availability & all-inclusive fare details:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${dateVal}\n• Type: ${selectedMode || 'Train / Flight'}\n• Class: ${clsVal}\n• Passengers: ${paxVal}`;
+      return `Hi TripMint! I need ticket availability & all-inclusive fare details:\n• From: ${from}\n• To: ${to}\n• Travel Date: ${dateVal}\n• Type: ${selectedMode || 'Train / Flight'}\n• Class: ${clsVal}\n• Preference: ${berthVal}\n• Passengers: ${paxVal}`;
     }
 
     function renderDraftPreview(msg) {
@@ -2087,13 +2198,20 @@ Passengers (Name, Age, Gender, Berth):</div>
 
         <div class="tm-cp-foot">
           <span class="tm-cp-status">
-            <i class="ph ph-check-circle" style="color:#10B981;font-size:16px;"></i> Ready for instant WhatsApp quote
+            <i class="ph ph-check-circle" style="color:#10B981;font-size:16px;"></i> Pref: <strong style="color:#fff;">${map['preference'] || 'No Preference'}</strong>
           </span>
-          <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="tm-cp-wa">
-            <svg class="tm-wa tm-wa-icon" style="width:17px;height:17px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
-            <span>Send on WhatsApp</span>
-            <i class="ph ph-arrow-up-right"></i>
-          </a>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;">
+            <button type="button" onclick="copyWidgetDraft()"
+              style="display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:12px;">
+              <i class="ph ph-copy" style="color:#10B981;"></i>
+              <span>Copy</span>
+            </button>
+            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="tm-cp-wa">
+              <svg class="tm-wa tm-wa-icon" style="width:17px;height:17px" aria-hidden="true" focusable="false"><use href="#tm-wa"/></svg>
+              <span>Send on WhatsApp</span>
+              <i class="ph ph-arrow-up-right"></i>
+            </a>
+          </div>
         </div>
       `;
       statusBox.classList.remove('hidden');
@@ -2411,6 +2529,8 @@ Please share available options.`;
           canvas.width = firstImg.naturalWidth;
           canvas.height = firstImg.naturalHeight;
           ctx.drawImage(firstImg, 0, 0, canvas.width, canvas.height);
+          const fb = document.getElementById("heroFallbackPoster");
+          if (fb) fb.style.display = "none";
         };
         images[0] = firstImg;
 
